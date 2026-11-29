@@ -10,6 +10,7 @@
 Settings come from ~/aqours/driver.conf (JSON):
   {"db": ".../yohane.db", "events": ".../events.log",
    "hosts": {"hostA": {"ssh": "user@hostA", "max": 4}, "hostB": {..., "stages": ["stage2"]}, ...},
+   "reprepro_for": {"stage3": "/path/to/its/own/reprepro"},   (optional; default "reprepro")
    "publish": {"stage1": "bootstrap"}, "incoming": "...", "reprepro": "...", "gnupghome": "..."}
 A stage listed under "publish" has its successful builds (status ok, or oknc:
 built but its tests failed) included into that suite from the incoming
@@ -140,7 +141,8 @@ def record(c, con, stage, h, src, ver, text, stop):
 
 
 def publish(c, stage, src, ver):
-    """Include a staged build into the stage's suite (conf "publish": {stage: suite}).
+    """Include a staged build into the stage's suite (conf "publish": {stage: suite}), in the stage's own
+    archive when conf "reprepro_for" names one (stage 3: same versions as stage 2, so it needs its own pool).
 
     Runs on this (the coordination) host, which holds the signing key. Returns
     None on success, or "publish-failed" (and raises an event) otherwise."""
@@ -151,7 +153,8 @@ def publish(c, stage, src, ver):
         event(c, f"publish-failed {stage}: {src} {ver}: expected one .changes in {d}, found {len(changes)}")
         return "publish-failed"
     env = dict(os.environ, GNUPGHOME=c["gnupghome"])
-    p = subprocess.run(["reprepro", "-b", c["reprepro"], "--waitforlock=360", "--ignore=wrongdistribution", "include", suite,
+    base = c.get("reprepro_for", {}).get(stage, c["reprepro"])
+    p = subprocess.run(["reprepro", "-b", base, "--waitforlock=360", "--ignore=wrongdistribution", "include", suite,
                         os.path.join(d, changes[0])], capture_output=True, text=True, env=env)
     if p.returncode != 0:
         event(c, f"publish-failed {stage}: {src} {ver} into {suite}: " + (p.stderr.strip().splitlines() or ["?"])[-1][:200])

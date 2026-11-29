@@ -27,6 +27,9 @@
 # ELF-free binaries Yohane imports, tools/mkimported). Devuan and Debian appear
 # only as deb-src lines, so sbuild can fetch sources; none of their binaries can
 # be installed. --debian is still needed for those deb-src lines.
+# --yohane-only-repo URL takes SUITE from another archive (stage 4 builds from stage 3's own
+# archive, which has the same versions as unstable and so its own pool); niji and imported still
+# come from --yohane-repo.
 #
 # Uses mmdebstrap --mode=unshare (no root). Each mirror is trusted only through
 # its signed InRelease, checked against the pinned keyrings in --keyrings DIR;
@@ -52,6 +55,7 @@ while [ $# -gt 1 ]; do
     --debian-suite) DSUITE=$2; shift 2;;
     --niji-swap|--liella-swap) NIJI_VERSION=$2; shift 2;;   # stage 1: swap libniji's system flavour in (decision 12); --liella-swap is the old name
     --yohane-repo) YOHANE_REPO=$2; shift 2;;      # where the "niji" suite is served
+    --yohane-only-repo) YOHANE_ONLY_REPO=$2; shift 2;;  # where SUITE lives, if not in --yohane-repo
     --yohane-only) YOHANE_ONLY=$2; shift 2;;      # stage 2+: binaries only from Yohane's archive (this suite + niji + imported)
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
@@ -120,7 +124,7 @@ if [ -n "${YOHANE_ONLY:-}" ]; then
   [ -n "${YOHANE_REPO:-}" ] || { echo "mkchroot: --yohane-only needs --yohane-repo URL" >&2; exit 2; }
   [ -n "$DEBIAN" ] || { echo "mkchroot: --yohane-only needs --debian and --debian-security (for deb-src)" >&2; exit 2; }
   [ -r "$AKR" ] || { echo "mkchroot: missing $AKR" >&2; exit 2; }
-  SOURCES="deb $YOHANE_REPO $YOHANE_ONLY main
+  SOURCES="deb ${YOHANE_ONLY_REPO:-$YOHANE_REPO} $YOHANE_ONLY main
 deb $YOHANE_REPO niji main
 deb $YOHANE_REPO imported main"
   for s in "$SUITE" "$SUITE-updates" "$SUITE-security"; do SOURCES+="

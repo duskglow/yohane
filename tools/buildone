@@ -71,6 +71,10 @@ case "$STAGE" in
            export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE2:?set YOHANE_CHROOT_STAGE2};;
   stage3)  opts=(--no-arch-all --arch-any); dbo="noautodbgsym"; patches=yes
            export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE3:?set YOHANE_CHROOT_STAGE3};;
+  # Stage 4 (decision 28): stage 3 changed the version suffix, so it can't be compared with stage 2 byte for
+  # byte. Stage 4 rebuilds everything in a root from stage 3's own archive, and is compared with stage 3.
+  stage4)  opts=(--no-arch-all --arch-any); dbo="noautodbgsym"; patches=yes
+           export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE4:?set YOHANE_CHROOT_STAGE4};;
   # Stage "indep": the Architecture: all packages of a source Yohane patched (version ...yohaneN). Devuan's
   # arch:all builds pin the unpatched version (libgs10-common for libgs10), so Yohane builds its own, once, at the
   # patched source version, in the stage 1 root; stages 2 and 3 binNMU only the arch-dependent packages, which
@@ -80,13 +84,20 @@ case "$STAGE" in
   *) echo "RESULT error 0 - unknown-stage"; exit 2;;
 esac
 # The stages that build what may be published: tests on (nocheck for T2), retry without tests, gate, staging.
-case "$STAGE" in stage1|stage2|stage3|indep) bootstrap_stage=yes;; *) bootstrap_stage=no;; esac
+case "$STAGE" in stage1|stage2|stage3|stage4|indep) bootstrap_stage=yes;; *) bootstrap_stage=no;; esac
 # Yohane versions its own builds from stage 2 on (decision 26; design section 3): binNMU style, the source
-# unchanged and "+yohane1" appended to every binary's version. Stages 2 and 3 use the same suffix and the same
-# fixed changelog timestamp (it becomes SOURCE_DATE_EPOCH), so their outputs can be compared byte for byte.
+# unchanged and a suffix appended to every binary's version. Decision 28 (2026-11-29): "+0yohane1" from stage 3
+# on, because "+yohane1" sorts above Debian's later updates (X+deb13u1+yohane1 < X+yohane1), as Debian's own
+# binNMU "+b1" doesn't; stage 2 keeps the "+yohane1" its published builds have. Stages 3 and 4 use the same
+# suffix and the same fixed changelog timestamp (it becomes SOURCE_DATE_EPOCH), so their outputs can be
+# compared byte for byte.
 case "$STAGE" in
-  stage2|stage3)
-    opts+=(--append-to-version="${YOHANE_VERSION_SUFFIX:-+yohane1}"
+  stage2) suffix_default=+yohane1;;
+  *) suffix_default=+0yohane1;;
+esac
+case "$STAGE" in
+  stage2|stage3|stage4)
+    opts+=(--append-to-version="${YOHANE_VERSION_SUFFIX:-$suffix_default}"
            --binNMU-timestamp="${YOHANE_BINNMU_TIMESTAMP:-1795564800}"   # 2026-11-25 00:00:00 UTC
            --maintainer="Yohane Linux Maintainers <aqours@koiren.ai>");;
 esac
@@ -155,7 +166,7 @@ if [ "$bootstrap_stage" = yes ] || [ "$STAGE" = stage1u ]; then
 fi
 # Yohane is amd64-only: libniji has no 32-bit or x32 libc, so nothing is built biarch. Stage 1 could still install
 # Devuan's lib32 packages; the Yohane-only roots from stage 2 on can't, and nobiarch tells the sources so.
-case "$STAGE" in stage2|stage3|indep) profiles="$profiles nobiarch";; esac
+case "$STAGE" in stage2|stage3|stage4|indep) profiles="$profiles nobiarch";; esac
 profiles=$(echo $profiles | tr ' ' '\n' | sort -u | tr '\n' ',' | sed 's/^,//; s/,$//')
 # A stage 1 source that declares packages/<source>/stage1-bootstrap-repo resolves its build dependencies with
 # Yohane's bootstrap suite added (at $YOHANE_ARCHIVE). It is for sources whose build dependency exists only as a
