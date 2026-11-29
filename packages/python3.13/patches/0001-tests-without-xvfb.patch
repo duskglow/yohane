@@ -1,0 +1,37 @@
+Description: Yohane bootstrap: run the test suite without xvfb-run
+ xvfb is dropped from the build dependencies during the bootstrap (decisions 16 and 24), so
+ xvfb-run does not exist and the check step ran no tests at all (exit 127, then no test_results).
+ Run ./run_tests directly: with no display, the tkinter/IDLE tests skip themselves. See
+ packages/python3.13/README.md.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+---
+--- a/debian/rules	2026-07-15 20:25:40.000000000 +0000
++++ b/debian/rules	2026-11-29 13:36:07.751909927 +0000
+@@ -661,7 +661,7 @@
+ 	chmod 755 $(buildd_debug)/run_tests
+ 	@echo "BEGIN test debug"
+ 	mkdir -p $(TEST_DIR)/debug/.local/lib/$(PVER)/site-packages
+-	-cd $(buildd_debug) && HOME=$(TEST_DIR)/debug time xvfb-run -a -e xvfb-run.log ./run_tests
++	-cd $(buildd_debug) && HOME=$(TEST_DIR)/debug time ./run_tests
+ 	find $(TEST_DIR)/debug
+ 	rm -rf $(TEST_DIR)/debug
+ 	@echo "END test debug"
+@@ -677,7 +677,7 @@
+ 	chmod 755 $(buildd_static)/run_tests
+ 	@echo "BEGIN test static"
+ 	mkdir -p $(TEST_DIR)/static/.local/lib/$(PVER)/site-packages
+-	-cd $(buildd_static) && HOME=$(TEST_DIR)/static time xvfb-run -a -e xvfb-run.log ./run_tests
++	-cd $(buildd_static) && HOME=$(TEST_DIR)/static time ./run_tests
+ 	find $(TEST_DIR)/static
+ 	rm -rf $(TEST_DIR)/static
+ 	@echo "END test static"
+@@ -692,7 +692,7 @@
+ 	chmod 755 $(buildd_shared)/run_tests
+ 	@echo "BEGIN test shared"
+ 	mkdir -p $(TEST_DIR)/shared/.local/lib/$(PVER)/site-packages
+-	-cd $(buildd_shared) && HOME=$(TEST_DIR)/shared time xvfb-run -a -e xvfb-run.log ./run_tests
++	-cd $(buildd_shared) && HOME=$(TEST_DIR)/shared time ./run_tests
+ 	find $(TEST_DIR)/shared
+ 	rm -rf $(TEST_DIR)/shared
+ 	@echo "END test shared"

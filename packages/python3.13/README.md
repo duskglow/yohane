@@ -36,6 +36,11 @@ build dependency and the patch is gone.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps`.
 
+**Patch for the xvfb drop (2026-11-29).** Dropping `xvfb` from `debian/control` alone left `debian/rules` calling
+`xvfb-run` for the three test runs (debug, static, shared). The command didn't exist (exit 127), so no test ran and the
+check step stopped on the missing `test_results`. `patches/0001-tests-without-xvfb.patch` runs `./run_tests`
+directly; with no display, the tkinter/IDLE tests skip themselves. Restore with xvfb: delete the patch.
+
 ## Stage 2: dropped build dependencies (locales-all)
 
 locales-all comes from glibc, which Yohane does not build; libniji provides no locales-all. It serves locale tests.
