@@ -1,0 +1,24 @@
+Description: Yohane: build gcc as Debian does on a Debian derivative (default PIE)
+ debian/rules.defs takes $(distribution) from lsb_release, which says Devuan in Yohane's build roots, and
+ enables --enable-default-pie (and a few minor choices) only for Debian and Ubuntu. Yohane's gcc was built
+ without default PIE, so every package built with it was non-PIE. Devuan ships Debian's gcc binaries and
+ never meets this. Treat any Debian derivative (dpkg-vendor) as Debian. See packages/gcc-14/README.md.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+---
+--- a/debian/rules.defs	2026-11-27 00:18:30.952526835 +0000
++++ b/debian/rules.defs	2026-11-29 19:30:28.834866533 +0000
+@@ -19,6 +19,13 @@
+ 			elif dpkg-vendor --derives-from Debian; then echo Debian; \
+ 			else echo Unknown; fi)
+ 
++# Yohane: lsb_release says Devuan (or Yohane), and every Debian-only choice below (default PIE above all) would be
++# lost; Devuan ships Debian's gcc binaries, so it never meets this. A Debian derivative builds gcc as Debian.
++# See packages/gcc-14/README.md.
++ifeq ($(derivative),Debian)
++  distribution := Debian
++endif
++
+ # On non official archives, "lsb_release -cs" default to "n/a". Assume
+ # sid in that case 
+ ifeq ($(distrelease),n/a)

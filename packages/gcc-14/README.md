@@ -75,3 +75,19 @@ HEADERS-STAGE2-GAPS-I), and adds a fixincludes check to its header probes.
 
 **Check:** the build log has no `Applying ... to <header>` lines from fixincludes, and libstdc++'s configure says
 `checking for ISO C99 support in <stdio.h> for C++11... yes`.
+
+## 0004: build as Debian on a Debian derivative (default PIE) (2026-11-29)
+
+**Problem.** `debian/rules.defs` sets `distribution` from `lsb_release -is`, and turns on `--enable-default-pie` (plus a
+few minor, Debian- or Ubuntu-only choices) only when that is `Debian` or `Ubuntu`. In Yohane's build roots it says
+`Devuan`, so Yohane's gcc-14 was configured without default PIE: `__pie__` was undefined, and every package built with
+it from stage 2 on was non-PIE. Found when stage 3's llvm-toolchain-19 couldn't link stage 2's `libffi.a`
+(`R_X86_64_32S` in `prep_cif.o`; Devuan's has none). Devuan never meets this: it ships Debian's gcc binaries.
+
+**Change.** `0004-debian-derivatives-as-debian.patch`: when `dpkg-vendor --derives-from Debian` (and not Ubuntu), set
+`distribution := Debian`. The release codename needs nothing: `excalibur` is in none of the old-release lists, so it is
+treated like trixie.
+
+**Permanent.** Yohane builds its own toolchain, so this stays.
+
+**Check:** `gcc -v` shows `--enable-default-pie`, and `echo | gcc -dM -E - | grep __pie__` prints `#define __pie__ 2`.
