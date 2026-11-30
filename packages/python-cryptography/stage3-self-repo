@@ -1,0 +1,4 @@
+# Stage 3 takes python-cffi's binaries from the stage 3 archive (see tools/buildone). Debian's arch:all python3-cffi
+# needs python3-cffi-backend (<< VERSION+c); stage 2's +yohane1 sorts above +c, stage 3's +0yohane1 (decision 28) below.
+# Only for the stage 3 run of 2026-11-29; stage 4 builds from stage 3 alone and ignores this file.
+python-cffi
