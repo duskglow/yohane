@@ -22,4 +22,9 @@ changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 li
   stops: "Could not find wasi-libc on the system") and removes `libc++-21-dev-wasm32` and `libc++abi-21-dev-wasm32`
   from `debian/control`.
 
+- **`0002-lld-only-if-installed.patch`:** `LLD_INSTALLED` ended in `; echo yes`, so it was "yes" whether or not
+  lld was installed, and with `lld` dropped the build passed `-DLLVM_USE_LINKER=lld` and stopped ("cannot find
+  'ld'"). It now checks dpkg's status, so without lld the default linker is used. (Debian always has lld, so this
+  never shows there.)
+
 Restore each when Yohane builds what it needs.
