@@ -5,8 +5,9 @@
 
 Needs YOHANE_MIRROR (Devuan mirror base URL) and YOHANE_KEYRINGS. Searches
 excalibur, excalibur-updates and excalibur-security, then (when YOHANE_ARCHIVE is set)
-Yohane's own source-only suite "upstream", where tools/fetchupstream keeps the few sources
-that come from newer Debian suites (verified there against Yohane's archive key). The chain of trust is
+Yohane's own source-only suites "upstream", where tools/fetchupstream keeps the few sources
+that come from newer Debian suites, and "seeds", which holds bootstrap variants such as
+rustc's orig-stage0 source (decision 32); both are verified against Yohane's archive key. The chain of trust is
 checked end to end: the suite's InRelease is verified with gpgv against the
 pinned Devuan keyring, the Sources index against InRelease's SHA256, and each
 file of the source package against the Sources entry's SHA256. Nothing is
@@ -51,13 +52,13 @@ def main():
     places = [(mirror, suite, keyring, "xz") for suite in SUITES]
     archive = (os.environ.get("YOHANE_ARCHIVE") or "").rstrip("/")
     if archive:
-        places.append((archive, "upstream", os.path.join(os.environ["YOHANE_KEYRINGS"],
-                                                         "yohane-archive-keyring.gpg"), "gz"))
+        ykr = os.path.join(os.environ["YOHANE_KEYRINGS"], "yohane-archive-keyring.gpg")
+        places += [(archive, "upstream", ykr, "gz"), (archive, "seeds", ykr, "gz")]
     for mirror, suite, keyring, comp in places:
         try:
             inrel = fetch(f"{mirror}/dists/{suite}/InRelease")
         except urllib.error.HTTPError as e:
-            if suite == "upstream" and e.code == 404:
+            if suite in ("upstream", "seeds") and e.code == 404:
                 continue
             raise
         with tempfile.NamedTemporaryFile(suffix=".InRelease") as f:
@@ -88,7 +89,7 @@ def main():
                     dsc = os.path.join(outdir, name)
             print(dsc)
             return
-    die(f"{src} {ver} not found in {', '.join(SUITES)}" + (" or upstream" if archive else ""))
+    die(f"{src} {ver} not found in {', '.join(SUITES)}" + (" or upstream/seeds" if archive else ""))
 
 
 if __name__ == "__main__":
