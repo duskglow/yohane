@@ -6,7 +6,7 @@ diff -ruN a/debian/rules b/debian/rules
  check-maint-prep:
  	test -x configure  # autoconf has been run
 -	[[ $(DEB_VERSION) = *+b[0-9]* ]] ||  # this is a bin-NMU, or... \
-+	[[ $(DEB_VERSION) = *+b[0-9]* || $(DEB_VERSION) = *+yohane[0-9]* ]] ||  # a bin-NMU (Debian or Yohane), or... \
++	[[ $(DEB_VERSION) = *+b[0-9]* || $(DEB_VERSION) = *+yohane[0-9]* || $(DEB_VERSION) = *+0yohane[0-9]* ]] ||  # a bin-NMU (Debian or Yohane), or... \
  	grep -qF 'help2man-$(DEB_VERSION).tar' README  # exists and up to date
  
  maint-clean: maint-prep

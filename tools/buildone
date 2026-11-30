@@ -184,6 +184,14 @@ if [ "$STAGE" = stage1 ] && [ -e "$pkgdir/stage1-bootstrap-repo" ]; then
     opts+=(--chroot-setup-commands="echo 'Package: $pinned' > $pf; echo 'Pin: release n=bootstrap' >> $pf; echo 'Pin-Priority: 990' >> $pf; echo 'APT::Get::Allow-Downgrades \"true\";' > /etc/apt/apt.conf.d/99yohane-bootstrap")
   fi
 fi
+# A stage 3 source that declares packages/<source>/stage3-self-repo also resolves its build dependencies from the
+# stage 3 archive ($YOHANE_ARCHIVE/stage3), where they exist. Stage 2 was built by a gcc without default PIE (see
+# packages/gcc-14/README.md, 0004), so its static archives (libcamlrun.a, libpng.a, libffi.a, ...) can't go into
+# stage 3's PIE executables; stage 3's own builds of them can. Stage 3's +0yohaneN versions sort above stage 2's
+# +yohaneN, so apt takes them without pinning. Stage 4 builds from stage 3 alone, so it needs none of this.
+if [ "$STAGE" = stage3 ] && [ -e "$pkgdir/stage3-self-repo" ]; then
+  opts+=(--extra-repository="deb ${YOHANE_ARCHIVE:?set YOHANE_ARCHIVE (Yohane archive URL)}/stage3 stage3 main")
+fi
 if [ -n "$profiles" ]; then
   opts+=(--profiles="$profiles")
   export DEB_BUILD_PROFILES="${profiles//,/ }"

@@ -1,0 +1,4 @@
+# Stage 3 also takes this source's build dependencies from the stage 3 archive (see tools/buildone).
+# It links a static archive that stage 2 built without PIC (stage 2's gcc lacked default PIE; see
+# packages/gcc-14/README.md, 0004), so the stage 2 build of that archive can't go into a PIE executable.
+# Only for the stage 3 run of 2026-11-29; stage 4 builds from stage 3 alone and ignores this file.
