@@ -1,0 +1,12 @@
+g++-multilib
+llvm-spirv-21
+spirv-tools
+wasi-libc
+hello
+mingw-w64-common
+lld
+libc++1
+libc++abi1
+libomp5
+llvm-libunwind1
+libllvm22

@@ -1,0 +1,25 @@
+Source: llvm-toolchain-21
+Applies-To: 1:21.1.8-15 (from Debian sid, for rustc 1.95; decision 31)
+Kind: build-fix
+Status: active
+
+# llvm-toolchain-21
+
+rustc 1.95.0 builds against LLVM 21, which trixie doesn't have, so Yohane builds Debian sid's
+`llvm-toolchain-21 1:21.1.8-15`, fetched and verified by `tools/fetchupstream` into the `upstream` suite. The same
+changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 lists unconditionally:
+
+- **`drop-build-deps`:**
+  - `g++-multilib`: no 32-bit C library (decision 21); compiler-rt builds the x86_64 runtimes only.
+  - `llvm-spirv-21`, `spirv-tools`, `wasi-libc`, `hello`: GPU (SPIR-V) and WebAssembly targets. Each is listed as
+    "X | hello", so whole groups go; `debian/rules` detects llvm-spirv and builds without it.
+  - `mingw-w64-common`: only for the Windows compiler-rt, built only with the `-dev-win` packages, which are
+    Architecture: all and not part of Yohane's arch-specific builds.
+  - `lld`: `debian/rules` links with lld only when it is installed (`LLD_INSTALLED`), else with the default linker.
+  - `libc++1`, `libc++abi1`, `libomp5`, `llvm-libunwind1`, `libllvm22`: runtime libraries of Debian's newest LLVM
+    (22), which Yohane doesn't build; LLVM 21 builds its own.
+- **`0001-no-wasm-libcxx.patch`:** sets `LIBCXX_WASM_ENABLE=no` in `debian/rules` (its preconfigure step otherwise
+  stops: "Could not find wasi-libc on the system") and removes `libc++-21-dev-wasm32` and `libc++abi-21-dev-wasm32`
+  from `debian/control`.
+
+Restore each when Yohane builds what it needs.
