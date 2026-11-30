@@ -168,6 +168,14 @@ fi
 # Devuan's lib32 packages; the Yohane-only roots from stage 2 on can't, and nobiarch tells the sources so.
 case "$STAGE" in stage2|stage3|stage4|indep) profiles="$profiles nobiarch";; esac
 profiles=$(echo $profiles | tr ' ' '\n' | sort -u | tr '\n' ',' | sed 's/^,//; s/,$//')
+# Sources Yohane takes from newer Debian suites (tools/fetchupstream) live in the source-only suite "upstream" of
+# Yohane's archive, and bootstrap variants (rustc's orig-stage0 source, decision 32) in "seeds". The Yohane-only
+# stages (2 on) trust Yohane's key, so sbuild gets both as deb-src lines; apt fetches the exact version asked for,
+# so sources the Devuan and Debian mirrors have are found as before.
+case "$STAGE" in stage2|stage3|stage4|indep)
+  opts+=(--extra-repository="deb-src ${YOHANE_ARCHIVE:?set YOHANE_ARCHIVE (Yohane archive URL)} upstream main"
+         --extra-repository="deb-src ${YOHANE_ARCHIVE} seeds main");;
+esac
 # A stage 1 source that declares packages/<source>/stage1-bootstrap-repo resolves its build dependencies with
 # Yohane's bootstrap suite added (at $YOHANE_ARCHIVE). It is for sources whose build dependency exists only as a
 # Yohane build in stage 1 (systemd: Debian's needs glibc 2.41); without it they would wait for stage 2, and the
