@@ -3,6 +3,11 @@
 # beside it for direct boot), unprivileged.
 #
 #   tools/mkimage --mirror URL [--suite SUITE] [--keyrings DIR] OUTDIR
+#   tools/mkimage --no-mirror --source LINE... --keyring-file F... OUTDIR
+#
+# --no-mirror builds from the --source lines alone (a Yohane-only image: its own
+# archive, no Devuan), trusting only the --keyring-file keyrings. --hook CMD adds
+# an mmdebstrap customize hook ("$1" is the root tree), run before the image is made.
 #
 # OUTDIR gets root.ext4, vmlinuz and initrd.img. The image boots sysvinit with
 # a serial console. A boot-test init script (rc2.d, last) prints
@@ -25,6 +30,8 @@ EXTRA_SOURCES=""
 INCLUDE="init,sysvinit-core,eudev,kmod,e2fsprogs,linux-image-amd64,initramfs-tools,procps,iproute2"
 EXTRA_KEYRINGS=()
 CHECKS=()
+HOOKS=()
+NOMIRROR=
 while [ $# -gt 1 ]; do
   case "$1" in
     --mirror) MIRROR=$2; shift 2;;
@@ -34,13 +41,20 @@ while [ $# -gt 1 ]; do
     --include) INCLUDE+=",$2"; shift 2;;
     --keyring-file) EXTRA_KEYRINGS+=("$2"); shift 2;;  # another archive keyring to trust (e.g. Yohane's)
     --check) CHECKS+=("$2"); shift 2;;            # a boot check script, run by the boot-test init script
+    --hook) HOOKS+=(--customize-hook="$2"); shift 2;;  # an extra customize hook
+    --no-mirror) NOMIRROR=1; shift;;              # only the --source lines and --keyring-file keyrings
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
 done
 OUTDIR=${1:?usage: mkimage --mirror URL [--suite S] [--source LINE] [--include PKGS] OUTDIR}
-[ -n "$MIRROR" ] || { echo "mkimage: set --mirror or YOHANE_MIRROR" >&2; exit 2; }
-[ -n "$KEYRINGS" ] || { echo "mkimage: set --keyrings or YOHANE_KEYRINGS" >&2; exit 2; }
-KR="$KEYRINGS/devuan-archive-keyring.gpg"
+if [ -z "$NOMIRROR" ]; then
+  [ -n "$MIRROR" ] || { echo "mkimage: set --mirror or YOHANE_MIRROR" >&2; exit 2; }
+  [ -n "$KEYRINGS" ] || { echo "mkimage: set --keyrings or YOHANE_KEYRINGS" >&2; exit 2; }
+  KR="$KEYRINGS/devuan-archive-keyring.gpg"
+else
+  [ -n "$EXTRA_SOURCES" ] && [ ${#EXTRA_KEYRINGS[@]} -gt 0 ] || { echo "mkimage: --no-mirror needs --source and --keyring-file" >&2; exit 2; }
+  KR=""
+fi
 
 mkdir -p "$OUTDIR"
 OUTDIR=$(cd "$OUTDIR" && pwd)
@@ -50,10 +64,17 @@ STAGE=$(mktemp -d "$OUTDIR/.stage.XXXXXX")
 chmod 1777 "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
 
-SOURCES="deb $MIRROR $SUITE main
+if [ -n "$NOMIRROR" ]; then
+  SOURCES="$EXTRA_SOURCES"
+  # No suite name for mmdebstrap: it takes Essential packages only from the suite it is given, and
+  # libc-bin (Essential, ldconfig) is in niji, not the stage suite (as in mkchroot --yohane-only).
+  SUITE=
+else
+  SOURCES="deb $MIRROR $SUITE main
 deb $MIRROR $SUITE-updates main
 deb $MIRROR $SUITE-security main
 $EXTRA_SOURCES"
+fi
 
 BOOTTEST='#!/bin/sh
 ### BEGIN INIT INFO
@@ -85,7 +106,7 @@ chmod 644 "$STAGE"/checks/* 2>/dev/null || true
 # trusted keyrings are gathered into one directory, which apt reads as trusted
 # parts, and the same files are installed in the image.
 mkdir -p "$STAGE/keyrings"; chmod 755 "$STAGE/keyrings"
-cp "$KR" "$STAGE/keyrings/"
+[ -z "$KR" ] || cp "$KR" "$STAGE/keyrings/"
 for k in "${EXTRA_KEYRINGS[@]}"; do cp "$k" "$STAGE/keyrings/"; done
 chmod 644 "$STAGE"/keyrings/*
 keyopts=(--keyring="$STAGE/keyrings")
@@ -95,6 +116,7 @@ mmdebstrap --mode=unshare --variant=minbase --format=null \
   "${keyopts[@]}" \
   --include="$INCLUDE" \
   "${keyhooks[@]}" \
+  "${HOOKS[@]}" \
   --customize-hook="mkdir -p \"\$1/etc/yohane-boottest.d\" && cp \"$STAGE\"/checks/* \"\$1/etc/yohane-boottest.d/\" 2>/dev/null; true" \
   --customize-hook="printf '%s\n' '$BOOTTEST' > \"\$1/etc/init.d/yohane-boottest\" && chmod 755 \"\$1/etc/init.d/yohane-boottest\"" \
   --customize-hook='chroot "$1" update-rc.d yohane-boottest defaults >/dev/null' \

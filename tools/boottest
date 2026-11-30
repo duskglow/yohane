@@ -13,10 +13,17 @@
 # to a maintenance shell, a dracut/initramfs emergency shell, or the VM exiting
 # without the marker. The timeout is only a backstop against a silent hang; it
 # never decides a pass.
+#
+# YOHANE_BOOT_NET=1 gives the VM a user-mode virtio NIC (named eth0) with the guest's
+# ssh port forwarded to 127.0.0.1:${YOHANE_BOOT_SSH_PORT:-10022}.
 set -uo pipefail
 DIR=${1:?usage: boottest IMAGEDIR [LOG]}
 LOG=${2:-$DIR/boot.log}
 TIMEOUT=${YOHANE_BOOT_TIMEOUT:-600}
+NIC=(-nic none); NET=""
+if [ -n "${YOHANE_BOOT_NET:-}" ]; then
+  NIC=(-nic "user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:${YOHANE_BOOT_SSH_PORT:-10022}-:22"); NET=" net.ifnames=0"
+fi
 FAILRE='Kernel panic|end Kernel panic|maintenance shell|Give root password for maintenance|ALERT! .* does not exist|Dropping to a shell|/bin/sh: can.t access tty|Run /init as init process.*failed|No working init found'
 
 # Never judge a previous run's console output.
@@ -25,9 +32,9 @@ rm -f "$LOG" "$LOG.qemu"; : > "$LOG"
 qemu-system-x86_64 \
   -enable-kvm -cpu host -smp 2 -m 2048 -display none -serial "file:$LOG" -monitor none -no-reboot \
   -kernel "$DIR/vmlinuz" -initrd "$DIR/initrd.img" \
-  -append "root=/dev/vda rw console=ttyS0 yohane.boottest=poweroff panic=-1" \
+  -append "root=/dev/vda rw console=ttyS0 yohane.boottest=${YOHANE_BOOT_MODE:-poweroff} panic=-1$NET" \
   -drive "file=$DIR/root.ext4,format=raw,if=virtio,snapshot=on" \
-  -nic none </dev/null >"$LOG.qemu" 2>&1 &
+  "${NIC[@]}" </dev/null >"$LOG.qemu" 2>&1 &
 qpid=$!
 
 verdict=""; start=$SECONDS
