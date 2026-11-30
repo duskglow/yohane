@@ -211,6 +211,37 @@
       poke at and break, and we'd like to hear about it when you do.</p>
   </section>
 
+  <section id="why-libniji">
+    <h2>Why libniji?</h2>
+    <p class="lead">libniji is not glibc translated into Rust. It is written from a specification of what the C
+      library's interface promises, worked out from documentation and from how programs see glibc behave, and none of
+      glibc's code is used. Its own principles put it plainly: glibc is <em>a specification, not a foundation</em>.
+      The binary interface stays the same, so existing programs run unchanged. Behind that interface, every decision
+      is libniji's own, made for a reason it can state.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Safety by construction</h3>
+        <p>Unsafe code is confined to the thin layer that meets C callers and the kernel. The rest of the library is
+          not allowed to use it, so whole classes of memory bugs can't hide there.</p>
+      </div>
+      <div class="card">
+        <h3>Its own decisions, written down</h3>
+        <p>Where there's a good reason, libniji does things differently: it refuses executable stacks by default, and
+          where glibc's behaviour contradicts itself, it picks one rule. Every difference is
+          <a href="https://github.com/duskglow/libniji/blob/main/docs/differences-from-glibc.md">documented with
+          its reason</a>, and the aim is a way to restore the old behaviour where it's needed.</p>
+      </div>
+      <div class="card">
+        <h3>Correctness first</h3>
+        <p>Where its maths claims correctly rounded results, that is proven and tested. Its tests must be able to
+          fail, and every bug it fixes gets a regression test so it stays fixed.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:1em">A library like that has to prove itself on real software, and that's
+      Yohane's job. Read more in libniji's
+      <a href="https://github.com/duskglow/libniji/blob/main/docs/PRINCIPLES.md">principles</a>.</p>
+  </section>
+
   <section id="status">
     <h2>Where it is now</h2>
     <ul class="status">
