@@ -4,13 +4,15 @@
     tools/getsource SOURCE VERSION OUTDIR
 
 Needs YOHANE_MIRROR (Devuan mirror base URL) and YOHANE_KEYRINGS. Searches
-excalibur, excalibur-updates and excalibur-security. The chain of trust is
+excalibur, excalibur-updates and excalibur-security, then (when YOHANE_ARCHIVE is set)
+Yohane's own source-only suite "upstream", where tools/fetchupstream keeps the few sources
+that come from newer Debian suites (verified there against Yohane's archive key). The chain of trust is
 checked end to end: the suite's InRelease is verified with gpgv against the
 pinned Devuan keyring, the Sources index against InRelease's SHA256, and each
 file of the source package against the Sources entry's SHA256. Nothing is
 trusted on transport alone. Prints the path of the .dsc on success.
 """
-import hashlib, lzma, os, re, subprocess, sys, tempfile, urllib.request
+import gzip, hashlib, lzma, os, re, subprocess, sys, tempfile, urllib.request
 
 SUITES = ["excalibur", "excalibur-updates", "excalibur-security"]
 
@@ -46,21 +48,32 @@ def main():
     keyring = os.path.join(os.environ.get("YOHANE_KEYRINGS") or die("set YOHANE_KEYRINGS"),
                            "devuan-archive-keyring.gpg")
     os.makedirs(outdir, exist_ok=True)
-    for suite in SUITES:
-        inrel = fetch(f"{mirror}/dists/{suite}/InRelease")
+    places = [(mirror, suite, keyring, "xz") for suite in SUITES]
+    archive = (os.environ.get("YOHANE_ARCHIVE") or "").rstrip("/")
+    if archive:
+        places.append((archive, "upstream", os.path.join(os.environ["YOHANE_KEYRINGS"],
+                                                         "yohane-archive-keyring.gpg"), "gz"))
+    for mirror, suite, keyring, comp in places:
+        try:
+            inrel = fetch(f"{mirror}/dists/{suite}/InRelease")
+        except urllib.error.HTTPError as e:
+            if suite == "upstream" and e.code == 404:
+                continue
+            raise
         with tempfile.NamedTemporaryFile(suffix=".InRelease") as f:
             f.write(inrel); f.flush()
             v = subprocess.run(["gpgv", "--keyring", keyring, "--output", "-", f.name], capture_output=True)
         if v.returncode != 0:
             die(f"{suite}: InRelease signature does not verify:\n{v.stderr.decode()[-500:]}")
         signed = v.stdout.decode()
-        m = re.search(r"^ ([0-9a-f]{64})\s+\d+\s+main/source/Sources\.xz$", signed, re.M)
+        m = re.search(r"^ ([0-9a-f]{64})\s+\d+\s+main/source/Sources\." + comp + "$", signed, re.M)
         if not m:
-            die(f"{suite}: no SHA256 for main/source/Sources.xz in InRelease")
-        raw = fetch(f"{mirror}/dists/{suite}/main/source/Sources.xz")
+            die(f"{suite}: no SHA256 for main/source/Sources.{comp} in InRelease")
+        raw = fetch(f"{mirror}/dists/{suite}/main/source/Sources.{comp}")
         if hashlib.sha256(raw).hexdigest() != m.group(1):
-            die(f"{suite}: Sources.xz does not match InRelease")
-        for st in stanzas(lzma.decompress(raw).decode("utf-8", "replace")):
+            die(f"{suite}: Sources.{comp} does not match InRelease")
+        text = (lzma.decompress(raw) if comp == "xz" else gzip.decompress(raw)).decode("utf-8", "replace")
+        for st in stanzas(text):
             if st.get("Package") != src or st.get("Version") != ver:
                 continue
             files = [l.split() for l in st.get("Checksums-Sha256", "").splitlines() if l.strip()]
@@ -75,7 +88,7 @@ def main():
                     dsc = os.path.join(outdir, name)
             print(dsc)
             return
-    die(f"{src} {ver} not found in {', '.join(SUITES)}")
+    die(f"{src} {ver} not found in {', '.join(SUITES)}" + (" or upstream" if archive else ""))
 
 
 if __name__ == "__main__":

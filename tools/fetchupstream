@@ -1,0 +1,94 @@
+#!/usr/bin/python3 -I
+"""fetchupstream: bring one Debian source package from outside our mirrors into Yohane's "upstream" suite.
+
+    tools/fetchupstream SOURCE VERSION [SUITE ...]
+
+Yohane builds from Devuan excalibur, with Debian trixie layered under it (decision 11). A few sources have to
+come from newer Debian suites (decision 31: the rustc that libniji's source package needs). This fetches
+SOURCE at VERSION from https://deb.debian.org/debian (searching SUITE..., default sid then experimental),
+verified end to end like tools/getsource: the suite's InRelease with gpgv against the pinned Debian keyring,
+Sources.xz against InRelease's SHA256, every file against the Sources entry's SHA256. Then it is included into
+the source-only suite "upstream" of Yohane's archive (YOHANE_REPREPRO, signed with Yohane's key), where it stays
+after Debian moves on, and where tools/getsource finds it.
+
+Needs YOHANE_KEYRINGS, YOHANE_REPREPRO and GNUPGHOME (holding Yohane's signing key).
+"""
+import hashlib, lzma, os, re, subprocess, sys, tempfile, urllib.request
+
+BASE = "https://deb.debian.org/debian"
+
+
+def die(msg):
+    print("fetchupstream: " + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Debian APT-HTTP/1.3 (yohane fetchupstream)"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return r.read()
+
+
+def stanzas(text):
+    for block in text.split("\n\n"):
+        st, last = {}, None
+        for line in block.splitlines():
+            if line[:1] in (" ", "\t") and last:
+                st[last] += "\n" + line.strip()
+            elif ":" in line:
+                k, _, v = line.partition(":")
+                last = k; st[k] = v.strip()
+        if st:
+            yield st
+
+
+def main():
+    if len(sys.argv) < 3:
+        die("usage: fetchupstream SOURCE VERSION [SUITE ...]")
+    src, ver = sys.argv[1:3]
+    suites = sys.argv[3:] or ["sid", "experimental"]
+    keyring = os.path.join(os.environ.get("YOHANE_KEYRINGS") or die("set YOHANE_KEYRINGS"),
+                           "debian-archive-keyring.gpg")
+    repro = os.environ.get("YOHANE_REPREPRO") or die("set YOHANE_REPREPRO")
+    os.environ.get("GNUPGHOME") or die("set GNUPGHOME")
+    for suite in suites:
+        inrel = fetch(f"{BASE}/dists/{suite}/InRelease")
+        with tempfile.NamedTemporaryFile(suffix=".InRelease") as f:
+            f.write(inrel); f.flush()
+            v = subprocess.run(["gpgv", "--keyring", keyring, "--output", "-", f.name], capture_output=True)
+        if v.returncode != 0:
+            die(f"{suite}: InRelease signature does not verify:\n{v.stderr.decode()[-500:]}")
+        m = re.search(r"^ ([0-9a-f]{64})\s+\d+\s+main/source/Sources\.xz$", v.stdout.decode(), re.M)
+        if not m:
+            die(f"{suite}: no SHA256 for main/source/Sources.xz in InRelease")
+        raw = fetch(f"{BASE}/dists/{suite}/main/source/Sources.xz")
+        if hashlib.sha256(raw).hexdigest() != m.group(1):
+            die(f"{suite}: Sources.xz does not match InRelease")
+        for st in stanzas(lzma.decompress(raw).decode("utf-8", "replace")):
+            if st.get("Package") != src or st.get("Version") != ver:
+                continue
+            with tempfile.TemporaryDirectory(prefix="fetchupstream.") as d:
+                dsc = None
+                for line in st.get("Checksums-Sha256", "").splitlines():
+                    if not line.strip():
+                        continue
+                    sha, size, name = line.split()
+                    data = fetch(f"{BASE}/{st['Directory']}/{name}")
+                    if hashlib.sha256(data).hexdigest() != sha or len(data) != int(size):
+                        die(f"{name}: checksum or size mismatch")
+                    with open(os.path.join(d, name), "wb") as f:
+                        f.write(data)
+                    if name.endswith(".dsc"):
+                        dsc = os.path.join(d, name)
+                r = subprocess.run(["reprepro", "-b", repro, "-S", st.get("Section", "misc").split("/")[-1],
+                                    "-P", st.get("Priority", "optional"), "includedsc", "upstream", dsc],
+                                   capture_output=True, text=True)
+                if r.returncode != 0:
+                    die("reprepro includedsc failed:\n" + r.stderr[-800:])
+            print(f"fetchupstream: {src} {ver} from {suite} verified and included into 'upstream'")
+            return
+    die(f"{src} {ver} not found in {', '.join(suites)}")
+
+
+if __name__ == "__main__":
+    main()

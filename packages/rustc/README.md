@@ -1,12 +1,28 @@
 Source: rustc
-Applies-To: 1.85.1+dfsg1-1+deb13u1
-Kind: build-fix
-Status: active
+Applies-To: 1.95.0+dfsg1-2 (from Debian sid, decisions 31 and 32)
+Kind: bootstrap note
+Status: no patches for 1.95
 
 # rustc
 
-## rustc without the profiler runtime (2026-11-24)
+## rustc 1.95.0 (2026-11-30)
 
-**Problem.** Its T2 build failed at install-deps (or would have): rustc links clang's `libclang_rt.profile` for its profiler builtins, from `libclang-rt-19-dev`, and Debian's `libclang-rt-19-dev` depends on `libc6-i386` (glibc's 32-bit C library), which Yohane can't install (decision 21). `0001` treats amd64 like the architectures Debian already builds without the profiler; `drop-build-deps` removes `libclang-rt-19-dev`. Missing until restored: `-C instrument-coverage` and PGO instrumentation. **Restore** when Yohane's own LLVM 19 (built without multilib, so its `libclang-rt-19-dev` has no `libc6-i386` dependency) is what builds resolve against: stage 2 on.
+libniji's source package needs rustc 1.95.0 or newer (decision 31), and trixie has 1.85.1, so Yohane builds
+Debian sid's `rustc 1.95.0+dfsg1-2`, fetched and verified by `tools/fetchupstream` into the `upstream` suite. It
+builds against LLVM 21 (`llvm-toolchain-21 1:21.1.8-15`, also from sid).
 
-**Change.** `drop-build-deps` lists `libclang-rt-19-dev` (applied by `tools/trimcontrol`), and `patches/0001-no-profiler-runtime.patch` changes `debian/rules` as described.
+Each rustc builds from the release before it (1.94), and Yohane had 1.85, so it is bootstrapped from a seed
+(decision 32), the way Debian brings up a new architecture:
+
+- **Stage 3** builds `1.95.0+dfsg1-2~ystage0`: Debian's source with an `orig-stage0` tarball holding upstream's
+  rustc 1.94.0 for amd64, made by Debian's own `debian/make_orig-stage0_tarball.sh` (every file checked against the
+  SHA256 in `src/stage0`, which is part of Debian's signed source), and with the rustc/cargo build dependencies
+  marked `[!amd64]` as that script instructs. It sorts below the real version.
+- **Stage 4** builds the unmodified `1.95.0+dfsg1-2` with stage 3's rustc 1.95. That is what the release ships;
+  the seed never does.
+
+## Retired: rustc 1.85.1 without the profiler runtime (2026-11-24)
+
+`1.85/drop-build-deps` and `1.85/patches/0001-no-profiler-runtime.patch` built trixie's 1.85.1 without
+`libclang-rt-19-dev` (Debian's depended on `libc6-i386`, decision 21). They stay here for the record; `tools/buildone`
+only reads `packages/rustc/patches` and `packages/rustc/drop-build-deps`, so 1.95 builds without them.
