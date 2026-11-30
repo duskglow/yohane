@@ -1,6 +1,6 @@
 diff -ruN a/debian/control b/debian/control
 --- a/debian/control	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/control	2026-11-30 18:07:47.713819327 +0000
++++ b/debian/control	2026-11-30 18:28:45.906710145 +0000
 @@ -109,16 +109,6 @@
   This plugin allows rsyslog to write syslog messages into a PostgreSQL
   database.
@@ -61,7 +61,7 @@ diff -ruN a/debian/control b/debian/control
  Package: rsyslog-hiredis
  Architecture: any
  Depends: ${shlibs:Depends},
-@@ -201,15 +162,6 @@
+@@ -201,24 +162,6 @@
   These plugins allow rsyslog to write syslog messages to Redis and read entries
   from it. Redis is a key-value database with optional persistency.
  
@@ -74,7 +74,16 @@ diff -ruN a/debian/control b/debian/control
 - This plugin allows rsyslog to send syslog messages via SNMPv1 and SNMPv2c
 - traps. By default, SNMPv2c is preferred.
 -
- Package: rsyslog-kubernetes
+-Package: rsyslog-kubernetes
+-Architecture: any
+-Depends: ${shlibs:Depends},
+-         ${misc:Depends},
+-         rsyslog (= ${binary:Version})
+-Description: Kubernetes metadata support for rsyslog
+- These plugins allow rsyslog to augment syslog messages with Kubernetes
+- metadata.
+-
+ Package: rsyslog-docker
  Architecture: any
  Depends: ${shlibs:Depends},
 diff -ruN a/debian/rsyslog-czmq.install b/debian/rsyslog-czmq.install
@@ -153,7 +162,7 @@ diff -ruN a/debian/rsyslog-czmq.README.Debian b/debian/rsyslog-czmq.README.Debia
 -	if CURVESERVER, this servers cert
 diff -ruN a/debian/rsyslog.install b/debian/rsyslog.install
 --- a/debian/rsyslog.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog.install	2026-11-30 18:07:47.686819198 +0000
++++ b/debian/rsyslog.install	2026-11-30 18:28:45.880710356 +0000
 @@ -22,7 +22,6 @@
  usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/lmzstdw.so
  usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmanon.so
@@ -198,6 +207,11 @@ diff -ruN a/debian/rsyslog-kafka.README.Debian b/debian/rsyslog-kafka.README.Deb
 -The full configuration details of this module, are found in the following file
 -(which is part of the rsyslog-doc package):
 -/usr/share/doc/rsyslog-doc/html/configuration/modules/omkafka.html
+diff -ruN a/debian/rsyslog-kubernetes.install b/debian/rsyslog-kubernetes.install
+--- a/debian/rsyslog-kubernetes.install	2026-09-06 06:18:19.000000000 +0000
++++ b/debian/rsyslog-kubernetes.install	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmkubernetes.so
 diff -ruN a/debian/rsyslog-mongodb.install b/debian/rsyslog-mongodb.install
 --- a/debian/rsyslog-mongodb.install	2026-09-06 06:18:19.000000000 +0000
 +++ b/debian/rsyslog-mongodb.install	1970-01-01 00:00:00.000000000 +0000
@@ -261,7 +275,7 @@ diff -ruN a/debian/rsyslog-snmp.install b/debian/rsyslog-snmp.install
 -usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omsnmp.so
 diff -ruN a/debian/rules b/debian/rules
 --- a/debian/rules	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rules	2026-11-30 18:07:47.684819189 +0000
++++ b/debian/rules	2026-11-30 18:28:45.878710372 +0000
 @@ -23,11 +23,11 @@
  		$(confflags) \
  		--enable-mysql \
@@ -277,7 +291,7 @@ diff -ruN a/debian/rules b/debian/rules
  		--enable-mail \
  		--enable-imfile \
  		--enable-imfile-tests \
-@@ -36,19 +36,19 @@
+@@ -36,29 +36,29 @@
  		--enable-gssapi-krb5 \
  		--enable-gnutls \
  		--enable-openssl \
@@ -301,9 +315,11 @@ diff -ruN a/debian/rules b/debian/rules
  		--enable-mmjsonparse \
  		--enable-mmutf8fix \
  		--enable-mmpstrucdata \
-@@ -57,8 +57,8 @@
+ 		--enable-mmsequence \
+ 		--enable-mmfields \
  		--enable-mmrm1stspace \
- 		--enable-mmkubernetes \
+-		--enable-mmkubernetes \
++		--disable-mmkubernetes \
  		--enable-imdocker \
 -		--enable-imczmq \
 -		--enable-omczmq \
