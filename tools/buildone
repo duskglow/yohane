@@ -196,6 +196,8 @@ if [ "$STAGE" = stage3 ] && [ -e "$pkgdir/stage3-self-repo" ]; then
   if [ -n "$s3src" ]; then
     s3pkgs=$(for x in $s3src; do printf 'src:%s ' "$x"; done | sed 's/ $//')
     pf=/etc/apt/preferences.d/yohane-stage3
+    # A pinned package already in the root (perl, perl-base) is only replaced by a dist-upgrade.
+    opts+=(--apt-distupgrade)
     opts+=(--chroot-setup-commands="echo 'Package: $s3pkgs' > $pf; echo 'Pin: release n=stage3' >> $pf; echo 'Pin-Priority: 1001' >> $pf; echo 'APT::Get::Allow-Downgrades \"true\";' > /etc/apt/apt.conf.d/99yohane-stage3")
   fi
 fi
