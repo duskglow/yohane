@@ -1,0 +1,32 @@
+#!/bin/sh
+# yohane-growroot: grow the root partition and its ext4 filesystem into free space after it.
+#
+# Run at boot by /etc/init.d/yohane-firstboot. After the release image is written to a larger disk
+# (or a VM's disk is enlarged), the root partition is extended to the end of the disk and the
+# filesystem grown while mounted. Does nothing when root is not an ext4 partition of a plain disk,
+# or when there is less than 16 MiB to gain, so it is safe on every boot.
+set -u
+src=$(findmnt -n -o SOURCE /) || exit 0
+case "$src" in /dev/*) ;; *) exit 0;; esac
+[ "$(findmnt -n -o FSTYPE /)" = ext4 ] || exit 0
+name=$(basename "$(readlink -f "$src")")
+[ -r "/sys/class/block/$name/partition" ] || exit 0
+part=$(cat "/sys/class/block/$name/partition")
+diskname=$(basename "$(readlink -f "/sys/class/block/$name/..")")
+disk=/dev/$diskname
+[ -b "$disk" ] || exit 0
+# sizes from sysfs, in 512-byte units
+disksize=$(cat "/sys/class/block/$diskname/size")
+start=$(cat "/sys/class/block/$name/start")
+size=$(cat "/sys/class/block/$name/size")
+free=$((disksize - start - size - 34))   # 33 sectors at the end hold the backup GPT
+[ "$free" -gt 32768 ] || exit 0
+echo "yohane-growroot: growing $src into $((free / 2048)) MiB of free space on $disk"
+# A disk image written to a bigger disk leaves the backup GPT where the image ended; move it to
+# the real end first, then extend the partition to the largest size that fits.
+sfdisk --relocate gpt-bak-std "$disk" >/dev/null 2>&1 || true
+echo ", +" | sfdisk --no-reread --no-tell-kernel -N "$part" "$disk" >/dev/null 2>&1 || {
+  echo "yohane-growroot: sfdisk could not extend partition $part of $disk" >&2; exit 1; }
+partx -u -n "$part" "$disk" || { echo "yohane-growroot: the kernel did not take the new size" >&2; exit 1; }
+resize2fs "$src" >/dev/null 2>&1 || { echo "yohane-growroot: resize2fs failed" >&2; exit 1; }
+echo "yohane-growroot: $src is now $(df -h / | awk 'NR==2 {print $2}')"

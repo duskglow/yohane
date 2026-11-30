@@ -14,6 +14,10 @@
 # ssh refuses root passwords (openssh's default). ssh host keys and the machine id are made on
 # first boot (/etc/init.d/yohane-firstboot), so every installed copy gets its own.
 #
+# Installing it: write yohane.img to a disk (dd) or use it as a VM disk of any size. At every boot
+# tools/yohane-growroot (installed as /usr/sbin/yohane-growroot) extends the root partition and
+# filesystem into any free space after it, so the system fills whatever disk it was written to.
+#
 # --final-source replaces the apt sources inside the image after installation (default
 # "deb https://apt.yohanelinux.com snowhalation main"), so an image built from an internal
 # archive points its users at the public one.
@@ -35,6 +39,8 @@ T=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 W=$(mktemp -d "$OUT/.mkdisk.XXXXXX"); chmod 1777 "$W"
 trap 'rm -rf "$W"' EXIT
+# staged where the build namespace's mapped root can read it
+cp "$T/yohane-growroot" "$W/yohane-growroot"; chmod 644 "$W/yohane-growroot"
 
 GRUBCFG='set timeout=3
 serial --unit=0 --speed=115200
@@ -56,9 +62,10 @@ FIRSTBOOT='#!/bin/sh
 # X-Start-Before:    ssh dbus
 # Default-Start:     S
 # Default-Stop:
-# Short-Description: Make the ssh host keys and machine id for this installation
+# Short-Description: Grow root to fill the disk; make ssh host keys and machine id
 ### END INIT INFO
 case "$1" in start)
+  [ -x /usr/sbin/yohane-growroot ] && /usr/sbin/yohane-growroot
   ls /etc/ssh/ssh_host_*_key >/dev/null 2>&1 || ssh-keygen -A
   [ -s /etc/machine-id ] || { dbus-uuidgen > /etc/machine-id 2>/dev/null || cat /proc/sys/kernel/random/uuid | tr -d - > /etc/machine-id; }
   ;;
@@ -73,6 +80,7 @@ MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uu
   --hook 'mkdir -p "$1/boot/efi" && printf "LABEL=yohane-root / ext4 errors=remount-ro 0 1\nLABEL=YOHANE-EFI /boot/efi vfat umask=0077 0 1\n" > "$1/etc/fstab"' \
   --hook "mkdir -p \"\$1/boot/grub\" && printf '%s\n' '$GRUBCFG' > \"\$1/boot/grub/grub.cfg\"" \
   --hook "chroot \"\$1\" grub-mkimage -O x86_64-efi -p /EFI/BOOT -o /tmp/BOOTX64.EFI $MODS && cp \"\$1/tmp/BOOTX64.EFI\" \"$W/\" && rm -f \"\$1/tmp/BOOTX64.EFI\"" \
+  --hook "cp \"$W/yohane-growroot\" \"\$1/usr/sbin/yohane-growroot\" && chmod 755 \"\$1/usr/sbin/yohane-growroot\"" \
   --hook "printf '%s\n' '$FIRSTBOOT' > \"\$1/etc/init.d/yohane-firstboot\" && chmod 755 \"\$1/etc/init.d/yohane-firstboot\" && chroot \"\$1\" update-rc.d yohane-firstboot defaults >/dev/null" \
   --hook 'rm -f "$1"/etc/ssh/ssh_host_*; : > "$1/etc/machine-id"; rm -f "$1/var/lib/dbus/machine-id"' \
   --hook "chroot \"\$1\" sh -c 'echo root:yohane | chpasswd && passwd -e root >/dev/null'" \
