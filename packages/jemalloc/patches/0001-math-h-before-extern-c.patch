@@ -1,0 +1,21 @@
+Description: Yohane: include <math.h> before the extern "C" block
+ libniji (snapshot 2026-11-29.2) declares issignaling and iscanonical as C++ overloads, which fail
+ ("conflicting declaration of C function") when <math.h> is first included inside the includer's
+ own extern "C" block, as jemalloc_preamble.h is here. Include it first. Reported to libniji; drop
+ this once the fix is imported. See packages/jemalloc/README.md.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+---
+--- a/src/jemalloc_cpp.cpp	2022-05-06 18:29:14.000000000 +0000
++++ b/src/jemalloc_cpp.cpp	2026-11-30 05:18:16.778159675 +0000
+@@ -3,6 +3,10 @@
+ 
+ #define JEMALLOC_CPP_CPP_
+ #ifdef __cplusplus
++// Yohane: libniji's <math.h> (snapshot 2026-11-29.2) has C++ overloads that can't be declared inside the
++// includer's extern "C" block; include it first, so the include below is a no-op. See packages/jemalloc/README.md.
++#include <math.h>
++
+ extern "C" {
+ #endif
+ 
