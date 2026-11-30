@@ -1,0 +1,6 @@
+libczmq-dev
+liblognorm-dev
+libmongoc-dev
+librdkafka-dev
+librelp-dev
+libsnmp-dev

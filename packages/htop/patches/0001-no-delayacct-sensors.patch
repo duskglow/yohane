@@ -1,0 +1,21 @@
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2025-04-26 20:37:07.000000000 +0000
++++ b/debian/rules	2026-11-30 18:08:04.116894096 +0000
+@@ -6,8 +6,7 @@
+ 
+ ifeq (linux,$(DEB_HOST_ARCH_OS))
+ 	ARCH_DEPENDENT_CONFIGURE_PARAMS = \
+-		--enable-affinity \
+-		--enable-delayacct
++		--enable-affinity
+ else
+ 	ARCH_DEPENDENT_CONFIGURE_PARAMS = \
+ 		--enable-hwloc
+@@ -17,7 +16,6 @@
+ ifeq (hurd,$(DEB_HOST_ARCH_OS))
+ 	ARCH_DEPENDENT_CONFIGURE_PARAMS+= --with-proc=/proc/
+ else
+-	ARCH_DEPENDENT_CONFIGURE_PARAMS+= --enable-sensors
+ endif
+ 
+ %:

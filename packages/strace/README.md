@@ -1,15 +1,11 @@
 Source: strace
 Applies-To: excalibur
-Kind: bootstrap
-Status: active
+Kind: release (decision 30)
+Status: drop-build-deps active
 
 # strace
 
-## T2 trim (2026-11-24): Bluetooth socket decoding
-
-**Bootstrap only (decisions 16 and 24).** Yohane builds strace without Bluetooth socket decoding, because it pulls in BlueZ and through it much of the desktop stack. Found with
-`tools/builddeps` and the min-cut analysis of 2026-11-24: T2 went from 833 sources to 269 with this batch.
-
-**How:** `drop-build-deps` lists `libbluetooth-dev`; `tools/buildone` removes them from `debian/control` with `tools/trimcontrol`. The binary packages that need them may then fail to build; if so, a patch under `patches/` drops them from `debian/control` too, and this section says which.
-
-**Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps`.
+Added for alpha 1 (2026-11-30). strace build-depends on `gcc-multilib` to decode 32-bit processes, and Yohane has no
+multilib (libniji is 64-bit only; decision 21). `drop-build-deps` removes it; `debian/rules` already configures with
+`--enable-mpers=check`, which builds without the 32-bit personality when the compiler can't target it. The strace64
+package is for i386 and isn't built on amd64 anyway.
