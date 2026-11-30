@@ -1,0 +1,5 @@
+# Stage 3 takes the binaries of the source listed below from the stage 3 archive (see tools/buildone).
+# Built against stage 2's, this source's binaries got a dependency floor with stage 2's +yohaneN suffix, which
+# stage 3's own +0yohaneN (decision 28) can't meet, so the stage 3 archive couldn't install them in stage 4.
+# Only for the stage 3 run of 2026-11-29; stage 4 builds from stage 3 alone and ignores this file.
+libdebian-installer
