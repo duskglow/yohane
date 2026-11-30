@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux</title>
+<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 1 is coming soon.">
+<link rel="icon" href="mascot.webp" type="image/webp">
+<style>
+  :root {
+    --bg: #fdf7fb;
+    --bg-band: #f6e9f3;
+    --card: #ffffff;
+    --ink: #24203a;
+    --muted: #5d5873;
+    --accent: #d63f8c;
+    --accent-ink: #ffffff;
+    --navy: #2c2f6b;
+    --gold: #c99a2e;
+    --line: #ead7e5;
+    --code-bg: #f3ecf6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15142a;
+      --bg-band: #1d1b38;
+      --card: #221f40;
+      --ink: #f1edf8;
+      --muted: #b8b1cf;
+      --accent: #f06aac;
+      --accent-ink: #1a1026;
+      --navy: #9ea6ff;
+      --gold: #e6bd5c;
+      --line: #36325c;
+      --code-bg: #2b2750;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code {
+    font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* hero */
+  .hero { background: var(--bg-band); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+    padding-top: 48px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3em 0.85em;
+    border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0.45em 0 0.25em;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.4em; max-width: 34em; }
+  .soon {
+    border-left: 4px solid var(--gold);
+    padding: 0.2em 0 0.2em 1em;
+    margin: 0 0 2em;
+  }
+  .soon strong { display: block; font-size: 1.15rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+  .button {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.6em 1.1em;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+  }
+  .button.primary { background: var(--accent); color: var(--accent-ink); }
+  .button.secondary { color: var(--accent); background: transparent; }
+  .mascot { align-self: end; text-align: center; }
+  .mascot img { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; }
+
+  /* sections */
+  section { padding: 48px 0 8px; }
+  h2 { font-size: 1.6rem; color: var(--navy); margin: 0 0 0.6em; }
+  h3 { font-size: 1.1rem; margin: 0 0 0.4em; }
+  p { margin: 0 0 1em; }
+  .lead { max-width: 46em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  ul.status { list-style: none; padding: 0; margin: 0; max-width: 46em; }
+  ul.status li { padding: 0.55em 0 0.55em 2em; position: relative; border-bottom: 1px solid var(--line); }
+  ul.status li:last-child { border-bottom: 0; }
+  ul.status li::before { position: absolute; left: 0.2em; font-weight: 700; }
+  ul.status li.done::before { content: "\2713"; color: #2f9e6a; }
+  ul.status li.now::before { content: "\25CF"; color: var(--gold); }
+  ul.status li.todo::before { content: "\25CB"; color: var(--muted); }
+  .alpha {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+    max-width: 46em;
+  }
+  .alpha ul { margin: 0.4em 0 0; padding-left: 1.2em; }
+  footer {
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer p { max-width: 52em; }
+
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 32px; }
+    .mascot { order: -1; }
+    .mascot img { max-width: 220px; }
+    .links { margin-bottom: 32px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">Alpha 1 &middot; snowhalation</span>
+      <h1>Yohane Linux</h1>
+      <p class="tagline">A complete Linux distribution where every program runs on
+        <strong>libniji</strong>, a new C library written from scratch.</p>
+      <div class="soon">
+        <strong>Coming soon.</strong>
+        The first alpha is in final testing. Disk images and the package archive will be published here.
+      </div>
+      <div class="links">
+        <a class="button primary" href="https://github.com/duskglow/yohane">Yohane on GitHub</a>
+        <a class="button secondary" href="https://github.com/duskglow/libniji">libniji on GitHub</a>
+      </div>
+    </div>
+    <div class="mascot">
+      <img src="mascot.webp" width="1493" height="1999"
+           alt="Yohane Linux's mascot: a penguin idol in a pink and navy stage outfit, singing into a microphone.">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="what">
+    <h2>What it is</h2>
+    <p class="lead">Yohane Linux is Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; rebuilt from source. The one big
+      difference is underneath everything else: in place of the GNU C library, every program links against libniji,
+      a clean-room C library that is binary-compatible with glibc 2.39. The rest stays as close to Debian and Devuan as
+      we can keep it: the same packages, apt and dpkg, and sysvinit as the init system.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Built from source</h3>
+        <p>About 440 source packages, nearly 1,800 binary packages, all compiled on libniji. Nothing in the system
+          links the GNU C library.</p>
+      </div>
+      <div class="card">
+        <h3>Builds itself</h3>
+        <p>Yohane compiles its own packages, compiler included. Two successive rebuilds produced the same code, so
+          the system doesn't depend on whatever it was first built with.</p>
+      </div>
+      <div class="card">
+        <h3>Familiar inside</h3>
+        <p>If you know Debian or Devuan, you already know Yohane: <code>apt</code>, <code>dpkg</code>,
+          <code>/etc/init.d</code>, the same layout and the same tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>What it's for</h2>
+    <p class="lead">A C library sits under nearly everything on a Linux system, so the real test of a new one is a
+      whole system built on it. Yohane is that test: if a distribution can boot, network, log people in, install
+      software and rebuild itself with libniji underneath, libniji works. Every bug the distribution turns up is a
+      bug libniji gets to fix.</p>
+    <p class="lead">It's also meant to be used. The alpha is a small server system you can boot in a virtual machine,
+      poke at and break, and we'd like to hear about it when you do.</p>
+  </section>
+
+  <section id="status">
+    <h2>Where it is now</h2>
+    <ul class="status">
+      <li class="done">The whole base system and its build tools rebuilt from source on libniji, twice, with the
+        same result.</li>
+      <li class="done">Boots under UEFI with sysvinit, gets an address by DHCP, and accepts console logins.</li>
+      <li class="done">Installs and updates software with apt from its own package archive.</li>
+      <li class="done">Builds C, C++, Perl and Python packages on itself with <code>dpkg-buildpackage</code>.</li>
+      <li class="now">Alpha 1: final testing of the disk image, and a few more everyday tools (sudo, rsync, tmux and
+        friends) joining the package set.</li>
+      <li class="todo">Package archive at <code>apt.yohanelinux.com</code>, with source packages alongside the
+        binaries.</li>
+      <li class="todo">An installer. For now Yohane comes as a ready-made disk image.</li>
+    </ul>
+  </section>
+
+  <section id="expectations">
+    <h2>Alpha means alpha</h2>
+    <div class="alpha">
+      <p>This is a first public release, made to show that the idea works and to find what doesn't. Please don't use
+        it for anything that matters yet. In particular:</p>
+      <ul>
+        <li>It's a small server system: no desktop, and only a few hundred source packages.</li>
+        <li>There is no installer yet; you get a disk image for a virtual machine or a spare disk.</li>
+        <li>UEFI only, and Secure Boot must be turned off.</li>
+        <li>libniji's source is on GitHub, but it isn't packaged in the archive yet, so the distribution can't yet be
+          rebuilt entirely from the archive's own sources. Every other package ships its source.</li>
+        <li>Expect bugs. Some will be ours, some libniji's; both get fixed.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
