@@ -184,13 +184,20 @@ if [ "$STAGE" = stage1 ] && [ -e "$pkgdir/stage1-bootstrap-repo" ]; then
     opts+=(--chroot-setup-commands="echo 'Package: $pinned' > $pf; echo 'Pin: release n=bootstrap' >> $pf; echo 'Pin-Priority: 990' >> $pf; echo 'APT::Get::Allow-Downgrades \"true\";' > /etc/apt/apt.conf.d/99yohane-bootstrap")
   fi
 fi
-# A stage 3 source that declares packages/<source>/stage3-self-repo also resolves its build dependencies from the
-# stage 3 archive ($YOHANE_ARCHIVE/stage3), where they exist. Stage 2 was built by a gcc without default PIE (see
+# A stage 3 source that declares packages/<source>/stage3-self-repo takes the binaries of the sources listed there
+# from the stage 3 archive ($YOHANE_ARCHIVE/stage3). Stage 2 was built by a gcc without default PIE (see
 # packages/gcc-14/README.md, 0004), so its static archives (libcamlrun.a, libpng.a, libffi.a, ...) can't go into
-# stage 3's PIE executables; stage 3's own builds of them can. Stage 3's +0yohaneN versions sort above stage 2's
-# +yohaneN, so apt takes them without pinning. Stage 4 builds from stage 3 alone, so it needs none of this.
+# stage 3's PIE executables; stage 3's own builds of them can. Stage 3's +0yohaneN versions sort BELOW stage 2's
+# +yohaneN ("+" ends before "+yohane"), so the listed sources are pinned to stage 3 above 1000, and downgrades are
+# allowed for this build. Everything else still comes from stage 2. Stage 4 builds from stage 3 alone and ignores it.
 if [ "$STAGE" = stage3 ] && [ -e "$pkgdir/stage3-self-repo" ]; then
   opts+=(--extra-repository="deb ${YOHANE_ARCHIVE:?set YOHANE_ARCHIVE (Yohane archive URL)}/stage3 stage3 main")
+  s3src=$(grep -v '^#' "$pkgdir/stage3-self-repo" | tr -d '\r' | tr -s ' \n' ' ' | sed 's/^ //; s/ $//')
+  if [ -n "$s3src" ]; then
+    s3pkgs=$(for x in $s3src; do printf 'src:%s ' "$x"; done | sed 's/ $//')
+    pf=/etc/apt/preferences.d/yohane-stage3
+    opts+=(--chroot-setup-commands="echo 'Package: $s3pkgs' > $pf; echo 'Pin: release n=stage3' >> $pf; echo 'Pin-Priority: 1001' >> $pf; echo 'APT::Get::Allow-Downgrades \"true\";' > /etc/apt/apt.conf.d/99yohane-stage3")
+  fi
 fi
 if [ -n "$profiles" ]; then
   opts+=(--profiles="$profiles")
