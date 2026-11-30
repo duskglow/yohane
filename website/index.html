@@ -239,9 +239,12 @@
       </div>
       <div class="card">
         <h3>Built for speed, too</h3>
-        <p>libniji is designed for performance, not just correctness. On its own benchmarks it already averages
-          0.88&times; glibc's cost: some calls are much faster, a few are still slower. The goal, not reached yet,
-          is to match or beat glibc everywhere.</p>
+        <p>libniji is designed for performance, not just correctness. On its own microbenchmarks, the median
+          library call outside the math library runs in 0.86 of glibc 2.39's instructions, and some calls, such as
+          <code>snprintf</code> of a large <code>%f</code>, take under a fifth. Others are still slower, and the math
+          library is well behind. Parity or better everywhere is the goal, not yet reached.
+          (<a href="https://github.com/duskglow/libniji/blob/main/docs/benchmarks.md">Method and full results</a>;
+          single calls, not whole programs, measured in November 2026.)</p>
       </div>
     </div>
     <p class="lead" style="margin-top:1em">A library like that has to prove itself on real software, and that's
