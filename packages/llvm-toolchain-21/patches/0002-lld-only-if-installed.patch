@@ -1,7 +1,7 @@
 diff -ruN a/debian/rules b/debian/rules
---- a/debian/rules	2026-11-30 22:33:25.831985011 +0000
-+++ b/debian/rules	2026-11-30 22:33:39.956807344 +0000
-@@ -540,7 +540,7 @@
+--- a/debian/rules	2026-11-30 22:58:11.609566504 +0000
++++ b/debian/rules	2026-11-30 22:58:48.703209760 +0000
+@@ -540,10 +540,13 @@
  LLD_ARCHS := amd64 arm64 armel armhf i386 mipsel mips64el ppc64el s390x sparc m68k ppc64 sparc64 x32 riscv64 loong64
  # some lld archs are unusable for the bootstrap
  LLD_BUILD_ARCHS := $(filter-out m68k mipsel mips64el ppc64 sparc sparc64 x32, $(LLD_ARCHS))
@@ -10,3 +10,9 @@ diff -ruN a/debian/rules b/debian/rules
  
  # don't use gold anymore, but the BFD linker instead on these archs
  BINUTILS_ARCHS := alpha m68k mipsel mips64el powerpc ppc64 sparc sparc64 x32 hurd-i386 hurd-amd64
++ifneq ($(LLD_INSTALLED),yes)
++  BINUTILS_ARCHS += amd64
++endif
+ 
+ ifneq (,$(filter $(DISTRO), stretch buster bullseye bookworm xenial bionic focal jammy))
+   LLD_BUILD_ARCHS := $(filter-out riscv64 s390x, $(LLD_BUILD_ARCHS))

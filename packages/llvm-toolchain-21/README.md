@@ -24,7 +24,8 @@ changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 li
 
 - **`0002-lld-only-if-installed.patch`:** `LLD_INSTALLED` ended in `; echo yes`, so it was "yes" whether or not
   lld was installed, and with `lld` dropped the build passed `-DLLVM_USE_LINKER=lld` and stopped ("cannot find
-  'ld'"). It now checks dpkg's status, so without lld the default linker is used. (Debian always has lld, so this
-  never shows there.)
+  'ld'"). It now checks dpkg's status, and without lld amd64 joins `BINUTILS_ARCHS`, so it links with binutils'
+  BFD linker (the rules otherwise stop: "unknown build linker for architecture amd64"). (Debian always has lld, so
+  neither shows there.)
 
 Restore each when Yohane builds what it needs.
