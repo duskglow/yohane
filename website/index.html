@@ -108,6 +108,7 @@
   p { margin: 0 0 1em; }
   .lead { max-width: 46em; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -145,7 +146,7 @@
     .mascot { order: -1; }
     .mascot img { max-width: 220px; }
     .links { margin-bottom: 32px; }
-    .grid { grid-template-columns: 1fr; }
+    .grid, .grid.two { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -218,7 +219,7 @@
       build on glibc's code. Its own principles put it plainly: glibc is <em>a specification, not a foundation</em>.
       The binary interface stays the same, so existing programs run unchanged. Behind that interface, every decision
       is libniji's own, made for a reason it can state.</p>
-    <div class="grid">
+    <div class="grid two">
       <div class="card">
         <h3>Safety by construction</h3>
         <p>Unsafe code is confined to the thin layer that meets C callers and the kernel. The rest of the library is
@@ -235,6 +236,12 @@
         <h3>Correctness first</h3>
         <p>Where its maths claims correctly rounded results, that is proven and tested. Its tests must be able to
           fail, and every bug it fixes gets a regression test so it stays fixed.</p>
+      </div>
+      <div class="card">
+        <h3>Built for speed, too</h3>
+        <p>libniji is designed for performance, not just correctness. On its own benchmarks it already averages
+          0.88&times; glibc's cost: some calls are much faster, a few are still slower. The goal, not reached yet,
+          is to match or beat glibc everywhere.</p>
       </div>
     </div>
     <p class="lead" style="margin-top:1em">A library like that has to prove itself on real software, and that's
