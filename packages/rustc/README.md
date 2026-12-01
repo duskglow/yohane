@@ -1,7 +1,7 @@
 Source: rustc
 Applies-To: 1.95.0+dfsg1-2 (from Debian sid, decisions 31 and 32)
 Kind: bootstrap note
-Status: no patches for 1.95
+Status: 0001 active
 
 # rustc
 
@@ -23,6 +23,18 @@ Each rustc builds from the release before it (1.94), and Yohane had 1.85, so it 
 
 In stage 3, `stage3-self-repo` takes LLVM 21 from the stage 3 archive: stage 2 never built it. The docs build
 dependency `node-fortawesome-fontawesome-free` (Architecture: all, not needed by 1.85) is imported from trixie.
+
+## 0001: cargo accepts trixie's libgit2 (2026-12-01)
+
+**Problem.** rustc 1.95 builds cargo too, and cargo's vendored `libgit2-sys 0.18.3` asks pkg-config for libgit2
+1.9.2 or newer. Trixie has 1.9.0 (`1.9.0+ds-2+deb13u1`), so the probe fails, the build script falls back to the
+bundled libgit2, which Debian's source removes, and it panics (`build.rs` "No such file or directory"). Sid has
+1.9.7, which is why Debian's own sid build doesn't hit it.
+
+**Fix.** Debian's trixie backport of rustc (`1.97.1+dfsg1-1~bpo13+1`, and the same for 1.95) carries
+`debian/patches/vendor/libgit2-sys-relax-libgit2-dependency.patch`, which lowers the bound to 1.9.0 ("the changes are
+not required for cargo"). 0001 is that patch, unchanged. Debian's `debian/rules` already drops the checksums of
+patched vendored crates, so cargo accepts the edit. The source version becomes `...yohane1`.
 
 ## Retired: rustc 1.85.1 without the profiler runtime (2026-11-24)
 
