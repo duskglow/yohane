@@ -296,6 +296,27 @@ report rests on.
   `autopkgtest`, `diffoscope`, `zstd`, and access to KVM.
 - Coordination host: `reprepro`, `gnupg`, `sqlite3`, `zstd`.
 
+## 12. Future work
+
+Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the server set as one suite,
+`snowhalation`, plus a disk image. Further alphas keep the `snowhalation` name. Work still to come, in no fixed order:
+
+- **An updates tree** (owner, 2026-12-01). Suites beside `snowhalation`, as Debian has `-updates` and
+  `-security`, so fixes reach installed systems without republishing the release suite. Section 3's suite names were
+  chosen to leave room for these.
+- **An ISO installer, even a basic one** (owner, 2026-12-01). Today Yohane comes only as a disk image to write with
+  `dd`, which grows its root partition on first boot (`tools/mkdisk`, `tools/yohane-growroot`).
+- **Tracking upstream security fixes** (owner, 2026-12-01). The daily job of section 3 ("Following Devuan") isn't
+  built yet. Until it is, the snapshot importer's mirror check is the only thing that notices a changed source (on
+  2026-12-01 it found Debian's exim4 `+deb13u6`). The job should follow Debian's and Devuan's security and point
+  releases, rebuild what changed first, and publish into the updates tree.
+- **libniji as a source package in the archive** (decisions 31 and 32), so the system rebuilds from the archive's
+  own sources. In progress: rustc 1.95 is being bootstrapped for it.
+- **Later, already decided:** BIOS boot (decision 21); ghc and Haskell brought up "the right way" (14); the full
+  pass with documentation, tests and optional features (15, 16); reproducible builds, with a fixed build path and
+  changelog date (29); the big packages, built on request (24, 25); turning on the shadow stack (23).
+- **The next release, `aspire`** (decision 33), after the first full version of Snow Halation.
+
 ## Decisions
 
 The owner's decisions, 2026-11-15.
@@ -331,3 +352,8 @@ The owner's decisions, 2026-11-15.
 | 27 | How bound is Yohane to Devuan's and Debian's choices? | **Not at all: they are a seed** (owner, 2026-11-25: "Think of Devuan like a 'copy on write' filesystem. It's providing us with a seed. But we can modify that seed as much as we want to get the results we want. ... there is absolutely no reason we should be constrained to *any* of their architectural decisions. We might choose to go along with some of them for convenience, but that's a choice, not a requirement."). Yohane starts from Devuan's and Debian's packages because that is the fastest way to a working system, and a from-scratch redo may come later. Where one of their choices gets in the way (versions, vendor, dependency shapes, packaging layout, defaults), Yohane changes it and documents the change (`packages/<source>/`, or here). Following them is a convenience to weigh, never a reason on its own. Decisions 11, 24 and 26 are instances. |
 | 28 | Which suffix do Yohane's own builds carry? | **`+0yohane1`, from stage 3 on** (owner, 2026-11-29, amending 26). `+yohane1` sorts above Debian's later updates of the same version: `1:4.17.4-2+deb13u1+yohane1` < `1:4.17.4-2+yohane1`, because where the two first differ `d` sorts before `y`. Found when shadow's security update was silently skipped by reprepro; installed systems would never have upgraded to such an update either. `+0yohane1` sorts like Debian's binNMU `+b1`: above the plain version, below every `+debNNuM` update. Stage 2 keeps `+yohane1` (its builds are published). Because the suffix changes the bytes, stage 3 (built from stage 2, into its own archive) can't be compared with stage 2; **stage 4** rebuilds everything from stage 3's archive and is compared with stage 3, and the fixpoint ships. |
 
+| 29 | Must stages 3 and 4 be byte-identical? | **No: accepted as the fixpoint without byte-identity** (owner, 2026-11-30: "what we really want is for programs to work properly and not fail"). Of 1,294 differing packages, 1,225 differed only in the random build path and the build-time changelog date (the code was identical); the rest came from stage 3 being compiled by stage 2's compiler (version strings, static runtime objects) and one PNG timestamp. Reproducible builds are a later improvement. |
+| 30 | When is it released? | **Now, as an alpha** (owner, 2026-11-30: "Once the branding's right and we have an installable image, I see no reason not to make it available, with the proper expectations."). "Yohane Linux 0 alpha 1 (snowhalation)", `VERSION_ID=0`, at `apt.yohanelinux.com`: one suite, `snowhalation`, with full source packages, and a disk image in `images/`. libniji's source package is a to-do, not a blocker. |
+| 31 | libniji's source package needs a newer Rust than trixie's 1.85 | **Package whatever toolchain it needs** (owner, 2026-11-30: "this does fit square into the 'this is debian/devuan based, not a port' ethos - so whatever we end up needing to do, we do."). libniji needs rustc 1.95, which builds against LLVM 21; both come from Debian sid's sources. |
+| 32 | How is rustc 1.95 bootstrapped? | **From a seed** (owner, 2026-11-30). Each rustc builds with the release before it, so stage 3 builds Debian's 1.95 source with upstream's 1.94.0 binaries as the seed (`1.95.0+dfsg1-2~ystage0`, made by Debian's own `debian/make_orig-stage0_tarball.sh`, every file checked against the hashes in the signed source), and stage 4 rebuilds the unmodified 1.95 with it. The seed never ships. |
+| 33 | Release names | **Alphas stay `snowhalation`; the next release is `aspire`** (owner, 2026-12-01), and work on it starts after the first full version of Snow Halation. |

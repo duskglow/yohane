@@ -127,7 +127,9 @@
         boot it grows to fill its disk, makes its ssh host keys, and asks for a new root password.</li>
       <li class="now">libniji as a source package in the archive, so the whole system can be rebuilt from its own
         sources. libniji needs a newer Rust compiler (1.95), which Yohane is bootstrapping now.</li>
-      <li class="todo">An installer. For now Yohane comes as a ready-made disk image.</li>
+      <li class="todo">An installer ISO, even a basic one. For now Yohane comes as a ready-made disk image.</li>
+      <li class="todo">Security updates: following Debian's and Devuan's security fixes, published in an updates
+        suite beside <code>snowhalation</code>.</li>
     </ul>
   </section>
 
@@ -142,6 +144,8 @@
         <li>UEFI only, and Secure Boot must be turned off.</li>
         <li>libniji's source is on GitHub, but it isn't packaged in the archive yet, so the distribution can't yet be
           rebuilt entirely from the archive's own sources. Every other package ships its source.</li>
+        <li>Security fixes from Debian and Devuan aren't followed automatically yet, so don't expose it to
+          anything you don't trust.</li>
         <li>Expect bugs. Some will be ours, some libniji's; both get fixed.</li>
       </ul>
     </div>
