@@ -90,6 +90,9 @@ passwd alice</code></pre>
     <p>Then <code>ssh alice@<var>address</var></code> (or <code>ssh -p 2222 alice@localhost</code> in the QEMU example)
       and use <code>sudo</code> when you need root. Or put your public key in
       <code>/root/.ssh/authorized_keys</code>.</p>
+    <p>Only the <code>C.UTF-8</code> locale is set up. If programs warn &ldquo;Cannot set LC_CTYPE&rdquo; (ssh passes
+      your own machine's language setting along), generate yours:</p>
+<pre><code>dpkg-reconfigure locales</code></pre>
   </section>
 
   <section id="apt">
@@ -104,6 +107,8 @@ apt install tmux</code></pre>
   <section id="expectations">
     <h2>Before you rely on it</h2>
     <div class="alpha">
+      <p>Many of the base tools have no manual pages yet: they were built without documentation during the
+        bootstrap, and come back with the full rebuild.</p>
       <p>This is an alpha. Don't use it for anything that matters yet. Expect bugs, some ours and some libniji's.
         Please report them at <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a>.
         There is no installer yet. This image is the way in.</p>
