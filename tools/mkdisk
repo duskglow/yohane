@@ -73,10 +73,13 @@ esac
 exit 0'
 MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uuid configfile echo test boot all_video efi_gop gfxterm serial terminal"
 
+# eth0 is "auto", not "allow-hotplug": udev's hotplug ifup runs during coldplug, while / is still read-only,
+# so dhcpcd's hook could not write /etc/resolv.conf and the system had no DNS. The networking init script
+# runs after the filesystems are mounted read-write.
 "$T"/mkimage --no-mirror --release --hostname yohane \
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
   --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils" \
-  --hook 'printf "auto lo\niface lo inet loopback\n\nallow-hotplug eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
+  --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
   --hook 'mkdir -p "$1/boot/efi" && printf "LABEL=yohane-root / ext4 errors=remount-ro 0 1\nLABEL=YOHANE-EFI /boot/efi vfat umask=0077 0 1\n" > "$1/etc/fstab"' \
   --hook "mkdir -p \"\$1/boot/grub\" && printf '%s\n' '$GRUBCFG' > \"\$1/boot/grub/grub.cfg\"" \
   --hook "chroot \"\$1\" grub-mkimage -O x86_64-efi -p /EFI/BOOT -o /tmp/BOOTX64.EFI $MODS && cp \"\$1/tmp/BOOTX64.EFI\" \"$W/\" && rm -f \"\$1/tmp/BOOTX64.EFI\"" \

@@ -8,6 +8,9 @@
 # --no-mirror builds from the --source lines alone (a Yohane-only image: its own
 # archive, no Devuan), trusting only the --keyring-file keyrings. --hook CMD adds
 # an mmdebstrap customize hook ("$1" is the root tree), run before the image is made.
+# The image never keeps the build host's /etc/resolv.conf (mmdebstrap copies it in and would remove it only
+# after the hooks, but root.ext4 is made in a hook): it gets an empty one, which the DHCP client fills, plus
+# a standard /etc/hosts. /tmp's contents (mmdebstrap's temporary apt configuration) stay out too.
 # --hostname sets the image's hostname (default yohane-test). --release leaves out the
 # boot-test marker script and checks (an image for people, not for tools/boottest).
 # A hook may write /etc/fstab; otherwise it gets the test image's /dev/vda line.
@@ -135,9 +138,11 @@ mmdebstrap --mode=unshare --variant=minbase --format=null \
   --customize-hook='echo "T0:23:respawn:/sbin/getty -L ttyS0 115200 vt100" >> "$1/etc/inittab"' \
   --customize-hook='grep -q "^[^#]" "$1/etc/fstab" 2>/dev/null || echo "/dev/vda / ext4 errors=remount-ro 0 1" > "$1/etc/fstab"' \
   --customize-hook="echo $HOSTNAME_ > \"\$1/etc/hostname\"" \
+  --customize-hook='rm -f "$1/etc/apt/apt.conf.d/00mmdebstrap" "$1/etc/apt/apt.conf.d/99mmdebstrap" "$1/etc/dpkg/dpkg.cfg.d/99mmdebstrap" "$1/etc/resolv.conf" && : > "$1/etc/resolv.conf"' \
+  --customize-hook='[ -e "$1/etc/hosts" ] || printf "127.0.0.1\tlocalhost\n127.0.1.1\t%s\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n" "$(cat "$1/etc/hostname")" > "$1/etc/hosts"' \
   --customize-hook='rm -f "$1"/var/cache/apt/*.bin; rm -rf "$1"/var/lib/apt/lists/*' \
   --customize-hook="cp -L \"\$1\"/vmlinuz \"$STAGE/vmlinuz\" && cp -L \"\$1\"/initrd.img \"$STAGE/initrd.img\"" \
-  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && mke2fs -q -t ext4 -L yohane-root -d \"$STAGE/tree\" \"$STAGE/root.ext4\" \$(( sz * 13 / 10 + 256 ))M; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
+  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* --exclude=./tmp/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && mke2fs -q -t ext4 -L yohane-root -d \"$STAGE/tree\" \"$STAGE/root.ext4\" \$(( sz * 13 / 10 + 256 ))M; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
   "$SUITE" /dev/null - <<<"$SOURCES" || { echo "mkimage: mmdebstrap failed; image hook said:" >&2; cat "$STAGE/hook.log" >&2 2>/dev/null; exit 1; }
 
 for f in root.ext4 vmlinuz initrd.img; do mv -f "$STAGE/$f" "$OUTDIR/$f"; done
