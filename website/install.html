@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Yohane Linux</title>
+<meta name="description" content="How to download, check and boot the Yohane Linux 0 alpha 1 disk image.">
+<link rel="icon" href="mascot.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Installing alpha 1</h1>
+    <p class="tagline">Yohane Linux 0 alpha 1 (snowhalation) comes as a ready-to-boot disk image. Write it to a disk
+      or give it to a virtual machine, and on first boot it fills whatever space it's given.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="need">
+    <h2>What you need</h2>
+    <ul>
+      <li>A 64-bit x86 computer or virtual machine that boots with <strong>UEFI</strong>. Secure Boot must be off;
+        legacy BIOS boot isn't supported.</li>
+      <li>A disk of 4&nbsp;GiB or more. The image is 4&nbsp;GiB; on first boot it grows to fill the whole disk.</li>
+      <li>A wired network with DHCP, if you want to reach it over the network or install packages.</li>
+    </ul>
+    <p>We test it with QEMU/KVM. Other hypervisors and real hardware should work if they boot UEFI, but haven't
+      been tried yet. <a href="https://github.com/duskglow/yohane/issues">Tell us</a> how it goes.</p>
+  </section>
+
+  <section id="download">
+    <h2>1. Download and check it</h2>
+    <p>Everything is in <a href="https://apt.yohanelinux.com/images/">apt.yohanelinux.com/images/</a>. The checksum
+      file is signed with the same key that signs the package archive.</p>
+<pre><code>wget https://apt.yohanelinux.com/images/yohane-0-alpha1-amd64.img.xz
+wget https://apt.yohanelinux.com/images/SHA256SUMS
+wget https://apt.yohanelinux.com/images/SHA256SUMS.gpg
+wget https://apt.yohanelinux.com/yohane-archive-keyring.gpg
+
+gpgv --keyring ./yohane-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS
+sha256sum -c SHA256SUMS</code></pre>
+    <p><code>gpgv</code> should report a good signature, and <code>sha256sum</code> should print
+      <code>OK</code>.</p>
+  </section>
+
+  <section id="vm">
+    <h2>2a. In a virtual machine</h2>
+    <p>Unpack the image, give it some room to grow, and boot it with UEFI firmware. With QEMU (the firmware path
+      varies between distributions; on Debian it comes from the <code>ovmf</code> package):</p>
+<pre><code>xz -dk yohane-0-alpha1-amd64.img.xz
+truncate -s 20G yohane-0-alpha1-amd64.img
+
+qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
+  -bios /usr/share/ovmf/OVMF.fd \
+  -drive file=yohane-0-alpha1-amd64.img,format=raw,if=virtio \
+  -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 \
+  -nographic</code></pre>
+    <p>With <code>-nographic</code> the system's serial console is your terminal. Port 2222 on your machine is
+      forwarded to the guest's ssh.</p>
+  </section>
+
+  <section id="disk">
+    <h2>2b. On a real disk</h2>
+    <div class="alpha">
+      <p><strong>This erases the whole target disk.</strong> Check the device name twice with <code>lsblk</code>
+        first.</p>
+    </div>
+<pre><code>xz -dc yohane-0-alpha1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+    <p>Replace <code>/dev/sdX</code> with the disk. Then turn Secure Boot off in the firmware settings and boot from
+      that disk.</p>
+  </section>
+
+  <section id="first-boot">
+    <h2>3. First boot</h2>
+    <p>The first boot takes a little longer: Yohane grows the root filesystem to fill the disk, generates the ssh host
+      keys, and creates this machine's ID. Then log in on the console:</p>
+    <ul>
+      <li>User <code>root</code>, password <code>yohane</code>.</li>
+      <li>You're asked to choose a new root password straight away.</li>
+    </ul>
+    <p>The network comes up by DHCP on the first wired interface (<code>eth0</code>). As on Debian, root can't log in
+      over ssh with a password. Add your own user for that:</p>
+<pre><code>useradd -m -s /bin/bash -G sudo alice
+passwd alice</code></pre>
+    <p>Then <code>ssh alice@<var>address</var></code> (or <code>ssh -p 2222 alice@localhost</code> in the QEMU example)
+      and use <code>sudo</code> when you need root. Or put your public key in
+      <code>/root/.ssh/authorized_keys</code>.</p>
+  </section>
+
+  <section id="apt">
+    <h2>4. Installing software</h2>
+    <p>apt is already set up for Yohane's archive, so it works the way it does on Debian:</p>
+<pre><code>apt update
+apt install tmux</code></pre>
+    <p>The archive is small for now: the base system, build tools and a set of everyday utilities, all built on
+      libniji. If something you need is missing, <a href="https://github.com/duskglow/yohane/issues">ask</a>.</p>
+  </section>
+
+  <section id="expectations">
+    <h2>Before you rely on it</h2>
+    <div class="alpha">
+      <p>This is an alpha. Don't use it for anything that matters yet. Expect bugs, some ours and some libniji's.
+        Please report them at <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a>.
+        There is no installer yet. This image is the way in.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

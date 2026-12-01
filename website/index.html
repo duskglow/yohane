@@ -4,151 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohane Linux</title>
-<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 1 is coming soon.">
+<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 1 is out.">
 <link rel="icon" href="mascot.webp" type="image/webp">
-<style>
-  :root {
-    --bg: #fdf7fb;
-    --bg-band: #f6e9f3;
-    --card: #ffffff;
-    --ink: #24203a;
-    --muted: #5d5873;
-    --accent: #d63f8c;
-    --accent-ink: #ffffff;
-    --navy: #2c2f6b;
-    --gold: #c99a2e;
-    --line: #ead7e5;
-    --code-bg: #f3ecf6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15142a;
-      --bg-band: #1d1b38;
-      --card: #221f40;
-      --ink: #f1edf8;
-      --muted: #b8b1cf;
-      --accent: #f06aac;
-      --accent-ink: #1a1026;
-      --navy: #9ea6ff;
-      --gold: #e6bd5c;
-      --line: #36325c;
-      --code-bg: #2b2750;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  a { color: var(--accent); text-underline-offset: 2px; }
-  a:hover { text-decoration-thickness: 2px; }
-  code {
-    font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    background: var(--code-bg);
-    padding: 0.1em 0.35em;
-    border-radius: 4px;
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-  /* hero */
-  .hero { background: var(--bg-band); border-bottom: 1px solid var(--line); overflow: hidden; }
-  .hero .wrap {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 24px;
-    align-items: center;
-    padding-top: 48px;
-  }
-  .badge {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.3em 0.85em;
-    border-radius: 999px;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 6vw, 3.6rem);
-    line-height: 1.05;
-    margin: 0.45em 0 0.25em;
-    color: var(--navy);
-    letter-spacing: -0.01em;
-  }
-  .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.4em; max-width: 34em; }
-  .soon {
-    border-left: 4px solid var(--gold);
-    padding: 0.2em 0 0.2em 1em;
-    margin: 0 0 2em;
-  }
-  .soon strong { display: block; font-size: 1.15rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
-  .button {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 0.6em 1.1em;
-    border-radius: 10px;
-    border: 2px solid var(--accent);
-  }
-  .button.primary { background: var(--accent); color: var(--accent-ink); }
-  .button.secondary { color: var(--accent); background: transparent; }
-  .mascot { align-self: end; text-align: center; }
-  .mascot img { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; }
-
-  /* sections */
-  section { padding: 48px 0 8px; }
-  h2 { font-size: 1.6rem; color: var(--navy); margin: 0 0 0.6em; }
-  h3 { font-size: 1.1rem; margin: 0 0 0.4em; }
-  p { margin: 0 0 1em; }
-  .lead { max-width: 46em; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
-  .grid.two { grid-template-columns: repeat(2, 1fr); }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-  }
-  .card p:last-child { margin-bottom: 0; }
-  ul.status { list-style: none; padding: 0; margin: 0; max-width: 46em; }
-  ul.status li { padding: 0.55em 0 0.55em 2em; position: relative; border-bottom: 1px solid var(--line); }
-  ul.status li:last-child { border-bottom: 0; }
-  ul.status li::before { position: absolute; left: 0.2em; font-weight: 700; }
-  ul.status li.done::before { content: "\2713"; color: #2f9e6a; }
-  ul.status li.now::before { content: "\25CF"; color: var(--gold); }
-  ul.status li.todo::before { content: "\25CB"; color: var(--muted); }
-  .alpha {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 16px 20px;
-    max-width: 46em;
-  }
-  .alpha ul { margin: 0.4em 0 0; padding-left: 1.2em; }
-  footer {
-    margin-top: 56px;
-    border-top: 1px solid var(--line);
-    padding: 24px 0 40px;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  footer p { max-width: 52em; }
-
-  @media (max-width: 760px) {
-    .hero .wrap { grid-template-columns: 1fr; padding-top: 32px; }
-    .mascot { order: -1; }
-    .mascot img { max-width: 220px; }
-    .links { margin-bottom: 32px; }
-    .grid, .grid.two { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -160,11 +18,13 @@
       <p class="tagline">A complete Linux distribution where every program runs on
         <strong>libniji</strong>, a new C library written from scratch.</p>
       <div class="soon">
-        <strong>Coming soon.</strong>
-        The first alpha is in final testing. Disk images and the package archive will be published here.
+        <strong>Alpha 1 is out.</strong>
+        Download the disk image and follow the <a href="install.html">installation guide</a>. Its package archive
+        is live at <code>apt.yohanelinux.com</code>.
       </div>
       <div class="links">
-        <a class="button primary" href="https://github.com/duskglow/yohane">Yohane on GitHub</a>
+        <a class="button primary" href="install.html">Install alpha 1</a>
+        <a class="button secondary" href="https://github.com/duskglow/yohane">Yohane on GitHub</a>
         <a class="button secondary" href="https://github.com/duskglow/libniji">libniji on GitHub</a>
       </div>
     </div>
@@ -186,7 +46,7 @@
     <div class="grid">
       <div class="card">
         <h3>Built from source</h3>
-        <p>About 440 source packages, nearly 1,800 binary packages, all compiled on libniji. Nothing in the system
+        <p>About 450 source packages, more than 1,800 binary packages, all compiled on libniji. Nothing in the system
           links the GNU C library.</p>
       </div>
       <div class="card">
@@ -257,13 +117,16 @@
     <ul class="status">
       <li class="done">The whole base system and its build tools rebuilt from source on libniji, twice, with the
         same result.</li>
-      <li class="done">Boots under UEFI with sysvinit, gets an address by DHCP, and accepts console logins.</li>
-      <li class="done">Installs and updates software with apt from its own package archive.</li>
+      <li class="done">Boots under UEFI with sysvinit, gets its address and DNS by DHCP, and accepts console and
+        ssh logins, with OpenSSH's sandbox fully on.</li>
+      <li class="done">Package archive live at <code>apt.yohanelinux.com</code>, with source packages alongside
+        the binaries. Installs and updates software with apt.</li>
       <li class="done">Builds C, C++, Perl and Python packages on itself with <code>dpkg-buildpackage</code>.</li>
-      <li class="now">Alpha 1: final testing of the disk image, and a few more everyday tools (sudo, rsync, tmux and
-        friends) joining the package set.</li>
-      <li class="todo">Package archive at <code>apt.yohanelinux.com</code>, with source packages alongside the
-        binaries.</li>
+      <li class="done">Everyday tools in the package set: sudo, rsync, tmux, screen, htop, strace and friends.</li>
+      <li class="done">Alpha 1 disk image released, with an <a href="install.html">installation guide</a>. On first
+        boot it grows to fill its disk, makes its ssh host keys, and asks for a new root password.</li>
+      <li class="now">libniji as a source package in the archive, so the whole system can be rebuilt from its own
+        sources. libniji needs a newer Rust compiler (1.95), which Yohane is bootstrapping now.</li>
       <li class="todo">An installer. For now Yohane comes as a ready-made disk image.</li>
     </ul>
   </section>
