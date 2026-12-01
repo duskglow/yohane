@@ -28,4 +28,9 @@ changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 li
   BFD linker (the rules otherwise stop: "unknown build linker for architecture amd64"). (Debian always has lld, so
   neither shows there.)
 
+- **`stage3-self-repo`:** stage 3 takes libffi from the stage 3 archive (as for `llvm-toolchain-19`). The offload
+  host plugin, `libomptarget.so`, links `libffi.a`, and stage 2 built it without PIC (stage 2's gcc lacked default
+  PIE), so the link stopped: "relocation R_X86_64_32S against symbol `ffi_type_float' can not be used when making
+  a shared object". Stage 4 builds from stage 3 alone and ignores the file.
+
 Restore each when Yohane builds what it needs.
