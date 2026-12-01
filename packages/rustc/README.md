@@ -21,6 +21,9 @@ Each rustc builds from the release before it (1.94), and Yohane had 1.85, so it 
 - **Stage 4** builds the unmodified `1.95.0+dfsg1-2` with stage 3's rustc 1.95. That is what the release ships;
   the seed never does.
 
+In stage 3, `stage3-self-repo` takes LLVM 21 from the stage 3 archive: stage 2 never built it. The docs build
+dependency `node-fortawesome-fontawesome-free` (Architecture: all, not needed by 1.85) is imported from trixie.
+
 ## Retired: rustc 1.85.1 without the profiler runtime (2026-11-24)
 
 `1.85/drop-build-deps` and `1.85/patches/0001-no-profiler-runtime.patch` built trixie's 1.85.1 without
