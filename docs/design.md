@@ -318,6 +318,10 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
     test every source that compiles Rust (`python-cryptography`, `python-bcrypt`, `rpds-py`, `python-maturin`,
     `rust-sequoia-sq`, and any other the release gains), and check that an alpha 1 system upgrades cleanly to the
     update.
+  - **A readline for debconf.** The image has only `perl-base`, and the archive has neither
+    `libterm-readline-gnu-perl` nor `libterm-readline-perl-perl`, so every package configuration warns that
+    debconf's Readline frontend is unavailable and falls back to Teletype. Add `libterm-readline-gnu-perl` to the
+    archive and the image (owner, 2026-12-03).
 - **Later, already decided:** BIOS boot (decision 21); ghc and Haskell brought up "the right way" (14); the full
   pass with documentation, tests and optional features (15, 16); reproducible builds, with a fixed build path and
   changelog date (29); the big packages, built on request (24, 25); turning on the shadow stack (23).
