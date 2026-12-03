@@ -1,0 +1,2 @@
+# tools/buildone: build rustc's Architecture: all packages in the stage 4 root (see README.md)
+stage4

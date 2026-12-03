@@ -79,8 +79,15 @@ case "$STAGE" in
   # arch:all builds pin the unpatched version (libgs10-common for libgs10), so Yohane builds its own, once, at the
   # patched source version, in the stage 1 root; stages 2 and 3 binNMU only the arch-dependent packages, which
   # keep depending on the source version. Built like stage 1; the driver publishes them to "imported".
+  # A source whose arch:all build needs a toolchain only the later stages have names its root in
+  # packages/<source>/indep-root ("stage4"): rustc 1.95 bootstraps from rustc >= 1.94 and LLVM 21, which stage 1's
+  # root lacks. Its arch:all packages are still built once, at the source version, and published to "imported".
   indep)   opts=(--arch-all --no-arch-any); dbo="noautodbgsym"; patches=yes
-           export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE1:?set YOHANE_CHROOT_STAGE1};;
+           if [ "$(grep -v '^#' "${YOHANE_PACKAGES:-}/$SRC/indep-root" 2>/dev/null | tr -d ' \r\n')" = stage4 ]; then
+             export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE4:?set YOHANE_CHROOT_STAGE4}
+           else
+             export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE1:?set YOHANE_CHROOT_STAGE1}
+           fi;;
   *) echo "RESULT error 0 - unknown-stage"; exit 2;;
 esac
 # The stages that build what may be published: tests on (nocheck for T2), retry without tests, gate, staging.

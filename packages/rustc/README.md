@@ -24,6 +24,14 @@ Each rustc builds from the release before it (1.94), and Yohane had 1.85, so it 
 In stage 3, `stage3-self-repo` takes LLVM 21 from the stage 3 archive: stage 2 never built it. The docs build
 dependency `node-fortawesome-fontawesome-free` (Architecture: all, not needed by 1.85) is imported from trixie.
 
+## Architecture: all packages (2026-12-03)
+
+Stage 4 builds only the architecture-dependent packages. The Architecture: all ones (`rust-src`, `rust-gdb`,
+`rust-lldb`, `rust-all`, `libstd-rust-dev-wasm32`) come from the indep stage, which normally builds in the stage 1
+root; for 1.85 it did. Building them runs the compiler bootstrap, and for 1.95 that needs rustc 1.94 or newer and
+LLVM 21, which only stages 3 and 4 have. `indep-root` makes `tools/buildone` build them in the stage 4 root
+instead (owner, 2026-12-03), still once, at the source version `1.95.0+dfsg1-2yohane1`.
+
 ## 0001: cargo accepts trixie's libgit2 (2026-12-01)
 
 **Problem.** rustc 1.95 builds cargo too, and cargo's vendored `libgit2-sys 0.18.3` asks pkg-config for libgit2
