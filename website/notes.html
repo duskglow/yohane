@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes</title>
+<meta name="description" content="What changed in each Yohane Linux release: alpha 1.1 and alpha 1 (snowhalation).">
+<link rel="icon" href="mascot.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
+    <nav class="toc">
+      <a href="#alpha1.1">Alpha 1.1 &middot; 3 December 2026</a>
+      <a href="#alpha1">Alpha 1 &middot; 1 December 2026</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="alpha1.1" class="release">
+    <h2>Alpha 1.1</h2>
+    <p class="when">3 December 2026 &middot; suite <code>snowhalation</code> &middot;
+      libniji <code>snapshot-2026-12-03.2</code></p>
+
+    <p class="lead">Alpha 1.1 is alpha 1 with what has been built since. The big change is underneath: Yohane now
+      builds libniji itself, from libniji's own source package, like every other package in the distribution, and
+      ships that source in the archive. With it, the whole system can be rebuilt from the archive's own sources.</p>
+
+    <h3>libniji, built by Yohane</h3>
+    <ul>
+      <li>The C library packages (<code>libc6</code>, <code>libc6-dev</code>, <code>libc6-dbg</code>,
+        <code>libc-bin</code>, <code>libc-dev-bin</code>) are Yohane's build of libniji's source package
+        <code>niji 2.39+niji20261203.2-1</code>, version <code>2.39+niji20261203.2-1+0yohane1</code>. Alpha 1 shipped
+        libniji's own build of <code>snapshot-2026-12-01.1</code>.</li>
+      <li><code>locales</code> and <code>libc-l10n</code> hold only data, so they keep the source version, as in
+        Debian.</li>
+      <li>The <code>niji</code> source package is in the archive beside the binaries
+        (<code>apt-get source niji</code>).</li>
+      <li>libniji's maintainers checked Yohane's build of their source package against their own: programs behave
+        the same. (They checked <code>snapshot-2026-12-02.2</code>; the two snapshots since change only how the
+        packages are built.)</li>
+    </ul>
+
+    <h3>libniji changes since alpha 1</h3>
+    <ul>
+      <li><strong>dhcpcd's control commands work.</strong> <code>accept()</code> now issues the
+        <code>accept</code> system call. It used to issue <code>accept4</code>, which dhcpcd's sandboxed
+        control-socket helper doesn't allow, so commands like <code>dhcpcd -n</code> and <code>dhcpcd -U</code>
+        failed with &ldquo;Connection reset by peer&rdquo;.</li>
+      <li><strong>Older programs load.</strong> <code>exp2</code>, <code>expf</code>, <code>exp2f</code>,
+        <code>logf</code>, <code>log2f</code>, <code>powf</code> and <code>pthread_getattr_np</code> also have their
+        oldest symbol versions, so programs linked against much older C libraries run. Rust's own release binaries
+        are one example.</li>
+      <li><code>sysinfo(NULL)</code> and <code>mq_open</code> now pass their arguments to the kernel as given. Programs
+        see no difference; traces match stock systems.</li>
+      <li>The source package builds with Debian's toolchain and as a binary-only rebuild, which is how Yohane builds
+        every package.</li>
+    </ul>
+    <p>Each step is described in libniji's own notes, from
+      <a href="https://github.com/duskglow/libniji/releases/tag/snapshot-2026-12-01.2">snapshot-2026-12-01.2</a> to
+      <a href="https://github.com/duskglow/libniji/releases/tag/snapshot-2026-12-03.2">snapshot-2026-12-03.2</a>.</p>
+
+    <h3>Rust 1.95</h3>
+    <ul>
+      <li>libniji's source package needs Rust 1.95, newer than Devuan's 1.85, so the Rust toolchain
+        (<code>rustc</code>, <code>cargo</code>, <code>rust-clippy</code>, <code>rustfmt</code>,
+        <code>rust-analyzer</code>, <code>rust-src</code> and the rest) is now Debian's 1.95.0, built with LLVM 21.</li>
+      <li>It was bootstrapped from source the way Debian brings up a new architecture: once from an upstream
+        Rust 1.94 compiler used only as a seed, then rebuilt with itself. The seed isn't shipped.</li>
+      <li>New: <code>libstd-rust-dev-bpf</code>, the standard library for the BPF target.</li>
+      <li>Not yet: <code>libstd-rust-dev-wasm32</code>, the WebAssembly target. It needs a newer
+        <code>wasi-libc</code> and more of LLVM 21, and is planned for the next update.</li>
+    </ul>
+
+    <h3>The image</h3>
+    <p>A new disk image is built from the updated archive. It works the same way as alpha 1's: it grows to fill its
+      disk, makes its own ssh host keys, and asks for a new root password on first login. See the
+      <a href="install.html">installation guide</a>.</p>
+<pre><code>https://apt.yohanelinux.com/images/alpha1.1/yohane-0-alpha1.1-amd64.img.xz
+sha256  bb3fd3b68bb7852eaaf4bedfd4c0ffef19ace7d78930a91a52ce84ec59050034</code></pre>
+
+    <h3>Upgrading from alpha 1</h3>
+    <p>An installed alpha 1 system upgrades in place. The C library is replaced while the system runs, and we
+      tested that:</p>
+<pre><code>apt update
+apt upgrade</code></pre>
+
+    <h3>Known issues</h3>
+    <div class="alpha">
+      <ul>
+        <li>While packages install, <code>ldconfig</code> prints messages such as &ldquo;Path given more than
+          once&rdquo; and &ldquo;is the dynamic linker, ignoring&rdquo;. They are harmless: the library cache is
+          built correctly. libniji's <code>ldconfig</code> prints notes that glibc's keeps for verbose mode, and a
+          fix is on its way.</li>
+        <li>debconf warns that it can't use its Readline frontend and falls back to plain prompts. The image has no
+          Perl readline module yet. Also harmless, and planned for the next update.</li>
+        <li><code>/etc/os-release</code> still says &ldquo;0 alpha 1&rdquo;. It describes the
+          <code>snowhalation</code> suite, which alpha 1.1 shares.</li>
+        <li>Everything listed for alpha 1 below still applies.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="alpha1" class="release">
+    <h2>Alpha 1</h2>
+    <p class="when">1 December 2026 &middot; suite <code>snowhalation</code> &middot;
+      libniji <code>snapshot-2026-12-01.1</code></p>
+
+    <p class="lead">The first public release: Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; rebuilt from source with
+      libniji, a clean-room C library binary-compatible with glibc 2.39, in place of the GNU C library.</p>
+
+    <h3>What's in it</h3>
+    <ul>
+      <li>About 450 source packages and more than 1,800 binary packages: the base system, its build tools (gcc 14,
+        binutils, Perl, Python 3.13) and everyday utilities such as sudo, rsync, tmux, screen, htop and strace. All
+        compiled on libniji; nothing links the GNU C library.</li>
+      <li>Built twice from source, the second time entirely on the first build's own output, with the same
+        result, so the system doesn't depend on whatever it was first built with.</li>
+      <li>sysvinit, apt and dpkg, as in Devuan. Linux 6.12 from Devuan.</li>
+      <li>OpenSSH with its sandbox fully on, and dhcpcd for the network.</li>
+      <li>A package archive at <code>apt.yohanelinux.com</code>, signed, with the source of every package except
+        libniji beside the binaries.</li>
+      <li>A UEFI disk image: on first boot it grows to fill its disk, makes its ssh host keys, and asks for a new
+        root password.</li>
+    </ul>
+<pre><code>https://apt.yohanelinux.com/images/yohane-0-alpha1-amd64.img.xz
+sha256  7dcba9f7c7b9371fcae5abe723f88e5d308e7e30dfb5919265fb23ae45141600</code></pre>
+
+    <h3>Known limitations</h3>
+    <div class="alpha">
+      <ul>
+        <li>A small server system: no desktop, and only a few hundred source packages.</li>
+        <li>No installer; the disk image is the way in.</li>
+        <li>UEFI only, and Secure Boot must be turned off.</li>
+        <li>Many base tools have no manual pages yet: the bootstrap built them without documentation.</li>
+        <li>Security fixes from Debian and Devuan aren't followed automatically yet, so don't expose it to anything
+          you don't trust.</li>
+        <li>libniji wasn't yet packaged in the archive, so the system couldn't be rebuilt entirely from the
+          archive's own sources. Fixed in alpha 1.1.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
