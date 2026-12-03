@@ -310,12 +310,21 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
   built yet. Until it is, the snapshot importer's mirror check is the only thing that notices a changed source (on
   2026-12-01 it found Debian's exim4 `+deb13u6`). The job should follow Debian's and Devuan's security and point
   releases, rebuild what changed first, and publish into the updates tree.
-- **libniji as a source package in the archive** (decisions 31 and 32), so the system rebuilds from the archive's
-  own sources. In progress: rustc 1.95 is being bootstrapped for it.
+- **Scheduled for the next update** (owner, 2026-12-03; decision 36):
+  - **The full WebAssembly chain.** LLVM 21's Architecture: all packages (`libclang-rt-21-dev-wasm32`),
+    `wasm-tools` if trixie's is too old, `wasi-libc 0.0~git20260129.ec0effd`, then rustc 1.95's Architecture: all
+    packages again without `nowasm`, so `libstd-rust-dev-wasm32` is back, and a full test that it works.
+  - **Backward compatibility.** Everything built with rustc 1.85 must still build and work with 1.95: rebuild and
+    test every source that compiles Rust (`python-cryptography`, `python-bcrypt`, `rpds-py`, `python-maturin`,
+    `rust-sequoia-sq`, and any other the release gains), and check that an alpha 1 system upgrades cleanly to the
+    update.
 - **Later, already decided:** BIOS boot (decision 21); ghc and Haskell brought up "the right way" (14); the full
   pass with documentation, tests and optional features (15, 16); reproducible builds, with a fixed build path and
   changelog date (29); the big packages, built on request (24, 25); turning on the shadow stack (23).
 - **The next release, `aspire`** (decision 33), after the first full version of Snow Halation.
+
+Done since alpha 1: **libniji as a source package in the archive** (decisions 31, 32 and 35): the release ships
+Yohane's own build of it, with its source and the rustc 1.95 that builds it.
 
 ## Decisions
 
@@ -359,3 +368,4 @@ The owner's decisions, 2026-11-15.
 | 33 | Release names | **Alphas stay `snowhalation`; the next release is `aspire`** (owner, 2026-12-01), and work on it starts after the first full version of Snow Halation. |
 | 34 | Where do later images go? | **One directory per release under `images/`**, each with its own `SHA256SUMS` and `SHA256SUMS.gpg`, e.g. `images/alpha2/` (owner, 2026-12-01). The images are cached at the edge for a month, so a published file is never replaced; a new release never touches an old release's files, and the install commands keep their file names. Alpha 1 stays at the top of `images/` so its links keep working. |
 | 35 | Which libniji packages does Yohane ship? | **Yohane's own build of libniji, from libniji's source package** (owner, 2026-12-03: the stage isn't done until the packages are properly distributed). The `niji` source package goes into Yohane's archive (source-only suite `upstream`) and into the release with its source; the stage 4 driver builds it like any other source, with the `+0yohane1` suffix, so its versions sort above libniji's own debs of the same snapshot, which stay in the `niji` suite for the build roots. The Architecture: all packages (`locales`, `libc-l10n`) keep the source version, as Debian never binNMUs them; they come from the `niji` suite, and our build of them is byte-identical. libniji validated Yohane's build of snapshot 2026-12-02.2 before it shipped (same behaviour for programs). |
+| 36 | rustc 1.95's Architecture: all packages | **Built in the stage 4 root, without WebAssembly for now** (owner, 2026-12-03). The indep stage's stage 1 root has neither rustc >= 1.94 nor LLVM 21, so rustc names the stage 4 root (`packages/rustc/indep-root`); Debian's `nowasm` profile leaves out `libstd-rust-dev-wasm32`, whose `wasi-libc` needs LLVM 21's own Architecture: all packages. The full WebAssembly chain and a backward-compatibility rebuild of everything that compiles Rust are scheduled for the next update (section 12). |

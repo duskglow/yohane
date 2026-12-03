@@ -167,6 +167,9 @@ export DEB_BUILD_OPTIONS="parallel=$jobs $dbo"
 profiles=""
 # (Carriage returns are dropped: a CRLF file once made every profile name end in \r, and sbuild matched none.)
 [ "$patches" = yes ] && [ -s "$pkgdir/build-profiles" ] && profiles=$(tr -d '\r' < "$pkgdir/build-profiles" | tr -s ' \n' ' ')
+# packages/<source>/indep-profiles adds profiles to the indep stage alone, so the arch-dependent builds (and the
+# stage 3/4 comparison) are untouched; rustc uses it to leave out its WebAssembly packages (nowasm).
+[ "$STAGE" = indep ] && [ -s "$pkgdir/indep-profiles" ] && profiles="$profiles $(grep -v '^#' "$pkgdir/indep-profiles" | tr -d '\r' | tr -s ' \n' ' ')"
 if [ "$bootstrap_stage" = yes ] || [ "$STAGE" = stage1u ]; then
   profiles="$profiles nodoc"
   [ -n "${YOHANE_NOCHECK_LIST:-}" ] && grep -qx "$SRC" "$YOHANE_NOCHECK_LIST" 2>/dev/null && profiles="$profiles nocheck"

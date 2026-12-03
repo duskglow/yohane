@@ -32,6 +32,11 @@ root; for 1.85 it did. Building them runs the compiler bootstrap, and for 1.95 t
 LLVM 21, which only stages 3 and 4 have. `indep-root` makes `tools/buildone` build them in the stage 4 root
 instead (owner, 2026-12-03), still once, at the source version `1.95.0+dfsg1-2yohane1`.
 
+`indep-profiles` builds them with Debian's `nowasm` profile (owner, 2026-12-03), so `libstd-rust-dev-wasm32` is
+left out for now: it needs `wasi-libc 0.0~git20260129.ec0effd` (on snapshot.debian.org, as a trixie backport too),
+which needs `libclang-rt-21-dev-wasm32` from LLVM 21's Architecture: all packages and `wasm-tools`. That chain is
+scheduled for the next update (design section 12); then `indep-profiles` goes away.
+
 ## 0001: cargo accepts trixie's libgit2 (2026-12-01)
 
 **Problem.** rustc 1.95 builds cargo too, and cargo's vendored `libgit2-sys 0.18.3` asks pkg-config for libgit2
