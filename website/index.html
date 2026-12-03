@@ -125,8 +125,9 @@
       <li class="done">Everyday tools in the package set: sudo, rsync, tmux, screen, htop, strace and friends.</li>
       <li class="done">Alpha 1 disk image released, with an <a href="install.html">installation guide</a>. On first
         boot it grows to fill its disk, makes its ssh host keys, and asks for a new root password.</li>
-      <li class="now">libniji as a source package in the archive, so the whole system can be rebuilt from its own
-        sources. libniji needs a newer Rust compiler (1.95), which Yohane is bootstrapping now.</li>
+      <li class="done">libniji built by Yohane from its own source package and shipped with that source, so the
+        whole system can be rebuilt from the archive's own sources. The Rust 1.95 compiler it needs was bootstrapped
+        from source too.</li>
       <li class="todo">An installer ISO, even a basic one. For now Yohane comes as a ready-made disk image.</li>
       <li class="todo">Security updates: following Debian's and Devuan's security fixes, published in an updates
         suite beside <code>snowhalation</code>.</li>
@@ -142,8 +143,8 @@
         <li>It's a small server system: no desktop, and only a few hundred source packages.</li>
         <li>There is no installer yet; you get a disk image for a virtual machine or a spare disk.</li>
         <li>UEFI only, and Secure Boot must be turned off.</li>
-        <li>libniji's source is on GitHub, but it isn't packaged in the archive yet, so the distribution can't yet be
-          rebuilt entirely from the archive's own sources. Every other package ships its source.</li>
+        <li>Rust is version 1.95, newer than Devuan's 1.85, because libniji needs it. Its WebAssembly target
+          (<code>libstd-rust-dev-wasm32</code>) is left out for now and comes back in the next update.</li>
         <li>Many base tools have no manual pages yet; the bootstrap built them without documentation.</li>
         <li>Security fixes from Debian and Devuan aren't followed automatically yet, so don't expose it to
           anything you don't trust.</li>

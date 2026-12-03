@@ -100,6 +100,10 @@ passwd alice</code></pre>
     <p>apt is already set up for Yohane's archive, so it works the way it does on Debian:</p>
 <pre><code>apt update
 apt install tmux</code></pre>
+    <p>The archive moves on after an image is made, so upgrade once after the first boot. That brings in the newest
+      packages, including libniji built from its own source package:</p>
+<pre><code>apt update
+apt upgrade</code></pre>
     <p>The archive is small for now: the base system, build tools and a set of everyday utilities, all built on
       libniji. If something you need is missing, <a href="https://github.com/duskglow/yohane/issues">ask</a>.</p>
   </section>
