@@ -304,8 +304,20 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
 - **An updates tree** (owner, 2026-12-01). Suites beside `snowhalation`, as Debian has `-updates` and
   `-security`, so fixes reach installed systems without republishing the release suite. Section 3's suite names were
   chosen to leave room for these.
-- **An ISO installer, even a basic one** (owner, 2026-12-01). Today Yohane comes only as a disk image to write with
-  `dd`, which grows its root partition on first boot (`tools/mkdisk`, `tools/yohane-growroot`).
+- **Installers, both, in this order** (owner, 2026-12-01 and 2026-12-03). Today Yohane comes only as a disk image to
+  write with `dd`, which grows its root partition on first boot (`tools/mkdisk`, `tools/yohane-growroot`).
+  1. **Yohane's own small installer, first** (aimed at alpha 2). A UEFI ISO (`tools/mkiso`, sharing `mkdisk`'s GRUB
+     EFI code) boots a live Yohane system (Devuan's `live-boot`/`live-config`, a squashfs root) and runs a whiptail
+     script: pick a disk, partition it, make the EFI and root filesystems, copy the root in, install GRUB and an EFI
+     boot entry, set hostname, root password, network and time zone, reboot; `yohane-firstboot` does the rest.
+     Missing from the archive: `live-boot`, `live-config`, `xorriso`, `mtools` (Architecture: all or build-side
+     imports), `efibootmgr` and `gdisk` (to build); `mdadm` for RAID later (`lvm2`, `cryptsetup` are in). Tested
+     like the image: boot the ISO under QEMU/KVM, install to a blank disk, boot the result.
+  2. **Debian's installer (debian-installer), later.** Its udebs rebuilt on libniji (busybox, cdebconf, partman,
+     netcfg, ...), a C library udeb from libniji (a request to libniji), Devuan's installer branded for Yohane,
+     and `debian-cd`-style ISO tooling: weeks of work, for preseeding, expert mode and every layout.
+  - Both are UEFI-only until BIOS boot (decision 21: `grub-pc-bin`, isolinux/syslinux), and need Secure Boot off
+    (no signed shim).
 - **Tracking upstream security fixes** (owner, 2026-12-01). The daily job of section 3 ("Following Devuan") isn't
   built yet. Until it is, the snapshot importer's mirror check is the only thing that notices a changed source (on
   2026-12-01 it found Debian's exim4 `+deb13u6`). The job should follow Debian's and Devuan's security and point
