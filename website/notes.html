@@ -79,6 +79,18 @@
         <code>wasi-libc</code> and more of LLVM 21, and is planned for the next update.</li>
     </ul>
 
+    <h3>The rest of Devuan's base system</h3>
+    <p>The archive now has every package Devuan marks <em>required</em>, and all its <em>important</em> and
+      <em>standard</em> ones that make sense for Yohane. New in the archive: <code>debconf-i18n</code>,
+      <code>linux-sysctl-defaults</code>, <code>krb5-locales</code>, <code>manpages</code> (the system-call and C
+      library manual sections), and <code>apt-listchanges</code> with <code>python3-debconf</code>. They arrived after
+      the alpha 1.1 image was made, so install them with apt:</p>
+<pre><code>apt install debconf-i18n linux-sysctl-defaults krb5-locales manpages apt-listchanges</code></pre>
+    <p>Four are left out on purpose: <code>reportbug</code> files bugs with Debian and Devuan, the wrong place for
+      Yohane's builds (report them <a href="https://github.com/duskglow/yohane/issues">here</a> instead);
+      <code>devuan-keyring</code>, because Yohane signs its archive with its own key; and <code>debian-faq</code> and
+      <code>doc-debian</code>, which describe Debian.</p>
+
     <h3>The image</h3>
     <p>A new disk image is built from the updated archive. It works the same way as alpha 1's: it grows to fill its
       disk, makes its own ssh host keys, and asks for a new root password on first login. See the
