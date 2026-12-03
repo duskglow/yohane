@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Yohane Linux</title>
-<meta name="description" content="How to download, check and boot the Yohane Linux 0 alpha 1 disk image.">
+<meta name="description" content="How to download, check and boot the Yohane Linux 0 alpha 1.1 disk image.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,8 +13,8 @@
 <header class="pagehead">
   <div class="wrap">
     <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
-    <h1>Installing alpha 1</h1>
-    <p class="tagline">Yohane Linux 0 alpha 1 (snowhalation) comes as a ready-to-boot disk image. Write it to a disk
+    <h1>Installing alpha 1.1</h1>
+    <p class="tagline">Yohane Linux 0 alpha 1.1 (snowhalation) comes as a ready-to-boot disk image. Write it to a disk
       or give it to a virtual machine, and on first boot it fills whatever space it's given.</p>
   </div>
 </header>
@@ -35,11 +35,13 @@
 
   <section id="download">
     <h2>1. Download and check it</h2>
-    <p>Everything is in <a href="https://apt.yohanelinux.com/images/">apt.yohanelinux.com/images/</a>. The checksum
-      file is signed with the same key that signs the package archive.</p>
-<pre><code>wget https://apt.yohanelinux.com/images/yohane-0-alpha1-amd64.img.xz
-wget https://apt.yohanelinux.com/images/SHA256SUMS
-wget https://apt.yohanelinux.com/images/SHA256SUMS.gpg
+    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha1.1/">apt.yohanelinux.com/images/alpha1.1/</a>.
+      The checksum file is signed with the same key that signs the package archive. Alpha 1.1 is alpha 1 with
+      everything built since, including Yohane's own build of libniji; the original alpha 1 image stays in
+      <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
+<pre><code>wget https://apt.yohanelinux.com/images/alpha1.1/yohane-0-alpha1.1-amd64.img.xz
+wget https://apt.yohanelinux.com/images/alpha1.1/SHA256SUMS
+wget https://apt.yohanelinux.com/images/alpha1.1/SHA256SUMS.gpg
 wget https://apt.yohanelinux.com/yohane-archive-keyring.gpg
 
 gpgv --keyring ./yohane-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS
@@ -52,12 +54,12 @@ sha256sum -c SHA256SUMS</code></pre>
     <h2>2a. In a virtual machine</h2>
     <p>Unpack the image, give it some room to grow, and boot it with UEFI firmware. With QEMU (the firmware path
       varies between distributions; on Debian it comes from the <code>ovmf</code> package):</p>
-<pre><code>xz -dk yohane-0-alpha1-amd64.img.xz
-truncate -s 20G yohane-0-alpha1-amd64.img
+<pre><code>xz -dk yohane-0-alpha1.1-amd64.img.xz
+truncate -s 20G yohane-0-alpha1.1-amd64.img
 
 qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
   -bios /usr/share/ovmf/OVMF.fd \
-  -drive file=yohane-0-alpha1-amd64.img,format=raw,if=virtio \
+  -drive file=yohane-0-alpha1.1-amd64.img,format=raw,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 \
   -nographic</code></pre>
     <p>With <code>-nographic</code> the system's serial console is your terminal. Port 2222 on your machine is
@@ -70,7 +72,7 @@ qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
       <p><strong>This erases the whole target disk.</strong> Check the device name twice with <code>lsblk</code>
         first.</p>
     </div>
-<pre><code>xz -dc yohane-0-alpha1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre><code>xz -dc yohane-0-alpha1.1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
     <p>Replace <code>/dev/sdX</code> with the disk. Then turn Secure Boot off in the firmware settings and boot from
       that disk.</p>
   </section>
@@ -100,8 +102,7 @@ passwd alice</code></pre>
     <p>apt is already set up for Yohane's archive, so it works the way it does on Debian:</p>
 <pre><code>apt update
 apt install tmux</code></pre>
-    <p>The archive moves on after an image is made, so upgrade once after the first boot. That brings in the newest
-      packages, including libniji built from its own source package:</p>
+    <p>The archive moves on after an image is made, so upgrade now and then to get the newest packages:</p>
 <pre><code>apt update
 apt upgrade</code></pre>
     <p>The archive is small for now: the base system, build tools and a set of everyday utilities, all built on
