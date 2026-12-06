@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohane Linux release notes</title>
-<meta name="description" content="What changed in each Yohane Linux release: alpha 1.1 and alpha 1 (snowhalation).">
+<meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-06">Archive update &middot; 6 December 2026</a>
       <a href="#alpha1.1">Alpha 1.1 &middot; 3 December 2026</a>
       <a href="#alpha1">Alpha 1 &middot; 1 December 2026</a>
     </nav>
@@ -23,6 +24,50 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-06" class="release">
+    <h2>Archive update</h2>
+    <p class="when">6 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+
+    <p class="lead">New packages in the archive, the first batch on the way to alpha 2. Alpha 1 and alpha 1.1 systems
+      get them with apt; the alpha 1.1 image is unchanged. They were built on Yohane, then installed and exercised
+      in a virtual machine before they shipped.</p>
+<pre><code>apt update
+apt install mdadm tcpdump wireguard-tools ...</code></pre>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Storage and disks:</strong> <code>mdadm</code> (software RAID), <code>smartmontools</code>,
+        <code>gdisk</code>, <code>efibootmgr</code>.</li>
+      <li><strong>Network:</strong> <code>tcpdump</code>, <code>ethtool</code>, <code>wireguard-tools</code>.</li>
+      <li><strong>Making boot media:</strong> <code>xorriso</code> and <code>mtools</code>, and the live system
+        (<code>live-boot</code>, <code>live-config</code> with <code>live-config-sysvinit</code>), groundwork for an
+        installer.</li>
+      <li><strong>Small tools:</strong> <code>tree</code>, <code>anacron</code>.</li>
+      <li><strong>Perl:</strong> <code>libterm-readline-gnu-perl</code>, so debconf's prompts get line editing (the
+        Readline warning in alpha 1.1's known issues is gone once it's installed), and
+        <code>libterm-readkey-perl</code>.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li><strong>PostgreSQL 17 and bind9 install.</strong> They were in the archive before, but some of what they
+        depend on wasn't (<code>postgresql-common</code>, <code>ssl-cert</code>, <code>dns-root-data</code>), so apt
+        couldn't install them. Both now install, start and answer.</li>
+    </ul>
+
+    <h3>Coming once libniji catches up</h3>
+    <p>These build, or almost do, but each found a place where libniji behaves differently from the C library it
+      replaces. The fixes are with libniji's maintainers, and the packages follow when they land:</p>
+    <ul>
+      <li><code>chrony</code> (time sync): its security sandbox stops it when it starts a thread.</li>
+      <li>NFS (<code>nfs-common</code>, <code>nfs-kernel-server</code>), which needs <code>rpcbind</code>: a missing
+        header.</li>
+      <li><code>btrfs-progs</code> and <code>xfsprogs</code>: two header differences.</li>
+    </ul>
+    <p>MariaDB is next, together with the Boost libraries it needs, followed by web servers, mail and other
+      services.</p>
+  </section>
 
   <section id="alpha1.1" class="release">
     <h2>Alpha 1.1</h2>
