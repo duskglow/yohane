@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -13,4 +13,6 @@
+ 
+ override_dh_installexamples:
+ 	dh_installexamples
+-	sed -i '1s|^#.*perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/*
++	if [ -d $(TMP)/usr/share/doc/$(PACKAGE)/examples ]; then \
++		sed -i '1s|^#.*perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/*; \
++	fi
