@@ -1,0 +1,39 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -24,8 +24,8 @@
+ CONFIGURE_AVIF := --without-avif
+ CONFIGURE_HEIF := --without-heif
+ else
+-CONFIGURE_AVIF := --with-avif=/usr
+-CONFIGURE_HEIF := --with-heif=/usr
++CONFIGURE_AVIF := --without-avif
++CONFIGURE_HEIF := --without-heif
+ endif
+ 
+ %:
+--- a/debian/control
++++ b/debian/control
+@@ -4,10 +4,8 @@
+ Maintainer: GD Team <team+gd@tracker.debian.org>
+ Uploaders: Ondřej Surý <ondrej@debian.org>
+ Build-Depends: debhelper (>= 10),
+-               libavif-dev | base-files (<< 11.1~),
+                libfontconfig-dev,
+                libfreetype-dev | libfreetype6-dev,
+-               libheif-dev <!pkg.libgd2.noheif> | base-files (<< 11.1~) <!pkg.libgd2.noheif>,
+                libimagequant-dev,
+                libjpeg-dev,
+                libpng-dev,
+@@ -41,11 +39,10 @@
+ Architecture: any
+ Multi-Arch: same
+ Section: libdevel
+-Depends: libavif-dev | base-files (<< 11.1~),
++Depends:
+          libfontconfig-dev,
+          libfreetype6-dev,
+          libgd3 (= ${binary:Version}),
+-         libheif-dev <!pkg.libgd2.noheif> | base-files (<< 11.1~) <!pkg.libgd2.noheif>,
+          libimagequant-dev,
+          libjpeg-dev,
+          libpng-dev,
