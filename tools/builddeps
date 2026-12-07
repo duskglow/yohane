@@ -128,8 +128,11 @@ def main():
 
         # Decision 13: a binary package with no ELF objects is imported, whatever its
         # architecture. Each package is downloaded once (checked against the signed
-        # index's SHA256) and the answer cached in OUTDIR/elf-cache.tsv.
-        cache_path = os.path.join(outdir, "elf-cache.tsv")
+        # index's SHA256) and the answer cached in OUTDIR/code-cache.tsv. A static
+        # archive (ar, "!<arch>") holds compiled objects too, so it counts as ELF; the
+        # cache was renamed from elf-cache.tsv when that rule came in (2026-12-07), so
+        # older answers that missed static archives aren't reused.
+        cache_path = os.path.join(outdir, "code-cache.tsv")
         elf_cache = {}
         if os.path.exists(cache_path):
             for line in open(cache_path):
@@ -154,7 +157,8 @@ def main():
                 with tarfile.open(fileobj=p.stdout, mode="r|*") as tf:
                     for mem in tf:
                         if mem.isfile() and mem.size >= 4:
-                            if tf.extractfile(mem).read(4) == b"\x7fELF":
+                            head = tf.extractfile(mem).read(8)
+                            if head[:4] == b"\x7fELF" or head == b"!<arch>\n":
                                 found = True
                                 break
                 p.stdout.close(); p.wait()

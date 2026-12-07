@@ -239,7 +239,9 @@ def main():
                 elf = None
                 with tarfile.open(fileobj=p.stdout, mode="r|*") as tf:
                     for mem in tf:
-                        if mem.isfile() and mem.size >= 4 and tf.extractfile(mem).read(4) == b"\x7fELF":
+                        # A static archive (ar, "!<arch>") holds compiled objects too (2026-12-07).
+                        if mem.isfile() and mem.size >= 4 and \
+                                (lambda h: h[:4] == b"\x7fELF" or h == b"!<arch>\n")(tf.extractfile(mem).read(8)):
                             elf = mem.name; break
                 p.stdout.close(); p.wait()
                 if elf:
