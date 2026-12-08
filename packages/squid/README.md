@@ -16,7 +16,10 @@ it, ceph: about 60 of batch 2's new sources. squid uses tdb only for the databas
 (`ext_session_acl`'s persistent session store); the proxy itself doesn't need it.
 
 **How:** `drop-build-deps` lists `libtdb-dev`; `tools/buildone` removes it from `debian/control` with
-`tools/trimcontrol`. squid's configure checks for tdb and builds the helpers that need it only when it is found.
-If the build needs more than that, a patch goes under `patches/` and this section says so.
+`tools/trimcontrol`. Debian's rules name the external ACL helpers explicitly, and configure stops when a named
+helper can't be built, so patch `0001-no-tdb-helpers.patch` (2026-12-07) leaves the two that need tdb out of
+`--enable-external-acl-helpers` and their man pages out of `squid.install`: `ext_session_acl` (session
+tracking) and `ext_time_quota_acl` (time quotas). `ext_session_acl` could fall back to Berkeley DB, but its
+database would then differ from Debian's, so it is left out instead. Every other helper is unchanged.
 
-**Restore** when samba joins the release: remove the line from `drop-build-deps`.
+**Restore** when samba joins the release: remove the line from `drop-build-deps` and drop the patch.

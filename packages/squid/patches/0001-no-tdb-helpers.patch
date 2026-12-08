@@ -1,0 +1,25 @@
+diff -ruN orig/debian/rules src/debian/rules
+--- a/debian/rules	2026-10-30 13:25:38.000000000 +0000
++++ b/debian/rules	2026-12-08 00:48:02.972942977 +0000
+@@ -41,7 +41,7 @@
+ 		--enable-auth-digest="file,LDAP" \
+ 		--enable-auth-negotiate="kerberos,wrapper" \
+ 		--enable-auth-ntlm="fake,SMB_LM" \
+-		--enable-external-acl-helpers="file_userip,kerberos_ldap_group,LDAP_group,session,SQL_session,time_quota,unix_group,wbinfo_group" \
++		--enable-external-acl-helpers="file_userip,kerberos_ldap_group,LDAP_group,SQL_session,unix_group,wbinfo_group" \
+ 		--enable-security-cert-validators="fake" \
+ 		--enable-storeid-rewrite-helpers="file" \
+ 		--enable-url-rewrite-helpers="fake" \
+diff -ruN orig/debian/squid.install src/debian/squid.install
+--- a/debian/squid.install	2026-10-30 13:25:38.000000000 +0000
++++ b/debian/squid.install	2026-12-08 00:48:02.975942941 +0000
+@@ -17,9 +17,7 @@
+ usr/share/man/man8/digest_file_auth.8
+ usr/share/man/man8/ext_file_userip_acl.8
+ usr/share/man/man8/ext_ldap_group_acl.8
+-usr/share/man/man8/ext_session_acl.8
+ usr/share/man/man8/ext_sql_session_acl.8
+-usr/share/man/man8/ext_time_quota_acl.8
+ usr/share/man/man8/ext_unix_group_acl.8
+ usr/share/man/man8/ext_wbinfo_group_acl.8
+ usr/share/man/man8/log_db_daemon.8

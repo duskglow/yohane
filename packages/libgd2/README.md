@@ -18,7 +18,7 @@ image formats a server's image filter rarely sees.
 
 **How:** debian/rules chooses `--with-heif`/`--with-avif` by the OS codename; the patch makes it
 `--without-heif --without-avif` always, and drops `libavif-dev` and `libheif-dev` from Build-Depends and from
-`libgd-dev`'s Depends (so building against libgd doesn't pull them either). Debian has a `pkg.libgd2.noheif`
+`libgd-dev`'s Depends (so building against libgd doesn't pull them either). It also drops `libvpx-dev` from `libgd-dev`'s Depends (2026-12-07, revision 2): libgd doesn't use libvpx at all (configure has no VPX option; WebP comes from libwebp), it's a leftover in Debian's control, and it made `libgd-dev` uninstallable without the codec stack, which blocked nginx. Debian has a `pkg.libgd2.noheif`
 profile for HEIF only; one patch covers both.
 
 **Restore** when the codecs join the release: drop the patch.

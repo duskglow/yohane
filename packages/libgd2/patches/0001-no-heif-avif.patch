@@ -1,18 +1,6 @@
---- a/debian/rules
-+++ b/debian/rules
-@@ -24,8 +24,8 @@
- CONFIGURE_AVIF := --without-avif
- CONFIGURE_HEIF := --without-heif
- else
--CONFIGURE_AVIF := --with-avif=/usr
--CONFIGURE_HEIF := --with-heif=/usr
-+CONFIGURE_AVIF := --without-avif
-+CONFIGURE_HEIF := --without-heif
- endif
- 
- %:
---- a/debian/control
-+++ b/debian/control
+diff -ruN orig/debian/control src/debian/control
+--- a/debian/control	2026-11-18 09:46:43.000000000 +0000
++++ b/debian/control	2026-12-08 00:46:59.286698892 +0000
 @@ -4,10 +4,8 @@
  Maintainer: GD Team <team+gd@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>
@@ -24,7 +12,7 @@
                 libimagequant-dev,
                 libjpeg-dev,
                 libpng-dev,
-@@ -41,11 +39,10 @@
+@@ -41,16 +39,14 @@
  Architecture: any
  Multi-Arch: same
  Section: libdevel
@@ -37,3 +25,22 @@
           libimagequant-dev,
           libjpeg-dev,
           libpng-dev,
+          libtiff-dev,
+-         libvpx-dev,
+          libwebp-dev,
+          libx11-dev,
+          libxpm-dev,
+diff -ruN orig/debian/rules src/debian/rules
+--- a/debian/rules	2026-11-18 09:46:43.000000000 +0000
++++ b/debian/rules	2026-12-08 00:46:53.500767512 +0000
+@@ -24,8 +24,8 @@
+ CONFIGURE_AVIF := --without-avif
+ CONFIGURE_HEIF := --without-heif
+ else
+-CONFIGURE_AVIF := --with-avif=/usr
+-CONFIGURE_HEIF := --with-heif=/usr
++CONFIGURE_AVIF := --without-avif
++CONFIGURE_HEIF := --without-heif
+ endif
+ 
+ %:

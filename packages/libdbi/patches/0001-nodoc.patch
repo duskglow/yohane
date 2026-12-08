@@ -1,0 +1,24 @@
+diff -ruN orig/debian/control src/debian/control
+--- a/debian/control	2024-02-28 10:44:45.000000000 +0000
++++ b/debian/control	2026-12-08 00:47:39.068226834 +0000
+@@ -50,6 +50,7 @@
+  This package contains development files so you can compile using libdbi.
+ 
+ Package: libdbi-doc
++Build-Profiles: <!nodoc>
+ Section: doc
+ Architecture: all
+ Depends: ${misc:Depends}
+diff -ruN orig/debian/rules src/debian/rules
+--- a/debian/rules	2020-12-25 18:59:18.000000000 +0000
++++ b/debian/rules	2026-12-08 00:47:39.067226845 +0000
+@@ -11,3 +11,9 @@
+ 
+ %:
+ 	dh $@ --with autoreconf
++
++# Yohane: without the nodoc toolchain (openjade, docbook-dsssl, texlive) the manuals can't be built.
++ifneq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
++override_dh_auto_configure:
++	dh_auto_configure -- --disable-docs
++endif
