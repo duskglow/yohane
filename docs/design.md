@@ -304,6 +304,13 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
 - **An updates tree** (owner, 2026-12-01). Suites beside `snowhalation`, as Debian has `-updates` and
   `-security`, so fixes reach installed systems without republishing the release suite. Section 3's suite names were
   chosen to leave room for these.
+- **Automatic update intake** (owner, 2026-12-08). Taking in Debian's and Devuan's updates becomes a pipeline that
+  runs without a person unless something breaks: diff the release's sources against excalibur-security/-updates and
+  Debian's trixie-security (section 2's daily job, extended to the whole release and to imported binaries such as
+  the kernel), queue the rebuilds, regenerate the release sources, refresh the suite, run a standard VM smoke test,
+  and report what is ready to publish. Anything unusual stops it for a person: a failed build, a Yohane patch that
+  no longer applies, a new unsatisfied dependency, a failing test. Publishing stays with the owner. Until then,
+  updates are taken by hand (OpenSSL 3.5.10 and kernel 6.12.121, 2026-12-08).
 - **Installers, both, in this order** (owner, 2026-12-01 and 2026-12-03). Today Yohane comes only as a disk image to
   write with `dd`, which grows its root partition on first boot (`tools/mkdisk`, `tools/yohane-growroot`).
   1. **Yohane's own small installer, first** (aimed at alpha 2). A UEFI ISO (`tools/mkiso`, sharing `mkdisk`'s GRUB
@@ -339,7 +346,7 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
     debconf's Readline frontend is unavailable and falls back to Teletype. Add `libterm-readline-gnu-perl` to the
     archive and the image (owner, 2026-12-03).
 - **Desktops, when they come** (decision 39): X.Org, Wayland (compositors, Xwayland, with elogind/seatd for seats without systemd) and Yohane's own packaging of XLibre, side by side; the installer asks which display server to set up.
-- **Yohane's own kernel, later** (owner, 2026-12-08). Built from the latest upstream tree instead of importing Devuan's (Debian's) kernel unchanged, which decision 1 does today. **Why:** newer kernels carry significant performance improvements that would take a long time to reach the LTS series Debian ships, and Yohane isn't bound to that series (owner). It gets its own decision when the work starts. Until then the imported kernel should follow Debian's security updates: Debian has 6.12.121 while the release ships 6.12.118, and moving to it needs a boot test (with alpha 2 at the latest).
+- **Yohane's own kernel, later** (owner, 2026-12-08). Built from the latest upstream tree instead of importing Devuan's (Debian's) kernel unchanged, which decision 1 does today. **Why:** newer kernels carry significant performance improvements that would take a long time to reach the LTS series Debian ships, and Yohane isn't bound to that series (owner). It gets its own decision when the work starts. Until then the imported kernel should follow Debian's security updates: The release moved to Debian's 6.12.121 for alpha 2 (2026-12-08), after a boot test.
 - **Later, already decided:** BIOS boot (decision 21); ghc and Haskell brought up "the right way" (14); the full
   pass with documentation, tests and optional features (15, 16); reproducible builds, with a fixed build path and
   changelog date (29); the big packages, built on request (24, 25); turning on the shadow stack (23).

@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#security-2026-12-08">Security update &middot; OpenSSL 3.5.10</a>
       <a href="#alpha2">Alpha 2 &middot; 8 December 2026</a>
       <a href="#archive-2026-12-08b">Archive update &middot; libniji 2026-12-08.1</a>
       <a href="#archive-2026-12-08">Archive update &middot; 8 December 2026</a>
@@ -27,6 +28,18 @@
 </header>
 
 <main class="wrap">
+
+  <section id="security-2026-12-08" class="release">
+    <h2>Security update: OpenSSL 3.5.10</h2>
+    <p class="when">8 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">OpenSSL 3.5.10, the security update Debian published for trixie, rebuilt on libniji. It was
+      tested in a virtual machine: TLS as client and server, apt over https, and sshd restarted on the new library.
+      Upgrade, then restart the services that use TLS (or reboot):</p>
+<pre><code>apt update
+apt upgrade</code></pre>
+    <p>The alpha 2 images still carry 3.5.9 and pick up 3.5.10 with that upgrade. The earlier security updates to
+      <code>exim4</code> and <code>shadow</code> were already in the archive.</p>
+  </section>
 
   <section id="alpha2" class="release">
     <h2>Alpha 2</h2>
