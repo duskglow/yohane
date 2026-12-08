@@ -84,7 +84,7 @@ case "$STAGE" in
   # root lacks. Its arch:all packages are still built once, at the source version, and published to "imported".
   indep)   opts=(--arch-all --no-arch-any); dbo="noautodbgsym"; patches=yes
            if [ "$(grep -v '^#' "${YOHANE_PACKAGES:-}/$SRC/indep-root" 2>/dev/null | tr -d ' \r\n')" = stage4 ]; then
-             export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE4:?set YOHANE_CHROOT_STAGE4}
+             export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE4:?set YOHANE_CHROOT_STAGE4}; indep_root=stage4
            else
              export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE1:?set YOHANE_CHROOT_STAGE1}
            fi;;
@@ -219,7 +219,9 @@ fi
 # built just before it). Its root holds stage 3's archive only, so stage 4 builds also get the stage 4 suite, pinned
 # below stage 3 (100 < 500): where stage 3 has a package, apt keeps taking stage 3's copy at the same version, so a
 # rebuild of anything stage 3 built resolves exactly as before; a package only stage 4 has is still installable.
-if [ "$STAGE" = stage4 ]; then
+# An indep build in the stage 4 root (indep-root) gets the stage 4 suite too: squid's arch:all build needs
+# libecap3-dev, which only stage 4 has (2026-12-08).
+if [ "$STAGE" = stage4 ] || [ "${indep_root:-}" = stage4 ]; then
   opts+=(--extra-repository="deb ${YOHANE_ARCHIVE:?set YOHANE_ARCHIVE (Yohane archive URL)}/stage4 stage4 main")
   opts+=(--chroot-setup-commands="printf 'Package: *\\nPin: release n=stage4\\nPin-Priority: 100\\n' > /etc/apt/preferences.d/yohane-stage4")
 fi
