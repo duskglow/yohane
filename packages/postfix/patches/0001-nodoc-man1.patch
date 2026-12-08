@@ -1,0 +1,12 @@
+diff -ruN orig/debian/rules src/debian/rules
+--- a/debian/rules	2026-08-10 16:08:30.000000000 +0000
++++ b/debian/rules	2026-12-08 02:51:46.112431539 +0000
+@@ -258,6 +258,8 @@
+ 	$(if $(filter ${DEB_VENDOR},Ubuntu),\
+ 		install -m0644 debian/postfix.apport -DT ${base}/usr/share/apport/package-hooks/postfix.py)
+ 	install -m0755 auxiliary/collate/collate.pl -T ${base}/usr/sbin/postfix-collate
++# Yohane: under nodoc dh_installman installs nothing, so man1 may not exist yet
++	install -d ${base}/usr/share/man/man1
+ 	txt2man -t postfix-collate -r postfix-$(DEB_VERSION_UPSTREAM) \
+ 		-d '$(shell date -d @$(SOURCE_DATE_EPOCH))' -s 1 \
+ 		auxiliary/collate/README \
