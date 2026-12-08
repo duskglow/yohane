@@ -142,6 +142,26 @@
     </ul>
   </section>
 
+  <section id="upstream">
+    <h2>Patches and upstream</h2>
+    <p class="lead">Rebuilding a whole distribution on a new C library means changing packages along the way. Here's
+      how we handle those changes, and what we do and don't send back to the projects they come from.</p>
+    <ul>
+      <li><strong>Every patch is documented.</strong> Each package Yohane changes has its own directory in
+        <a href="https://github.com/duskglow/yohane/tree/main/packages">the repository</a>: the patches themselves,
+        and a README saying what each one changes and why.</li>
+      <li><strong>libniji-only changes stay here, for now.</strong> We don't ask upstream projects to take changes
+        whose only purpose is to work with libniji. While libniji is this young, that would be asking them to carry
+        our project. If libniji gains traction, we'll rethink that.</li>
+      <li><strong>Other bug fixes: best effort.</strong> Building and running this many packages turns up ordinary
+        bugs too, ones that would bite on any system. We may send those fixes upstream, but with this many packages
+        we can't promise to every time.</li>
+      <li><strong>Security bugs are disclosed responsibly.</strong> We don't go looking for security holes in the
+        packages we build. If we come across one, we report it privately to the project concerned and follow
+        responsible disclosure.</li>
+    </ul>
+  </section>
+
   <section id="expectations">
     <h2>Alpha means alpha</h2>
     <div class="alpha">
