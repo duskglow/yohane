@@ -46,7 +46,7 @@ GRUBCFG='set timeout=3
 serial --unit=0 --speed=115200
 terminal_input console serial
 terminal_output console serial
-menuentry "Yohane Linux 0 alpha 1 (snowhalation)" {
+menuentry "Yohane Linux 0 alpha 2 (snowhalation)" {
   search --no-floppy --label --set=root yohane-root
   linux /vmlinuz root=LABEL=yohane-root ro net.ifnames=0 console=tty0 console=ttyS0,115200
   initrd /initrd.img
@@ -78,8 +78,9 @@ MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uu
 # runs after the filesystems are mounted read-write.
 "$T"/mkimage --no-mirror --release --hostname yohane \
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
-  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils" \
+  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
+  --hook "sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' \"\$1/etc/locale.gen\" && chroot \"\$1\" locale-gen >/dev/null" \
   --hook 'mkdir -p "$1/boot/efi" && printf "LABEL=yohane-root / ext4 errors=remount-ro 0 1\nLABEL=YOHANE-EFI /boot/efi vfat umask=0077 0 1\n" > "$1/etc/fstab"' \
   --hook "mkdir -p \"\$1/boot/grub\" && printf '%s\n' '$GRUBCFG' > \"\$1/boot/grub/grub.cfg\"" \
   --hook "chroot \"\$1\" grub-mkimage -O x86_64-efi -p /EFI/BOOT -o /tmp/BOOTX64.EFI $MODS && cp \"\$1/tmp/BOOTX64.EFI\" \"$W/\" && rm -f \"\$1/tmp/BOOTX64.EFI\"" \

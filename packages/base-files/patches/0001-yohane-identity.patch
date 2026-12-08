@@ -3,14 +3,14 @@ diff -ruN a/etc/issue b/etc/issue
 +++ b/etc/issue	2026-11-30 16:23:35.565939070 +0000
 @@ -1,2 +1,2 @@
 -Devuan #OSNAME# excalibur \n \l
-+Yohane Linux 0 alpha 1 (snowhalation) \n \l
++Yohane Linux 0 alpha 2 (snowhalation) \n \l
  
 diff -ruN a/etc/issue.net b/etc/issue.net
 --- a/etc/issue.net	2026-11-18 07:15:18.000000000 +0000
 +++ b/etc/issue.net	2026-11-30 16:23:35.565939070 +0000
 @@ -1 +1 @@
 -Devuan #OSNAME# excalibur
-+Yohane Linux 0 alpha 1 (snowhalation)
++Yohane Linux 0 alpha 2 (snowhalation)
 diff -ruN a/etc/os-release b/etc/os-release
 --- a/etc/os-release	2026-11-18 07:15:18.000000000 +0000
 +++ b/etc/os-release	2026-11-30 16:23:35.564939104 +0000
@@ -25,10 +25,10 @@ diff -ruN a/etc/os-release b/etc/os-release
 -HOME_URL="https://www.devuan.org/"
 -SUPPORT_URL="https://devuan.org/os/community"
 -BUG_REPORT_URL="https://bugs.devuan.org/"
-+PRETTY_NAME="Yohane Linux 0 alpha 1 (snowhalation)"
++PRETTY_NAME="Yohane Linux 0 alpha 2 (snowhalation)"
 +NAME="Yohane Linux"
 +VERSION_ID="0"
-+VERSION="0 alpha 1 (snowhalation)"
++VERSION="0 alpha 2 (snowhalation)"
 +VERSION_CODENAME="snowhalation"
 +ID=yohane
 +ID_LIKE="devuan debian"

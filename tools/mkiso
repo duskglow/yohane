@@ -56,8 +56,9 @@ testhooks=()
 
 "$T"/mkimage --no-mirror --release --squashfs --hostname yohane \
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
-  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl" \
+  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
+  --hook "sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' \"\$1/etc/locale.gen\" && chroot \"\$1\" locale-gen >/dev/null" \
   --hook 'printf "# the live system: live-boot mounts the root (yohane-install writes the installed system'"'"'s fstab)\noverlay / overlay rw 0 0\n" > "$1/etc/fstab"' \
   --hook "chroot \"\$1\" grub-mkimage -O x86_64-efi -p /EFI/BOOT -o /tmp/BOOTX64.EFI $MODS && cp \"\$1/tmp/BOOTX64.EFI\" \"$W/\" && rm -f \"\$1/tmp/BOOTX64.EFI\"" \
   --hook "install -m 755 \"$W/yohane-install\" \"\$1/usr/sbin/yohane-install\" && install -m 755 \"$W/yohane-live\" \"\$1/etc/init.d/yohane-live\" && install -m 644 \"$W/yohane-install-profile.sh\" \"\$1/etc/profile.d/yohane-install.sh\" && chroot \"\$1\" update-rc.d yohane-live defaults >/dev/null" \

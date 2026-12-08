@@ -23,3 +23,9 @@ Kept on purpose:
   is what `ID_LIKE` says Yohane is.
 - The dpkg vendor (`/etc/dpkg/origins/default` still points at `devuan`): some `debian/rules` files test the vendor,
   so changing it could change how packages build. That is a separate decision.
+
+## Alpha 2 (2026-12-08): revision 2
+
+The identity strings now name alpha 2: `PRETTY_NAME`, `VERSION="0 alpha 2 (snowhalation)"` and the login banners.
+`revision` is 2, so the source becomes `...yohane2`. Systems that upgrade from alpha 1 or 1.1 report alpha 2,
+which matches the packages they then have. `VERSION_ID` stays "0".
