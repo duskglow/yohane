@@ -23,3 +23,10 @@ tracking) and `ext_time_quota_acl` (time quotas). `ext_session_acl` could fall b
 database would then differ from Debian's, so it is left out instead. Every other helper is unchanged.
 
 **Restore** when samba joins the release: remove the line from `drop-build-deps` and drop the patch.
+
+## Architecture: all packages (2026-12-08)
+
+`squid-common` (the shared configuration, error pages and icons; `squid` depends on it) is Architecture: all. Since
+Yohane patches squid, its arch:all packages are Yohane's builds too, not imports: they come from the indep stage.
+That stage normally builds in the stage 1 root, which lacks squid's build dependencies (batch 2 is built in stage 4
+only), so `indep-root` builds them in the stage 4 root instead, as for rustc.
