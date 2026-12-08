@@ -313,6 +313,10 @@ Alpha 1 (2026-12-01) is the first public release: the stage 4 fixpoint of the se
      Missing from the archive: `live-boot`, `live-config`, `xorriso`, `mtools` (Architecture: all or build-side
      imports), `efibootmgr` and `gdisk` (to build); `mdadm` for RAID later (`lvm2`, `cryptsetup` are in). Tested
      like the image: boot the ISO under QEMU/KVM, install to a blank disk, boot the result.
+     **Status: done in alpha 2 (2026-12-08).** `tools/mkiso` (with `mkimage --squashfs`), `tools/yohane-install`
+     (whiptail or `--auto`), `tools/yohane-live` and `tools/yohane-install-profile.sh`. Whole disk only: GPT, a
+     256 MiB EFI system partition and an ext4 root. Tested under QEMU/KVM both unattended and through its screens
+     over the serial console, then by booting the installed system.
   2. **Debian's installer (debian-installer), later.** Its udebs rebuilt on libniji (busybox, cdebconf, partman,
      netcfg, ...), a C library udeb from libniji (a request to libniji), Devuan's installer branded for Yohane,
      and `debian-cd`-style ISO tooling: weeks of work, for preseeding, expert mode and every layout.

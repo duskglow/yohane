@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohane Linux</title>
-<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 1.1 is out.">
+<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 2, with an installer, is out.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,17 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge">Alpha 1.1 &middot; snowhalation</span>
+      <span class="badge">Alpha 2 &middot; snowhalation</span>
       <h1>Yohane Linux</h1>
       <p class="tagline">A complete Linux distribution where every program runs on
         <strong>libniji</strong>, a new C library written from scratch.</p>
       <div class="soon">
-        <strong>Alpha 1.1 is out.</strong> It has Yohane's own build of libniji, from its source package.
-        Download the disk image and follow the <a href="install.html">installation guide</a>. Its package archive
+        <strong>Alpha 2 is out, with an installer.</strong> Boot the installer ISO, or use the ready-made disk
+        image, and follow the <a href="install.html">installation guide</a>. Its package archive
         is live at <code>apt.yohanelinux.com</code>.
       </div>
       <div class="links">
-        <a class="button primary" href="install.html">Install alpha 1.1</a>
+        <a class="button primary" href="install.html">Install alpha 2</a>
         <a class="button secondary" href="notes.html">Release notes</a>
         <a class="button secondary" href="https://github.com/duskglow/yohane">Yohane on GitHub</a>
         <a class="button secondary" href="https://github.com/duskglow/libniji">libniji on GitHub</a>
@@ -127,13 +127,16 @@
       <li class="done">Alpha 1 disk image released on 1 December, and alpha 1.1 on 3 December, with an
         <a href="install.html">installation guide</a>. On first
         boot it grows to fill its disk, makes its ssh host keys, and asks for a new root password.</li>
+      <li class="done">Alpha 2 on 8 December, with Yohane's own installer: a UEFI ISO that boots a live system and
+        installs to a disk after a few questions (disk, hostname, time zone, network, passwords, a user).</li>
       <li class="done">libniji built by Yohane from its own source package and shipped with that source, so the
         whole system can be rebuilt from the archive's own sources. The Rust 1.95 compiler it needs was bootstrapped
         from source too.</li>
       <li class="done">Server software in the archive since alpha 1.1: nginx, Apache, lighttpd, HAProxy, Squid,
         Postfix, Valkey, memcached, PostgreSQL, BIND and more, each tested in a virtual machine before it shipped
         (<a href="notes.html">release notes</a>).</li>
-      <li class="todo">An installer ISO, even a basic one. For now Yohane comes as a ready-made disk image.</li>
+      <li class="todo">Debian's own installer (debian-installer) rebuilt on libniji, with partitioning, encryption
+        and RAID.</li>
       <li class="todo">Security updates: following Debian's and Devuan's security fixes, published in an updates
         suite beside <code>snowhalation</code>.</li>
     </ul>
@@ -146,7 +149,7 @@
         it for anything that matters yet. In particular:</p>
       <ul>
         <li>It's a small server system: no desktop, and only a few hundred source packages.</li>
-        <li>There is no installer yet; you get a disk image for a virtual machine or a spare disk.</li>
+        <li>The installer is small: it takes a whole disk, with no partitioning, encryption or RAID yet.</li>
         <li>UEFI only, and Secure Boot must be turned off.</li>
         <li>Rust is version 1.95, newer than Devuan's 1.85, because libniji needs it. Its WebAssembly target
           (<code>libstd-rust-dev-wasm32</code>) is left out for now and comes back in the next update.</li>

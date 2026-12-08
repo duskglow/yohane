@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#alpha2">Alpha 2 &middot; 8 December 2026</a>
       <a href="#archive-2026-12-08b">Archive update &middot; libniji 2026-12-08.1</a>
       <a href="#archive-2026-12-08">Archive update &middot; 8 December 2026</a>
       <a href="#archive-2026-12-06">Archive update &middot; 6 December 2026</a>
@@ -26,6 +27,44 @@
 </header>
 
 <main class="wrap">
+
+  <section id="alpha2" class="release">
+    <h2>Alpha 2</h2>
+    <p class="when">8 December 2026 &middot; suite <code>snowhalation</code> &middot; installer ISO and disk image in
+      <a href="https://apt.yohanelinux.com/images/alpha2/">images/alpha2/</a></p>
+
+    <p class="lead">Yohane now has an installer. Alpha 2 is a UEFI installer ISO and a fresh disk image, both made
+      from today's archive: libniji 2026-12-08.1, Linux 6.12.121, and everything added since alpha 1.1. See the
+      <a href="install.html">installation guide</a>.</p>
+
+    <h3>The installer</h3>
+    <ul>
+      <li>The ISO boots a live Yohane system. Log in as <code>root</code> (no password) on the screen or the serial
+        console, and the installer starts.</li>
+      <li>It asks for the disk, a hostname, the time zone, DHCP or a static address, a root password, and optionally
+        a user who can use <code>sudo</code>. It then erases the disk, makes a 256&nbsp;MiB EFI system partition and
+        an ext4 root, copies the system in, and installs GRUB with an EFI boot entry.</li>
+      <li>The installed system gets its own ssh host keys and machine ID. The live system's parts are removed.</li>
+      <li>It's deliberately small: whole disks only, no partitioning, encryption or RAID. Debian's own installer,
+        rebuilt on libniji, comes later.</li>
+    </ul>
+
+    <h3>New in the image</h3>
+    <ul>
+      <li><code>en_US.UTF-8</code> is generated, so programs started from an ssh session set to American English no
+        longer warn about the locale (and valkey starts).</li>
+      <li>debconf's readline front end (<code>libterm-readline-gnu-perl</code>).</li>
+      <li>Linux 6.12.121, Debian's security update of the 6.12 kernel.</li>
+      <li>The system names itself &ldquo;Yohane Linux 0 alpha 2&rdquo; in <code>/etc/os-release</code> and at the
+        login prompt.</li>
+    </ul>
+
+    <h3>Upgrading from alpha 1 or 1.1</h3>
+    <p>There's no need to reinstall. An upgrade brings the same packages, the new kernel included:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <p>Reboot afterwards to run the new kernel.</p>
+  </section>
 
   <section id="archive-2026-12-08b" class="release">
     <h2>Archive update: libniji 2026-12-08.1</h2>

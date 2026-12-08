@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Yohane Linux</title>
-<meta name="description" content="How to download, check and boot the Yohane Linux 0 alpha 1.1 disk image.">
+<meta name="description" content="How to download, check and install Yohane Linux 0 alpha 2: the installer ISO or the ready-to-boot disk image.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,9 +13,9 @@
 <header class="pagehead">
   <div class="wrap">
     <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
-    <h1>Installing alpha 1.1</h1>
-    <p class="tagline">Yohane Linux 0 alpha 1.1 (snowhalation) comes as a ready-to-boot disk image. Write it to a disk
-      or give it to a virtual machine, and on first boot it fills whatever space it's given.</p>
+    <h1>Installing alpha 2</h1>
+    <p class="tagline">Yohane Linux 0 alpha 2 (snowhalation) comes two ways: an installer ISO that asks a few questions
+      and installs to a disk, or a ready-to-boot disk image that fills whatever space it's given.</p>
   </div>
 </header>
 
@@ -26,75 +26,91 @@
     <ul>
       <li>A 64-bit x86 computer or virtual machine that boots with <strong>UEFI</strong>. Secure Boot must be off;
         legacy BIOS boot isn't supported.</li>
-      <li>A disk of 4&nbsp;GiB or more. The image is 4&nbsp;GiB; on first boot it grows to fill the whole disk.</li>
-      <li>A wired network with DHCP, if you want to reach it over the network or install packages.</li>
+      <li>A disk of 4&nbsp;GiB or more.</li>
+      <li>A wired network, if you want to reach it over the network or install packages. The installer can set a
+        static address; the disk image uses DHCP.</li>
     </ul>
-    <p>We test it with QEMU/KVM. Other hypervisors and real hardware should work if they boot UEFI, but haven't
+    <p>We test both with QEMU/KVM. Other hypervisors and real hardware should work if they boot UEFI, but haven't
       been tried yet. <a href="https://github.com/duskglow/yohane/issues">Tell us</a> how it goes.</p>
   </section>
 
   <section id="download">
     <h2>1. Download and check it</h2>
-    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha1.1/">apt.yohanelinux.com/images/alpha1.1/</a>.
-      The checksum file is signed with the same key that signs the package archive. Alpha 1.1 is alpha 1 with
-      everything built since, including Yohane's own build of libniji; the original alpha 1 image stays in
+    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha2/">apt.yohanelinux.com/images/alpha2/</a>.
+      The checksum file is signed with the same key that signs the package archive. Earlier images stay in
       <a href="https://apt.yohanelinux.com/images/">images/</a>. What changed is in the
-      <a href="notes.html">release notes</a>.</p>
-<pre><code>wget https://apt.yohanelinux.com/images/alpha1.1/yohane-0-alpha1.1-amd64.img.xz
-wget https://apt.yohanelinux.com/images/alpha1.1/SHA256SUMS
-wget https://apt.yohanelinux.com/images/alpha1.1/SHA256SUMS.gpg
+      <a href="notes.html#alpha2">release notes</a>. Download the one you want, or both:</p>
+<pre><code>wget https://apt.yohanelinux.com/images/alpha2/yohane-0-alpha2-amd64.iso
+wget https://apt.yohanelinux.com/images/alpha2/yohane-0-alpha2-amd64.img.xz
+wget https://apt.yohanelinux.com/images/alpha2/SHA256SUMS
+wget https://apt.yohanelinux.com/images/alpha2/SHA256SUMS.gpg
 wget https://apt.yohanelinux.com/yohane-archive-keyring.gpg
 
 gpgv --keyring ./yohane-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS
-sha256sum -c SHA256SUMS</code></pre>
-    <p><code>gpgv</code> should report a good signature, and <code>sha256sum</code> should print
-      <code>OK</code>.</p>
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+    <p><code>gpgv</code> should report a good signature, and <code>sha256sum</code> should print <code>OK</code> for
+      each file you downloaded.</p>
   </section>
 
-  <section id="vm">
-    <h2>2a. In a virtual machine</h2>
-    <p>Unpack the image, give it some room to grow, and boot it with UEFI firmware. With QEMU (the firmware path
-      varies between distributions; on Debian it comes from the <code>ovmf</code> package):</p>
-<pre><code>xz -dk yohane-0-alpha1.1-amd64.img.xz
-truncate -s 20G yohane-0-alpha1.1-amd64.img
+  <section id="installer">
+    <h2>2. The installer ISO</h2>
+    <p>The ISO starts a small live Yohane system and runs the installer. In a virtual machine with QEMU (the firmware
+      path varies between distributions; on Debian it comes from the <code>ovmf</code> package):</p>
+<pre><code>truncate -s 20G yohane.img
 
 qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
   -bios /usr/share/ovmf/OVMF.fd \
-  -drive file=yohane-0-alpha1.1-amd64.img,format=raw,if=virtio \
+  -cdrom yohane-0-alpha2-amd64.iso \
+  -drive file=yohane.img,format=raw,if=virtio \
+  -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22</code></pre>
+    <p>On a real computer, write the ISO to a USB stick (<strong>this erases the stick</strong>; check the device name
+      with <code>lsblk</code>), turn Secure Boot off, and boot from it:</p>
+<pre><code>sudo dd if=yohane-0-alpha2-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+    <p>The boot menu offers the installer on the screen, or on the serial console (for a VM with
+      <code>-nographic</code> or a headless machine). Log in as <code>root</code> with no password, and the installer
+      starts. It asks:</p>
+    <ul>
+      <li>which disk to install to. <strong>The whole disk is erased</strong>: it gets a 256&nbsp;MiB EFI system
+        partition and the rest for the system;</li>
+      <li>a hostname and a time zone;</li>
+      <li>DHCP or a static address;</li>
+      <li>a root password;</li>
+      <li>optionally, a user account, which can use <code>sudo</code>.</li>
+    </ul>
+    <p>It then copies the system to the disk, installs the boot loader, and asks whether to reboot. Remove the ISO and
+      boot the disk. Log in with the passwords you chose. The user account can log in over ssh straight away.</p>
+  </section>
+
+  <section id="image">
+    <h2>3. Or the disk image</h2>
+    <p>The disk image needs no installer: write it to a disk, or give it to a virtual machine, and boot it. With
+      QEMU:</p>
+<pre><code>xz -dk yohane-0-alpha2-amd64.img.xz
+truncate -s 20G yohane-0-alpha2-amd64.img
+
+qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
+  -bios /usr/share/ovmf/OVMF.fd \
+  -drive file=yohane-0-alpha2-amd64.img,format=raw,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 \
   -nographic</code></pre>
     <p>With <code>-nographic</code> the system's serial console is your terminal. Port 2222 on your machine is
-      forwarded to the guest's ssh.</p>
-  </section>
-
-  <section id="disk">
-    <h2>2b. On a real disk</h2>
-    <div class="alpha">
-      <p><strong>This erases the whole target disk.</strong> Check the device name twice with <code>lsblk</code>
-        first.</p>
-    </div>
-<pre><code>xz -dc yohane-0-alpha1.1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
-    <p>Replace <code>/dev/sdX</code> with the disk. Then turn Secure Boot off in the firmware settings and boot from
-      that disk.</p>
-  </section>
-
-  <section id="first-boot">
-    <h2>3. First boot</h2>
+      forwarded to the guest's ssh. On a real disk (<strong>this erases the whole disk</strong>):</p>
+<pre><code>xz -dc yohane-0-alpha2-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
     <p>The first boot takes a little longer: Yohane grows the root filesystem to fill the disk, generates the ssh host
-      keys, and creates this machine's ID. Then log in on the console:</p>
-    <ul>
-      <li>User <code>root</code>, password <code>yohane</code>.</li>
-      <li>You're asked to choose a new root password straight away.</li>
-    </ul>
-    <p>The network comes up by DHCP on the first wired interface (<code>eth0</code>). As on Debian, root can't log in
-      over ssh with a password. Add your own user for that:</p>
+      keys, and creates this machine's ID. Then log in on the console as <code>root</code> with the password
+      <code>yohane</code>; you're asked to choose a new one straight away. The network comes up by DHCP on the first
+      wired interface (<code>eth0</code>). As on Debian, root can't log in over ssh with a password. Add your own user
+      for that:</p>
 <pre><code>useradd -m -s /bin/bash -G sudo alice
 passwd alice</code></pre>
     <p>Then <code>ssh alice@<var>address</var></code> (or <code>ssh -p 2222 alice@localhost</code> in the QEMU example)
-      and use <code>sudo</code> when you need root. Or put your public key in
-      <code>/root/.ssh/authorized_keys</code>.</p>
-    <p>Only the <code>C.UTF-8</code> locale is set up. If programs warn &ldquo;Cannot set LC_CTYPE&rdquo; (ssh passes
-      your own machine's language setting along), generate yours:</p>
+      and use <code>sudo</code> when you need root.</p>
+  </section>
+
+  <section id="locale">
+    <h2>Language</h2>
+    <p>The system uses <code>C.UTF-8</code>, and <code>en_US.UTF-8</code> is generated too, so an ssh session from a
+      computer set to American English works without warnings. For another language:</p>
 <pre><code>dpkg-reconfigure locales</code></pre>
   </section>
 
@@ -106,8 +122,9 @@ apt install tmux</code></pre>
     <p>The archive moves on after an image is made, so upgrade now and then to get the newest packages:</p>
 <pre><code>apt update
 apt upgrade</code></pre>
-    <p>The archive is small for now: the base system, build tools and a set of everyday utilities, all built on
-      libniji. If something you need is missing, <a href="https://github.com/duskglow/yohane/issues">ask</a>.</p>
+    <p>The archive has the base system, build tools, everyday utilities, and the services a small server runs (web,
+      mail, caches, databases, backups), all built on libniji. If something you need is missing,
+      <a href="https://github.com/duskglow/yohane/issues">ask</a>.</p>
   </section>
 
   <section id="expectations">
@@ -117,7 +134,8 @@ apt upgrade</code></pre>
         bootstrap, and come back with the full rebuild.</p>
       <p>This is an alpha. Don't use it for anything that matters yet. Expect bugs, some ours and some libniji's.
         Please report them at <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a>.
-        There is no installer yet. This image is the way in.</p>
+        The installer is deliberately small: it uses the whole disk, and there's no partitioning, encryption or
+        RAID yet.</p>
     </div>
   </section>
 
