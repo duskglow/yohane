@@ -1,0 +1,223 @@
+#!/bin/bash
+# yohane-install: install Yohane Linux from the live installer medium to a disk (UEFI, GPT).
+#
+#   yohane-install                     ask with whiptail menus (what the live console runs at login)
+#   yohane-install --auto [OPTIONS]    no questions; OPTIONS as below, the rest default
+#     --disk DEV           the disk to erase and install to (default: the only one there is, else fail)
+#     --hostname NAME      (default yohane)
+#     --timezone ZONE      (default Etc/UTC)
+#     --root-password-hash HASH   crypt(3) hash for root (default: root locked, ssh keys only)
+#     --poweroff | --reboot       after a successful install
+#
+# The live medium (tools/mkiso) boots with "yohane.install=auto" plus yohane.disk=, yohane.hostname= and
+# yohane.timezone= on the kernel command line to run --auto from boot (/etc/init.d/yohane-live); test media use it.
+#
+# What it does: one GPT disk, a 256 MiB EFI system partition (FAT32, YOHANE-EFI) and the rest ext4 (yohane-root);
+# copies the live system's own root (the squashfs, not the running overlay) onto it; removes the live-only parts;
+# writes fstab and GRUB's configuration by UUID, so another Yohane disk in the same machine can't be mistaken for
+# it; installs GRUB to the ESP at \EFI\yohane\grubx64.efi (with an NVRAM boot entry) and at the fallback path
+# \EFI\BOOT\BOOTX64.EFI; sets hostname, time zone, network, root password and an optional sudo user; makes this
+# installation's own ssh host keys and machine id.
+set -uo pipefail
+export LC_ALL=C.UTF-8 TERM=${TERM:-vt100}
+T=/target
+LOG=/var/log/yohane-install.log
+TITLE="Yohane Linux installer"
+MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uuid configfile echo test boot all_video efi_gop gfxterm serial terminal"
+AUTO=; DISK=; HOST=yohane; TZONE=Etc/UTC; RPWHASH=; AFTER=; NET=dhcp; NETADDR=; NETGW=; NETDNS=; USERNAME=; UPWHASH=
+
+die() { echo "yohane-install: $*" | tee -a "$LOG" >&2; [ -n "$AUTO" ] || whiptail --title "$TITLE" --msgbox "Installation failed:\n\n$*\n\nDetails are in $LOG." 14 70; cleanup; exit 1; }
+say() { echo "yohane-install: $*" | tee -a "$LOG"; [ -n "$AUTO" ] || whiptail --title "$TITLE" --infobox "$*" 8 70; }
+run() { echo "+ $*" >> "$LOG"; "$@" >> "$LOG" 2>&1; }
+cleanup() {
+  for m in $T/boot/efi $T/dev/pts $T/dev $T/proc $T/sys/firmware/efi/efivars $T/sys $T/run $T; do
+    mountpoint -q "$m" 2>/dev/null && umount "$m" 2>/dev/null
+  done
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --auto) AUTO=1; shift;;
+    --disk) DISK=$2; shift 2;;
+    --hostname) HOST=$2; shift 2;;
+    --timezone) TZONE=$2; shift 2;;
+    --root-password-hash) RPWHASH=$2; shift 2;;
+    --poweroff) AFTER=poweroff; shift;;
+    --reboot) AFTER=reboot; shift;;
+    *) echo "usage: yohane-install [--auto [--disk DEV] [--hostname NAME] [--timezone ZONE] [--root-password-hash HASH] [--poweroff|--reboot]]" >&2; exit 2;;
+  esac
+done
+[ "$(id -u)" = 0 ] || { echo "yohane-install: run as root" >&2; exit 1; }
+: > "$LOG"
+
+# The live system's own root: live-boot mounts the medium's squashfs under /run/live/rootfs.
+SRC=$(ls -d /run/live/rootfs/*.squashfs 2>/dev/null | head -1)
+[ -n "$SRC" ] && [ -x "$SRC/sbin/init" ] || die "this isn't the Yohane live system (no /run/live/rootfs/*.squashfs)"
+[ -d /sys/firmware/efi ] || die "this machine didn't boot with UEFI. Yohane needs UEFI (with Secure Boot off) for now."
+
+# Candidate disks: whole disks, not the live medium, not loop/CD/zram.
+medium_disk() { local src; src=$(findmnt -no SOURCE /run/live/medium 2>/dev/null) || return; lsblk -no PKNAME "$src" 2>/dev/null | head -1; }
+disks() {
+  local live; live=$(medium_disk)
+  lsblk -dpno NAME,TYPE,SIZE,MODEL | while read -r name type size model; do
+    [ "$type" = disk ] || continue
+    case "$name" in /dev/loop*|/dev/sr*|/dev/zram*|/dev/ram*) continue;; esac
+    [ -n "$live" ] && [ "$name" = "/dev/$live" ] && continue
+    echo "$name|$size|${model:-disk}"
+  done
+}
+part() { case "$1" in *[0-9]) echo "${1}p$2";; *) echo "$1$2";; esac; }
+
+# ---------------------------------------------------------------- questions (interactive)
+ask() {
+  local list n choices=() ans p1 p2
+  whiptail --title "$TITLE" --yesno "This installs Yohane Linux 0 (snowhalation), a Devuan-based system built on libniji, to a disk of this machine.\n\nThe disk you choose will be ERASED.\n\nContinue?" 13 70 || exit 0
+  list=$(disks); n=$(printf '%s\n' "$list" | grep -c .)
+  [ "$n" -gt 0 ] || die "no disk to install to was found."
+  while IFS='|' read -r name size model; do choices+=("$name" "$size  $model"); done <<< "$list"
+  DISK=$(whiptail --title "$TITLE" --menu "Install to which disk? It will be erased." 16 70 8 "${choices[@]}" 3>&1 1>&2 2>&3) || exit 0
+  whiptail --title "$TITLE" --defaultno --yesno "Erase $DISK and install Yohane Linux on it?\n\nEverything on $DISK will be lost." 10 70 || exit 0
+  HOST=$(whiptail --title "$TITLE" --inputbox "Hostname:" 9 70 "$HOST" 3>&1 1>&2 2>&3) || exit 0
+  TZONE=$(whiptail --title "$TITLE" --inputbox "Time zone (for example Europe/Berlin or America/New_York):" 9 70 "$TZONE" 3>&1 1>&2 2>&3) || exit 0
+  while [ ! -e "/usr/share/zoneinfo/$TZONE" ]; do
+    TZONE=$(whiptail --title "$TITLE" --inputbox "\"$TZONE\" isn't a known time zone. Time zone:" 9 70 "Etc/UTC" 3>&1 1>&2 2>&3) || exit 0
+  done
+  if whiptail --title "$TITLE" --yes-button "DHCP" --no-button "Static" --yesno "Network for the first Ethernet interface (eth0):\n\nDHCP (automatic) or a static address?" 11 70; then
+    NET=dhcp
+  else
+    NET=static
+    NETADDR=$(whiptail --title "$TITLE" --inputbox "Address with prefix length (for example 192.168.1.10/24):" 9 70 3>&1 1>&2 2>&3) || exit 0
+    NETGW=$(whiptail --title "$TITLE" --inputbox "Gateway:" 9 70 3>&1 1>&2 2>&3) || exit 0
+    NETDNS=$(whiptail --title "$TITLE" --inputbox "DNS servers (space-separated):" 9 70 "$NETGW" 3>&1 1>&2 2>&3) || exit 0
+  fi
+  while :; do
+    p1=$(whiptail --title "$TITLE" --passwordbox "Root password:" 9 70 3>&1 1>&2 2>&3) || exit 0
+    p2=$(whiptail --title "$TITLE" --passwordbox "Root password again:" 9 70 3>&1 1>&2 2>&3) || exit 0
+    [ -n "$p1" ] && [ "$p1" = "$p2" ] && break
+    whiptail --title "$TITLE" --msgbox "The passwords were empty or didn't match. Try again." 8 70
+  done
+  RPWHASH=$(printf '%s\n' "$p1" | openssl passwd -6 -stdin 2>/dev/null) || RPWHASH=$(mkpasswd_fallback "$p1")
+  if whiptail --title "$TITLE" --yesno "Create a user account too? It can use sudo.\n\nssh doesn't accept root's password, so without a user you log in on the console first (or add an ssh key for root)." 12 70; then
+    USERNAME=$(whiptail --title "$TITLE" --inputbox "User name (lower case):" 9 70 3>&1 1>&2 2>&3) || exit 0
+    while :; do
+      p1=$(whiptail --title "$TITLE" --passwordbox "Password for $USERNAME:" 9 70 3>&1 1>&2 2>&3) || exit 0
+      p2=$(whiptail --title "$TITLE" --passwordbox "Password for $USERNAME again:" 9 70 3>&1 1>&2 2>&3) || exit 0
+      [ -n "$p1" ] && [ "$p1" = "$p2" ] && break
+      whiptail --title "$TITLE" --msgbox "The passwords were empty or didn't match. Try again." 8 70
+    done
+    UPWHASH=$(printf '%s\n' "$p1" | openssl passwd -6 -stdin 2>/dev/null) || UPWHASH=$(mkpasswd_fallback "$p1")
+  fi
+  whiptail --title "$TITLE" --defaultno --yesno "Ready to install:\n\n  disk      $DISK (erased)\n  hostname  $HOST\n  time zone $TZONE\n  network   $NET ${NETADDR}\n  user      ${USERNAME:-(none)}\n\nInstall now?" 16 70 || exit 0
+}
+# Without openssl, hash with perl's crypt (SHA-512, random salt).
+mkpasswd_fallback() { perl -e 'my @c=("a".."z","A".."Z",0..9,".","/"); my $s=join "", map {$c[rand @c]} 1..16; print crypt($ARGV[0], "\$6\$$s\$"), "\n"' "$1"; }
+
+if [ -n "$AUTO" ]; then
+  if [ -z "$DISK" ]; then
+    list=$(disks); [ "$(printf '%s\n' "$list" | grep -c .)" = 1 ] || die "--auto without --disk needs exactly one disk; found: $(printf '%s ' $list)"
+    DISK=${list%%|*}
+  fi
+else
+  ask
+fi
+[ -b "$DISK" ] || die "$DISK isn't a block device"
+case "$HOST" in ''|*[!a-zA-Z0-9-]*) die "hostname \"$HOST\" may only use letters, digits and -";; esac
+[ -e "/usr/share/zoneinfo/$TZONE" ] || die "unknown time zone $TZONE"
+[ -z "$USERNAME" ] || case "$USERNAME" in [a-z_]*) ;; *) die "user name \"$USERNAME\" must start with a lower-case letter";; esac
+
+# ---------------------------------------------------------------- disk
+say "Partitioning $DISK..."
+for p in $(lsblk -lnpo NAME "$DISK" | tail -n +2); do umount "$p" 2>/dev/null; done
+run wipefs -a "$DISK" || die "couldn't wipe $DISK"
+printf 'label: gpt\nstart=2048, size=%s, type=U, name="EFI system"\ntype=L, name="yohane-root"\n' $(( 256 * 2048 )) \
+  | sfdisk -q "$DISK" >> "$LOG" 2>&1 || die "couldn't partition $DISK"
+run partprobe "$DISK" 2>/dev/null; udevadm settle 2>/dev/null || sleep 2
+ESP=$(part "$DISK" 1); ROOT=$(part "$DISK" 2)
+for i in 1 2 3 4 5 6 7 8 9 10; do [ -b "$ESP" ] && [ -b "$ROOT" ] && break; sleep 1; done
+[ -b "$ROOT" ] || die "the new partitions didn't appear ($ESP, $ROOT)"
+say "Making file systems..."
+run mkfs.vfat -F 32 -n YOHANE-EFI "$ESP" || die "mkfs.vfat $ESP failed"
+run mkfs.ext4 -F -q -L yohane-root "$ROOT" || die "mkfs.ext4 $ROOT failed"
+UROOT=$(blkid -s UUID -o value "$ROOT"); UESP=$(blkid -s UUID -o value "$ESP")
+[ -n "$UROOT" ] && [ -n "$UESP" ] || die "couldn't read the new file systems' UUIDs"
+mkdir -p $T && run mount "$ROOT" $T || die "couldn't mount $ROOT"
+
+# ---------------------------------------------------------------- copy
+say "Copying the system to $DISK (a few minutes)..."
+run rsync -aHAX --numeric-ids "$SRC"/ $T/ || die "copying the system failed"
+mkdir -p $T/boot/efi && run mount "$ESP" $T/boot/efi || die "couldn't mount the ESP"
+for d in dev dev/pts proc sys run; do mkdir -p $T/$d; done
+run mount --bind /dev $T/dev && run mount --bind /dev/pts $T/dev/pts && run mount -t proc proc $T/proc &&
+  run mount -t sysfs sysfs $T/sys && run mount -t tmpfs tmpfs $T/run || die "couldn't prepare the new system for configuration"
+in_t() { run chroot $T "$@"; }
+
+# ---------------------------------------------------------------- configure
+say "Configuring the new system..."
+# the live-only parts
+in_t dpkg --purge live-boot live-boot-initramfs-tools || true
+rm -f $T/etc/profile.d/yohane-install.sh $T/usr/sbin/yohane-install $T/etc/issue.yohane-live
+[ -e $T/etc/init.d/yohane-live ] && { in_t update-rc.d -f yohane-live remove; rm -f $T/etc/init.d/yohane-live; }
+printf 'UUID=%s / ext4 errors=remount-ro 0 1\nUUID=%s /boot/efi vfat umask=0077 0 1\n' "$UROOT" "$UESP" > $T/etc/fstab
+echo "$HOST" > $T/etc/hostname
+sed -i "s/^127\.0\.1\.1\s.*/127.0.1.1\t$HOST/" $T/etc/hosts
+grep -q '^127\.0\.1\.1' $T/etc/hosts || printf '127.0.1.1\t%s\n' "$HOST" >> $T/etc/hosts
+ln -sf "/usr/share/zoneinfo/$TZONE" $T/etc/localtime && echo "$TZONE" > $T/etc/timezone
+if [ "$NET" = static ]; then
+  printf 'auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet static\n  address %s\n  gateway %s\n' "$NETADDR" "$NETGW" > $T/etc/network/interfaces
+  : > $T/etc/resolv.conf; for n in $NETDNS; do echo "nameserver $n" >> $T/etc/resolv.conf; done
+else
+  printf 'auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n' > $T/etc/network/interfaces
+fi
+if [ -n "$RPWHASH" ]; then
+  printf 'root:%s\n' "$RPWHASH" | chroot $T chpasswd -e >> "$LOG" 2>&1 || die "couldn't set root's password"
+else
+  in_t passwd -l root
+fi
+if [ -n "$USERNAME" ]; then
+  in_t useradd -m -s /bin/bash -G sudo "$USERNAME" || die "couldn't create user $USERNAME"
+  printf '%s:%s\n' "$USERNAME" "$UPWHASH" | chroot $T chpasswd -e >> "$LOG" 2>&1 || die "couldn't set $USERNAME's password"
+fi
+rm -f $T/etc/ssh/ssh_host_*; in_t ssh-keygen -A
+: > $T/etc/machine-id; rm -f $T/var/lib/dbus/machine-id
+{ chroot $T dbus-uuidgen > $T/etc/machine-id 2>/dev/null && [ -s $T/etc/machine-id ]; } || tr -d - < /proc/sys/kernel/random/uuid > $T/etc/machine-id
+
+# ---------------------------------------------------------------- boot
+say "Installing the boot loader..."
+in_t update-initramfs -u -k all || die "update-initramfs failed"
+mkdir -p $T/boot/grub
+cat > $T/boot/grub/grub.cfg <<EOF
+set timeout=3
+serial --unit=0 --speed=115200
+terminal_input console serial
+terminal_output console serial
+menuentry "Yohane Linux 0 (snowhalation)" {
+  search --no-floppy --fs-uuid --set=root $UROOT
+  linux /vmlinuz root=UUID=$UROOT ro net.ifnames=0 console=tty0 console=ttyS0,115200
+  initrd /initrd.img
+}
+EOF
+espcfg="search --no-floppy --fs-uuid --set=root $UROOT
+set prefix=(\$root)/boot/grub
+configfile /boot/grub/grub.cfg"
+for d in yohane BOOT; do
+  f=grubx64.efi; [ $d = BOOT ] && f=BOOTX64.EFI
+  mkdir -p $T/boot/efi/EFI/$d
+  in_t grub-mkimage -O x86_64-efi -p /EFI/$d -o /boot/efi/EFI/$d/$f $MODS || die "grub-mkimage failed"
+  printf '%s\n' "$espcfg" > $T/boot/efi/EFI/$d/grub.cfg
+done
+mountpoint -q /sys/firmware/efi/efivars || mount -t efivarfs efivarfs /sys/firmware/efi/efivars 2>/dev/null
+if efibootmgr >/dev/null 2>&1; then
+  for b in $(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\? Yohane Linux$/\1/p'); do run efibootmgr -q -b "$b" -B; done
+  run efibootmgr -q -c -d "$DISK" -p 1 -L "Yohane Linux" -l '\EFI\yohane\grubx64.efi' \
+    || echo "yohane-install: no NVRAM boot entry (the firmware will use \\EFI\\BOOT\\BOOTX64.EFI)" >> "$LOG"
+fi
+
+sync; cleanup; sync
+echo "YOHANE-INSTALL: DONE $DISK root=$UROOT" | tee -a "$LOG"
+[ -e /dev/ttyS0 ] && echo "YOHANE-INSTALL: DONE $DISK root=$UROOT" > /dev/ttyS0 2>/dev/null
+if [ -z "$AUTO" ]; then
+  whiptail --title "$TITLE" --yes-button "Reboot" --no-button "Shell" --yesno "Yohane Linux is installed on $DISK.\n\nRemove the installer medium, then reboot." 11 70 && reboot
+  exit 0
+fi
+case "$AFTER" in poweroff) poweroff;; reboot) reboot;; esac
+exit 0

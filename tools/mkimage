@@ -15,7 +15,9 @@
 # boot-test marker script and checks (an image for people, not for tools/boottest).
 # A hook may write /etc/fstab; otherwise it gets the test image's /dev/vda line.
 #
-# OUTDIR gets root.ext4, vmlinuz and initrd.img. The image boots sysvinit with
+# --squashfs writes root.squashfs (xz) instead of root.ext4, for a live medium (tools/mkiso).
+#
+# OUTDIR gets root.ext4 (or root.squashfs), vmlinuz and initrd.img. The image boots sysvinit with
 # a serial console. A boot-test init script (rc2.d, last) prints
 #   YOHANE-BOOTTEST: OK <uname -r> runlevel=<n> libc=<libc.so.6 target>
 # on the console and powers off, so tools/boottest has a deterministic signal.
@@ -40,6 +42,7 @@ HOOKS=()
 NOMIRROR=
 HOSTNAME_=yohane-test
 RELEASE=
+SQUASH=
 while [ $# -gt 1 ]; do
   case "$1" in
     --mirror) MIRROR=$2; shift 2;;
@@ -52,6 +55,7 @@ while [ $# -gt 1 ]; do
     --hook) HOOKS+=(--customize-hook="$2"); shift 2;;  # an extra customize hook
     --hostname) HOSTNAME_=$2; shift 2;;
     --release) RELEASE=1; shift;;                  # no boot-test marker script or checks
+    --squashfs) SQUASH=1; shift;;                  # root.squashfs instead of root.ext4
     --no-mirror) NOMIRROR=1; shift;;              # only the --source lines and --keyring-file keyrings
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
@@ -129,6 +133,14 @@ if [ -z "$RELEASE" ]; then
            --customize-hook='chroot "$1" update-rc.d yohane-boottest defaults >/dev/null')
 fi
 
+if [ -n "$SQUASH" ]; then
+  MKFS="mksquashfs \"$STAGE/tree\" \"$STAGE/root.squashfs\" -comp xz -noappend -quiet -no-progress"
+  OUTS="root.squashfs vmlinuz initrd.img"
+else
+  MKFS="mke2fs -q -t ext4 -L yohane-root -d \"$STAGE/tree\" \"$STAGE/root.ext4\" \$(( sz * 13 / 10 + 256 ))M"
+  OUTS="root.ext4 vmlinuz initrd.img"
+fi
+
 mmdebstrap --mode=unshare --variant=minbase --format=null \
   "${keyopts[@]}" \
   --include="$INCLUDE" \
@@ -142,8 +154,9 @@ mmdebstrap --mode=unshare --variant=minbase --format=null \
   --customize-hook='[ -e "$1/etc/hosts" ] || printf "127.0.0.1\tlocalhost\n127.0.1.1\t%s\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n" "$(cat "$1/etc/hostname")" > "$1/etc/hosts"' \
   --customize-hook='rm -f "$1"/var/cache/apt/*.bin; rm -rf "$1"/var/lib/apt/lists/*' \
   --customize-hook="cp -L \"\$1\"/vmlinuz \"$STAGE/vmlinuz\" && cp -L \"\$1\"/initrd.img \"$STAGE/initrd.img\"" \
-  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* --exclude=./tmp/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && mke2fs -q -t ext4 -L yohane-root -d \"$STAGE/tree\" \"$STAGE/root.ext4\" \$(( sz * 13 / 10 + 256 ))M; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
+  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* --exclude=./tmp/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && $MKFS; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
   "$SUITE" /dev/null - <<<"$SOURCES" || { echo "mkimage: mmdebstrap failed; image hook said:" >&2; cat "$STAGE/hook.log" >&2 2>/dev/null; exit 1; }
 
-for f in root.ext4 vmlinuz initrd.img; do mv -f "$STAGE/$f" "$OUTDIR/$f"; done
-echo "mkimage: wrote $OUTDIR (root.ext4 $(du -h "$OUTDIR/root.ext4" | cut -f1))"
+for f in $OUTS; do mv -f "$STAGE/$f" "$OUTDIR/$f"; done
+r=${OUTS%% *}
+echo "mkimage: wrote $OUTDIR ($r $(du -h "$OUTDIR/$r" | cut -f1))"

@@ -1,0 +1,40 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          yohane-live
+# Required-Start:    $local_fs $remote_fs
+# Required-Stop:
+# X-Start-Before:    ssh
+# Default-Start:     2 3 4 5
+# Default-Stop:
+# Short-Description: Yohane Linux installer medium: console login, or an automatic install
+### END INIT INFO
+# Only on the live medium (boot=live): everything here changes the live overlay, never the squashfs that
+# yohane-install copies, so the installed system gets none of it.
+#   - root's password is emptied, so the console login "root" needs none and starts the installer
+#     (/etc/profile.d/yohane-install.sh);
+#   - with yohane.install=auto on the kernel command line, the installer runs unattended now, using
+#     yohane.disk=, yohane.hostname=, yohane.timezone= and yohane.after= (poweroff or reboot); add live-boot's
+#     noeject too, or shutdown waits for someone to remove the medium and press Enter.
+case "$1" in start) ;; *) exit 0;; esac
+grep -qw 'boot=live' /proc/cmdline || exit 0
+passwd -d root >/dev/null 2>&1
+# host keys for this boot only, so sshd runs (an install can be done over ssh with a key in root's
+# authorized_keys; sshd refuses the empty root password)
+ssh-keygen -A >/dev/null 2>&1
+cat > /etc/issue <<'EOF'
+Yohane Linux 0 (snowhalation) installer \n \l
+
+Log in as root (no password) to start the installer.
+
+EOF
+arg() { tr ' ' '\n' < /proc/cmdline | sed -n "s/^$1=//p" | tail -1; }
+if [ "$(arg yohane.install)" = auto ]; then
+  set -- --auto
+  [ -n "$(arg yohane.disk)" ] && set -- "$@" --disk "$(arg yohane.disk)"
+  [ -n "$(arg yohane.hostname)" ] && set -- "$@" --hostname "$(arg yohane.hostname)"
+  [ -n "$(arg yohane.timezone)" ] && set -- "$@" --timezone "$(arg yohane.timezone)"
+  case "$(arg yohane.after)" in poweroff) set -- "$@" --poweroff;; reboot) set -- "$@" --reboot;; esac
+  echo "YOHANE-INSTALL: START $*" > /dev/console
+  ( /usr/sbin/yohane-install "$@" > /dev/console 2>&1 || echo "YOHANE-INSTALL: FAILED (see /var/log/yohane-install.log)" > /dev/console ) &
+fi
+exit 0
