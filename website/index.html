@@ -159,6 +159,15 @@
       <li><strong>Security bugs are disclosed responsibly.</strong> We don't go looking for security holes in the
         packages we build. If we come across one, we report it privately to the project concerned and follow
         responsible disclosure.</li>
+      <li><strong>Security updates come from Debian and Devuan.</strong> When they fix a package Yohane ships, we
+        rebuild the fixed version and publish it in the archive, so <code>apt upgrade</code> brings it in. For now
+        that's done by hand; automating it is planned.</li>
+      <li><strong>Report problems to us.</strong> If something goes wrong on Yohane, please open an issue in
+        <a href="https://github.com/duskglow/yohane/issues">our tracker</a>, not with Debian, Devuan or the program's
+        own project: their maintainers don't ship libniji and shouldn't have to sort out reports about it. We pass
+        libniji's bugs on to libniji, and genuine upstream bugs to upstream.</li>
+      <li><strong>Our patches are free to take.</strong> Each patch is under the same license as the package it
+        changes. Any project is welcome to use one, and maintainers can ask us about them in the issue tracker.</li>
     </ul>
   </section>
 
