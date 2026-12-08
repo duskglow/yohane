@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#alpha2.1">Alpha 2.1 &middot; 8 December 2026</a>
       <a href="#security-2026-12-08">Security update &middot; OpenSSL 3.5.10</a>
       <a href="#alpha2">Alpha 2 &middot; 8 December 2026</a>
       <a href="#archive-2026-12-08b">Archive update &middot; libniji 2026-12-08.1</a>
@@ -28,6 +29,26 @@
 </header>
 
 <main class="wrap">
+
+  <section id="alpha2.1" class="release">
+    <h2>Alpha 2.1</h2>
+    <p class="when">8 December 2026 &middot; suite <code>snowhalation</code> &middot; installer ISO and disk image in
+      <a href="https://apt.yohanelinux.com/images/alpha2.1/">images/alpha2.1/</a></p>
+    <p class="lead">Alpha 2 with a boot fix built in, and OpenSSL 3.5.10. Use these images for new installs; alpha 2's
+      stay in <a href="https://apt.yohanelinux.com/images/alpha2/">images/alpha2/</a>.</p>
+    <ul>
+      <li><strong>Kernel upgrades boot cleanly.</strong> A kernel upgrade runs Debian's <code>update-grub</code>, and
+        the menu it writes needs GRUB modules that alpha 2's boot setup didn't have: GRUB stopped with <q>gzio.mod not
+        found</q> before booting. Alpha 2.1 has the modules and Yohane's own <code>/etc/default/grub</code>, so the
+        regenerated menu says &ldquo;Yohane Linux&rdquo; and keeps the serial console.</li>
+      <li><strong>No serial port, no complaints.</strong> The serial-console login now starts only on machines that
+        have a serial port. Before, a VM without one (Proxmox's default, for instance) logged <q>id "T0" respawning
+        too fast</q>.</li>
+      <li>OpenSSL 3.5.10, the security update from earlier today.</li>
+    </ul>
+    <p>Already installed alpha 1, 1.1 or 2? See the <a href="#security-2026-12-08">known issue</a> for the one-command
+      fix; there's no need to reinstall.</p>
+  </section>
 
   <section id="security-2026-12-08" class="release">
     <h2>Security update: OpenSSL 3.5.10</h2>
@@ -47,7 +68,7 @@ apt upgrade</code></pre>
       fast</q>. Both are harmless, and one command fixes them for good:</p>
 <pre><code>wget https://raw.githubusercontent.com/duskglow/yohane/main/tools/yohane-fix-boot
 sh yohane-fix-boot</code></pre>
-    <p>Run it as root, then reboot. Images made after alpha 2 have the fix built in.</p>
+    <p>Run it as root, then reboot. The <a href="#alpha2.1">alpha 2.1</a> images have the fix built in.</p>
   </section>
 
   <section id="alpha2" class="release">

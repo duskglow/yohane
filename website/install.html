@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Yohane Linux</title>
-<meta name="description" content="How to download, check and install Yohane Linux 0 alpha 2: the installer ISO or the ready-to-boot disk image.">
+<meta name="description" content="How to download, check and install Yohane Linux 0 alpha 2.1: the installer ISO or the ready-to-boot disk image.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,8 +13,8 @@
 <header class="pagehead">
   <div class="wrap">
     <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
-    <h1>Installing alpha 2</h1>
-    <p class="tagline">Yohane Linux 0 alpha 2 (snowhalation) comes two ways: an installer ISO that asks a few questions
+    <h1>Installing alpha 2.1</h1>
+    <p class="tagline">Yohane Linux 0 alpha 2.1 (snowhalation) comes two ways: an installer ISO that asks a few questions
       and installs to a disk, or a ready-to-boot disk image that fills whatever space it's given.</p>
   </div>
 </header>
@@ -36,14 +36,14 @@
 
   <section id="download">
     <h2>1. Download and check it</h2>
-    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha2/">apt.yohanelinux.com/images/alpha2/</a>.
+    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha2.1/">apt.yohanelinux.com/images/alpha2.1/</a>.
       The checksum file is signed with the same key that signs the package archive. Earlier images stay in
       <a href="https://apt.yohanelinux.com/images/">images/</a>. What changed is in the
-      <a href="notes.html#alpha2">release notes</a>. Download the one you want, or both:</p>
-<pre><code>wget https://apt.yohanelinux.com/images/alpha2/yohane-0-alpha2-amd64.iso
-wget https://apt.yohanelinux.com/images/alpha2/yohane-0-alpha2-amd64.img.xz
-wget https://apt.yohanelinux.com/images/alpha2/SHA256SUMS
-wget https://apt.yohanelinux.com/images/alpha2/SHA256SUMS.gpg
+      <a href="notes.html#alpha2.1">release notes</a>. Download the one you want, or both:</p>
+<pre><code>wget https://apt.yohanelinux.com/images/alpha2.1/yohane-0-alpha2.1-amd64.iso
+wget https://apt.yohanelinux.com/images/alpha2.1/yohane-0-alpha2.1-amd64.img.xz
+wget https://apt.yohanelinux.com/images/alpha2.1/SHA256SUMS
+wget https://apt.yohanelinux.com/images/alpha2.1/SHA256SUMS.gpg
 wget https://apt.yohanelinux.com/yohane-archive-keyring.gpg
 
 gpgv --keyring ./yohane-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS
@@ -60,12 +60,12 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
 
 qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
   -bios /usr/share/ovmf/OVMF.fd \
-  -cdrom yohane-0-alpha2-amd64.iso \
+  -cdrom yohane-0-alpha2.1-amd64.iso \
   -drive file=yohane.img,format=raw,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22</code></pre>
     <p>On a real computer, write the ISO to a USB stick (<strong>this erases the stick</strong>; check the device name
       with <code>lsblk</code>), turn Secure Boot off, and boot from it:</p>
-<pre><code>sudo dd if=yohane-0-alpha2-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre><code>sudo dd if=yohane-0-alpha2.1-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
     <p>The boot menu offers the installer on the screen, or on the serial console (for a VM with
       <code>-nographic</code> or a headless machine). Log in as <code>root</code> with no password, and the installer
       starts. It asks:</p>
@@ -85,17 +85,17 @@ qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
     <h2>3. Or the disk image</h2>
     <p>The disk image needs no installer: write it to a disk, or give it to a virtual machine, and boot it. With
       QEMU:</p>
-<pre><code>xz -dk yohane-0-alpha2-amd64.img.xz
-truncate -s 20G yohane-0-alpha2-amd64.img
+<pre><code>xz -dk yohane-0-alpha2.1-amd64.img.xz
+truncate -s 20G yohane-0-alpha2.1-amd64.img
 
 qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
   -bios /usr/share/ovmf/OVMF.fd \
-  -drive file=yohane-0-alpha2-amd64.img,format=raw,if=virtio \
+  -drive file=yohane-0-alpha2.1-amd64.img,format=raw,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 \
   -nographic</code></pre>
     <p>With <code>-nographic</code> the system's serial console is your terminal. Port 2222 on your machine is
       forwarded to the guest's ssh. On a real disk (<strong>this erases the whole disk</strong>):</p>
-<pre><code>xz -dc yohane-0-alpha2-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre><code>xz -dc yohane-0-alpha2.1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
     <p>The first boot takes a little longer: Yohane grows the root filesystem to fill the disk, generates the ssh host
       keys, and creates this machine's ID. Then log in on the console as <code>root</code> with the password
       <code>yohane</code>; you're asked to choose a new one straight away. The network comes up by DHCP on the first
