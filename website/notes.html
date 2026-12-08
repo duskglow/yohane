@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-08">Archive update &middot; 8 December 2026</a>
       <a href="#archive-2026-12-06">Archive update &middot; 6 December 2026</a>
       <a href="#alpha1.1">Alpha 1.1 &middot; 3 December 2026</a>
       <a href="#alpha1">Alpha 1 &middot; 1 December 2026</a>
@@ -24,6 +25,77 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-08" class="release">
+    <h2>Archive update</h2>
+    <p class="when">8 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+
+    <p class="lead">The second batch of new packages, and the bigger one: web servers, mail, caches and the other
+      services a small server runs. Alpha 1 and alpha 1.1 systems get them with apt; the image is unchanged. Every
+      service here was built on Yohane, then installed, started and made to do its job in a virtual machine before it
+      shipped: pages served, mail delivered, values stored and read back, a backup restored.</p>
+<pre><code>apt update
+apt install nginx postfix valkey-server ...</code></pre>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Web servers and proxies:</strong> <code>nginx</code>, <code>apache2</code>, <code>lighttpd</code>,
+        <code>haproxy</code>, and the <code>squid</code> caching proxy.</li>
+      <li><strong>Mail:</strong> <code>postfix</code>.</li>
+      <li><strong>Caches:</strong> <code>valkey-server</code> (the open-source continuation of Redis) and
+        <code>memcached</code>.</li>
+      <li><strong>Network services:</strong> <code>dnsmasq</code>, <code>openvpn</code>, <code>keepalived</code>,
+        <code>vsftpd</code>, and the firewall tools <code>ipset</code> and <code>conntrack</code>.</li>
+      <li><strong>Security:</strong> <code>fail2ban</code>.</li>
+      <li><strong>Backups:</strong> <code>borgbackup</code> and <code>rsnapshot</code>.</li>
+      <li><strong>Version control:</strong> <code>subversion</code> and <code>git-svn</code>.</li>
+      <li><strong>Languages and libraries:</strong> Tcl/Tk 8.6 and Tcl 9.0, Lua 5.2 to 5.4, NumPy, and the
+        libraries these services are built on.</li>
+    </ul>
+
+    <h3>Built differently from Debian</h3>
+    <p>A few packages leave out a feature whose dependencies would have pulled in far more than the feature is
+      worth on a server. Everything else in them is unchanged, and each can come back later:</p>
+    <ul>
+      <li>The GD graphics library (used by nginx's image filter) has no HEIF or AVIF support, which would need a
+        whole video-codec stack. JPEG, PNG, GIF, WebP and TIFF work as usual.</li>
+      <li>squid has no <code>ext_session_acl</code> or <code>ext_time_quota_acl</code> helper, the two that need the
+        TrivialDB library from Samba.</li>
+      <li>subversion has no KDE Wallet password store and no Java bindings.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li><strong>No more borrowed static libraries.</strong> A few static libraries had been taken from Debian
+        instead of being built by Yohane, because the tool that checks for compiled code didn't recognise them as
+        compiled code. They were compiled for glibc, not libniji, and six packages linked them in. Yohane now builds
+        those libraries itself, and the six are rebuilt against them: GLib, CMake, strace, OCaml, libpaper and the
+        TPM2 software stack (versions ending in <code>+0yohane2</code>). They worked before; now they contain only
+        code built for libniji.</li>
+    </ul>
+
+    <h3>Known issue</h3>
+    <ul>
+      <li><strong>valkey won't start from an ssh session whose locale isn't installed.</strong> ssh passes on your
+        computer's <code>LANG</code> (often <code>en_US.UTF-8</code>), the image doesn't generate that locale yet,
+        and valkey refuses to start when it can't set the locale it's given, as it does on any distribution. It
+        starts normally at boot. To run <code>service valkey-server restart</code> from ssh, use
+        <code>LANG=C.UTF-8 service valkey-server restart</code>, or generate your locale once:
+        <code>sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen &amp;&amp; locale-gen</code>. Alpha 2's image
+        will generate <code>en_US.UTF-8</code> itself.</li>
+    </ul>
+
+    <h3>Coming once libniji catches up</h3>
+    <p>Still waiting on fixes that libniji's maintainers are working on now, all in one coming libniji update:</p>
+    <ul>
+      <li><code>chrony</code>, NFS (<code>nfs-common</code>, <code>nfs-kernel-server</code>), <code>btrfs-progs</code>
+        and <code>xfsprogs</code>, from the first batch.</li>
+      <li>The Boost C++ libraries, which found a new header difference, and with them the MariaDB server and its
+        Galera cluster support.</li>
+    </ul>
+    <p><code>nginx-extras</code> isn't in yet either: it needs fourteen third-party nginx modules that Yohane
+      hasn't built. Next after this: alpha 2, with an installer ISO.</p>
+  </section>
 
   <section id="archive-2026-12-06" class="release">
     <h2>Archive update</h2>
