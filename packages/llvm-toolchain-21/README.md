@@ -34,3 +34,11 @@ changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 li
   a shared object". Stage 4 builds from stage 3 alone and ignores the file.
 
 Restore each when Yohane builds what it needs.
+
+- **`0003-no-win-compiler-rt.patch`** (2026-12-08, revision 2): removes `libclang-rt-21-dev-win` from
+  `debian/control`. It's built with the mingw-w64 cross compilers (dropped above), and `debian/rules` builds the
+  mingw compiler-rt only when that package is listed. Without it, the Architecture: all build can make the
+  WebAssembly runtimes `libclang-rt-21-dev-wasm32` and `-wasm64`, the first step of rustc's wasm chain (design
+  section 12; `wasi-libc` needs them).
+- **`indep-root`** = `stage4`: the Architecture: all packages build in the stage 4 root, which has LLVM 21's build
+  dependencies, as rustc's do.

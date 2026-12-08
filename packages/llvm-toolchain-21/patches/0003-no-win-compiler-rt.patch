@@ -1,0 +1,27 @@
+Description: no Windows compiler-rt (libclang-rt-21-dev-win)
+ It is built with the mingw-w64 cross compilers, which Yohane does not ship
+ (packages/llvm-toolchain-21/drop-build-deps drops mingw-w64-common). debian/rules
+ builds the mingw compiler-rt only when this package is listed, so removing it
+ lets the Architecture: all build make the WebAssembly runtimes
+ (libclang-rt-21-dev-wasm32/-wasm64) without mingw.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control
++++ b/debian/control
+@@ -250,15 +250,6 @@
+ Description: Compiler-rt - wasm64 builtins
+  Provides the compiler-rt builtins for WebAssembly 64 bits
+ 
+-Package: libclang-rt-21-dev-win
+-Build-Profiles: <!pkg.llvm.noclang>
+-Architecture: all
+-Multi-Arch: foreign
+-Section: libdevel
+-Depends: ${shlibs:Depends}, ${misc:Depends}
+-Description: Compiler-rt - Windows builtins
+- Provides the compiler-rt builtins for Windows
+-
+ # ------------- polly -------------
+ 
+ Package: libpolly-21-dev
