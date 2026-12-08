@@ -1,0 +1,51 @@
+#!/bin/sh
+# yohane-fix-boot: make a Yohane system's boot setup survive Debian's update-grub, and stop the serial getty from
+# respawning on machines without a serial port. Safe to run more than once. Run as root.
+#  1. GRUB's modules in /boot/grub/x86_64-efi (Yohane's boot image looks for them there; update-grub's config loads
+#     gzio, xzio and others that aren't built into it).
+#  2. /etc/default/grub with Yohane's name, the serial console and the kernel options Yohane's own config had.
+#  3. The ttyS0 getty in /etc/inittab runs through /usr/sbin/yohane-serial-getty, which sleeps when there is no port.
+#  4. update-grub.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
+
+mkdir -p /boot/grub/x86_64-efi
+cp /usr/lib/grub/x86_64-efi/*.mod /usr/lib/grub/x86_64-efi/*.lst /boot/grub/x86_64-efi/
+echo "grub modules: $(ls /boot/grub/x86_64-efi/*.mod | wc -l) in /boot/grub/x86_64-efi"
+
+if [ ! -e /etc/default/grub ] || ! grep -q '^# Yohane' /etc/default/grub; then
+  [ -e /etc/default/grub ] && cp /etc/default/grub /etc/default/grub.yohane-old
+  cat > /etc/default/grub.new <<'EOF'
+# Yohane Linux: settings for update-grub (yohane-fix-boot).
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=3
+GRUB_DISTRIBUTOR="Yohane Linux"
+GRUB_CMDLINE_LINUX_DEFAULT=""
+GRUB_CMDLINE_LINUX="net.ifnames=0 console=tty0 console=ttyS0,115200"
+GRUB_TERMINAL="console serial"
+GRUB_SERIAL_COMMAND="serial --unit=0 --speed=115200"
+EOF
+  mv /etc/default/grub.new /etc/default/grub
+  echo "wrote /etc/default/grub"
+fi
+
+cat > /usr/sbin/yohane-serial-getty.new <<'EOF'
+#!/bin/sh
+# yohane-serial-getty: a login prompt on the first serial port, if the machine has one. Without a port, sleep, so
+# init doesn't respawn the getty in a loop ("id T0 respawning too fast").
+if stty -F /dev/ttyS0 >/dev/null 2>&1; then
+  exec /sbin/getty -L ttyS0 115200 vt100
+fi
+exec sleep infinity
+EOF
+chmod 755 /usr/sbin/yohane-serial-getty.new
+mv /usr/sbin/yohane-serial-getty.new /usr/sbin/yohane-serial-getty
+if grep -q '^T0:23:respawn:/sbin/getty -L ttyS0 115200 vt100$' /etc/inittab; then
+  sed 's|^T0:23:respawn:/sbin/getty -L ttyS0 115200 vt100$|T0:23:respawn:/usr/sbin/yohane-serial-getty|' /etc/inittab > /etc/inittab.new
+  mv /etc/inittab.new /etc/inittab
+  telinit q
+  echo "inittab: T0 now runs /usr/sbin/yohane-serial-getty"
+fi
+
+update-grub
+echo "yohane-fix-boot: done"
