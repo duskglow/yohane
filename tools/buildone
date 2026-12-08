@@ -102,6 +102,13 @@ case "$STAGE" in
   stage2) suffix_default=+yohane1;;
   *) suffix_default=+0yohane1;;
 esac
+# A rebuild of the same source version (a dependency changed, like a binNMU) needs a higher binary version:
+# packages/<source>/rebuild holds N and the suffix becomes +0yohaneN (stages 3 and 4; 2026-12-07). Its README
+# says why each rebuild happened.
+if [ "$STAGE" != stage2 ] && [ -n "${YOHANE_PACKAGES:-}" ] && [ -s "$YOHANE_PACKAGES/$SRC/rebuild" ]; then
+  n=$(tr -d ' \r\n' < "$YOHANE_PACKAGES/$SRC/rebuild")
+  case "$n" in [1-9]|[1-9][0-9]) suffix_default=+0yohane$n;; *) echo "RESULT error 0 - bad-rebuild-number"; exit 2;; esac
+fi
 case "$STAGE" in
   stage2|stage3|stage4)
     opts+=(--append-to-version="${YOHANE_VERSION_SUFFIX:-$suffix_default}"
