@@ -65,7 +65,9 @@ apt install chrony btrfs-progs xfsprogs</code></pre>
       <li>For the same seed, <code>rand()</code> and <code>random()</code> give a different sequence of numbers than
         on other distributions. Programs that only need random-looking numbers are unaffected. A program or test
         that expects particular numbers from a fixed seed will see different ones; galera-4's own test suite is one.
-        A fix is coming in libniji.</li>
+        This is deliberate: libniji has its own generators, and C and POSIX promise only that a seed repeats its
+        sequence, not any particular numbers. <code>rand_r()</code> and the <code>drand48()</code> family give the
+        same numbers as elsewhere.</li>
     </ul>
 
     <h3>Still waiting</h3>
