@@ -55,15 +55,17 @@ SRC=$(ls -d /run/live/rootfs/*.squashfs 2>/dev/null | head -1)
 [ -n "$SRC" ] && [ -x "$SRC/sbin/init" ] || die "this isn't the Yohane live system (no /run/live/rootfs/*.squashfs)"
 [ -d /sys/firmware/efi ] || die "this machine didn't boot with UEFI. Yohane needs UEFI (with Secure Boot off) for now."
 
-# Candidate disks: whole disks, not the live medium, not loop/CD/zram.
+# Candidate disks: writable whole disks of at least 4 GiB, not the live medium, not floppy/loop/CD/zram.
+MINBYTES=$(( 4 * 1024 * 1024 * 1024 ))
 medium_disk() { local src; src=$(findmnt -no SOURCE /run/live/medium 2>/dev/null) || return; lsblk -no PKNAME "$src" 2>/dev/null | head -1; }
 disks() {
   local live; live=$(medium_disk)
-  lsblk -dpno NAME,TYPE,SIZE,MODEL | while read -r name type size model; do
-    [ "$type" = disk ] || continue
-    case "$name" in /dev/loop*|/dev/sr*|/dev/zram*|/dev/ram*) continue;; esac
+  lsblk -dbpno NAME,TYPE,RO,SIZE,MODEL | while read -r name type ro bytes model; do
+    [ "$type" = disk ] && [ "$ro" = 0 ] || continue
+    case "$name" in /dev/fd*|/dev/loop*|/dev/sr*|/dev/zram*|/dev/ram*) continue;; esac
     [ -n "$live" ] && [ "$name" = "/dev/$live" ] && continue
-    echo "$name|$size|${model:-disk}"
+    [ "${bytes:-0}" -ge $MINBYTES ] || continue
+    echo "$name|$(lsblk -dno SIZE "$name" | tr -d ' ')|${model:-disk}"
   done
 }
 part() { case "$1" in *[0-9]) echo "${1}p$2";; *) echo "$1$2";; esac; }
@@ -73,7 +75,7 @@ ask() {
   local list n choices=() ans p1 p2
   whiptail --title "$TITLE" --yesno "This installs Yohane Linux 0 (snowhalation), a Devuan-based system built on libniji, to a disk of this machine.\n\nThe disk you choose will be ERASED.\n\nContinue?" 13 70 || exit 0
   list=$(disks); n=$(printf '%s\n' "$list" | grep -c .)
-  [ "$n" -gt 0 ] || die "no disk to install to was found."
+  [ "$n" -gt 0 ] || die "no disk to install to was found (Yohane needs a writable disk of at least 4 GiB)."
   while IFS='|' read -r name size model; do choices+=("$name" "$size  $model"); done <<< "$list"
   DISK=$(whiptail --title "$TITLE" --menu "Install to which disk? It will be erased." 16 70 8 "${choices[@]}" 3>&1 1>&2 2>&3) || exit 0
   whiptail --title "$TITLE" --defaultno --yesno "Erase $DISK and install Yohane Linux on it?\n\nEverything on $DISK will be lost." 10 70 || exit 0
