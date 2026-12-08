@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-08b">Archive update &middot; libniji 2026-12-08.1</a>
       <a href="#archive-2026-12-08">Archive update &middot; 8 December 2026</a>
       <a href="#archive-2026-12-06">Archive update &middot; 6 December 2026</a>
       <a href="#alpha1.1">Alpha 1.1 &middot; 3 December 2026</a>
@@ -25,6 +26,52 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-08b" class="release">
+    <h2>Archive update: libniji 2026-12-08.1</h2>
+    <p class="when">8 December 2026, later the same day &middot; suite <code>snowhalation</code> &middot; no new image</p>
+
+    <p class="lead">A new libniji, and most of what was waiting for it. libniji's maintainers fixed the five
+      differences the last two batches found. Yohane built the new libniji from its source package, and with it
+      the packages that couldn't build or run before. Each was tested in a virtual machine upgraded from alpha 1.1.</p>
+<pre><code>apt update
+apt full-upgrade
+apt install chrony btrfs-progs xfsprogs</code></pre>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Time:</strong> <code>chrony</code>, running inside its usual system-call filter. libniji no longer
+        makes a call the filter forbids when it starts a thread.</li>
+      <li><strong>Filesystems:</strong> <code>btrfs-progs</code> and <code>xfsprogs</code>. Filesystems are made,
+        checked and mounted in the tests.</li>
+      <li><strong>C++:</strong> the Boost 1.83 libraries and their headers, and with them <code>galera-4</code>, the
+        cluster library for MariaDB.</li>
+    </ul>
+
+    <h3>Built differently from Debian</h3>
+    <ul>
+      <li>Boost is built without its MPI parts (<code>libboost-mpi*</code>, <code>libboost-graph-parallel*</code>),
+        because Yohane has no MPI implementation yet. <code>libboost-all-dev</code> is left out for the same reason;
+        <code>libboost1.83-all-dev</code> is there and lists everything else.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>The libc upgrade no longer prints <code>ldconfig</code>'s diagnostics for every library directory.</li>
+    </ul>
+
+    <h3>Known issue</h3>
+    <ul>
+      <li>For the same seed, <code>rand()</code> and <code>random()</code> give a different sequence of numbers than
+        on other distributions. Programs that only need random-looking numbers are unaffected. A program or test
+        that expects particular numbers from a fixed seed will see different ones; galera-4's own test suite is one.
+        A fix is coming in libniji.</li>
+    </ul>
+
+    <h3>Still waiting</h3>
+    <p>NFS (<code>nfs-common</code>, <code>nfs-kernel-server</code>) waits for one more libniji header fix, found by
+      this build. <code>nginx-extras</code> still needs its third-party modules. Next: alpha 2, with an installer ISO.</p>
+  </section>
 
   <section id="archive-2026-12-08" class="release">
     <h2>Archive update</h2>
