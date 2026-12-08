@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -I
 """fetchupstream: bring one Debian source package from outside our mirrors into Yohane's "upstream" suite.
 
-    tools/fetchupstream SOURCE VERSION [SUITE ...]
+    tools/fetchupstream [--snapshot TIMESTAMP] SOURCE VERSION [SUITE ...]
 
 Yohane builds from Devuan excalibur, with Debian trixie layered under it (decision 11). A few sources have to
 come from newer Debian suites (decision 31: the rustc that libniji's source package needs). This fetches
@@ -10,6 +10,11 @@ verified end to end like tools/getsource: the suite's InRelease with gpgv agains
 Sources.xz against InRelease's SHA256, every file against the Sources entry's SHA256. Then it is included into
 the source-only suite "upstream" of Yohane's archive (YOHANE_REPREPRO, signed with Yohane's key), where it stays
 after Debian moves on, and where tools/getsource finds it.
+
+--snapshot TIMESTAMP (for example 20260611T143613Z) reads the archive as it was then, from
+https://snapshot.debian.org/archive/debian/TIMESTAMP, for a version Debian has since moved past (rustc 1.95 pins
+wasi-libc to one git snapshot). The checks are the same: the suite's InRelease signed by a Debian archive key,
+then every file's SHA256.
 
 Needs YOHANE_KEYRINGS, YOHANE_REPREPRO and GNUPGHOME (holding Yohane's signing key).
 """
@@ -43,10 +48,17 @@ def stanzas(text):
 
 
 def main():
-    if len(sys.argv) < 3:
-        die("usage: fetchupstream SOURCE VERSION [SUITE ...]")
-    src, ver = sys.argv[1:3]
-    suites = sys.argv[3:] or ["sid", "experimental"]
+    global BASE
+    args = sys.argv[1:]
+    if args[:1] == ["--snapshot"]:
+        if len(args) < 2 or not re.fullmatch(r"\d{8}T\d{6}Z", args[1]):
+            die("--snapshot needs a timestamp like 20260611T143613Z")
+        BASE = f"https://snapshot.debian.org/archive/debian/{args[1]}"
+        args = args[2:]
+    if len(args) < 2:
+        die("usage: fetchupstream [--snapshot TIMESTAMP] SOURCE VERSION [SUITE ...]")
+    src, ver = args[:2]
+    suites = args[2:] or ["sid", "experimental"]
     keyring = os.path.join(os.environ.get("YOHANE_KEYRINGS") or die("set YOHANE_KEYRINGS"),
                            "debian-archive-keyring.gpg")
     repro = os.environ.get("YOHANE_REPREPRO") or die("set YOHANE_REPREPRO")
@@ -85,7 +97,7 @@ def main():
                                    capture_output=True, text=True)
                 if r.returncode != 0:
                     die("reprepro includedsc failed:\n" + r.stderr[-800:])
-            print(f"fetchupstream: {src} {ver} from {suite} verified and included into 'upstream'")
+            print(f"fetchupstream: {src} {ver} from {suite} ({BASE}) verified and included into 'upstream'")
             return
     die(f"{src} {ver} not found in {', '.join(suites)}")
 
