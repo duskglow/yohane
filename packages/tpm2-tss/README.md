@@ -14,3 +14,10 @@ failed on missing files.
 **Change.** `patches/0001-tmpfiles-snippet-without-systemd.patch` passes `ac_cv_prog_systemd_tmpfiles=yes`, so the
 snippet is built and shipped as in Debian (tmpfiles.d is read by any tmpfiles implementation, not only systemd's).
 With DESTDIR set, the install hook creates the FAPI directories itself, so the build never runs the tool.
+
+## Rebuild 2 (2026-12-07)
+
+**Done once.** `rebuild` = 2, so this source's binaries are versioned `+0yohane2`. Its earlier build linked a
+static library imported from Debian, uthash-dev (uthash): tpm2-tss links uthash's libut.a. That code was compiled against glibc, which Yohane's binaries
+must not contain (decision 13). The import tools didn't count static archives as compiled code until 2026-12-07;
+Yohane now builds that library itself, and this rebuild links Yohane's copy.
