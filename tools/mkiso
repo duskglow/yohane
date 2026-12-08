@@ -49,6 +49,17 @@ trap 'rm -rf "$W"' EXIT
 cp "$T/yohane-install" "$T/yohane-live" "$T/yohane-install-profile.sh" "$W/"; chmod 644 "$W"/yohane-*
 [ -z "$TESTKEY" ] || { cp "$TESTKEY" "$W/test.pub"; chmod 644 "$W/test.pub"; }
 LABEL=YOHANE_0_INSTALL
+# Debian's update-grub rewrites /boot/grub/grub.cfg whenever a kernel is installed. Give it Yohane's settings, and put
+# GRUB's modules where Yohane's EFI image (prefix /boot/grub on the root filesystem) looks for them: the config it
+# writes loads gzio, xzio and others that are not built in.
+DEFGRUB='# Yohane Linux: settings for update-grub.
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=3
+GRUB_DISTRIBUTOR="Yohane Linux"
+GRUB_CMDLINE_LINUX_DEFAULT=""
+GRUB_CMDLINE_LINUX="net.ifnames=0 console=tty0 console=ttyS0,115200"
+GRUB_TERMINAL="console serial"
+GRUB_SERIAL_COMMAND="serial --unit=0 --speed=115200"'
 MODS="part_gpt part_msdos fat iso9660 ext2 normal linux search search_label configfile echo test all_video efi_gop gfxterm serial terminal"
 
 testhooks=()
@@ -58,6 +69,8 @@ testhooks=()
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
   --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
+  --hook "printf '%s\\n' '$DEFGRUB' > \"\$1/etc/default/grub\"" \
+  --hook 'mkdir -p "$1/boot/grub/x86_64-efi" && cp "$1"/usr/lib/grub/x86_64-efi/*.mod "$1"/usr/lib/grub/x86_64-efi/*.lst "$1/boot/grub/x86_64-efi/"' \
   --hook "sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' \"\$1/etc/locale.gen\" && chroot \"\$1\" locale-gen >/dev/null" \
   --hook 'printf "# the live system: live-boot mounts the root (yohane-install writes the installed system'"'"'s fstab)\noverlay / overlay rw 0 0\n" > "$1/etc/fstab"' \
   --hook "chroot \"\$1\" grub-mkimage -O x86_64-efi -p /EFI/BOOT -o /tmp/BOOTX64.EFI $MODS && cp \"\$1/tmp/BOOTX64.EFI\" \"$W/\" && rm -f \"\$1/tmp/BOOTX64.EFI\"" \

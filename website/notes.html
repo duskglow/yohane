@@ -39,6 +39,15 @@
 apt upgrade</code></pre>
     <p>The alpha 2 images still carry 3.5.9 and pick up 3.5.10 with that upgrade. The earlier security updates to
       <code>exim4</code> and <code>shadow</code> were already in the archive.</p>
+
+    <h3>Known issue: GRUB after a kernel upgrade</h3>
+    <p>On systems installed from alpha 1, 1.1 or 2, the first kernel upgrade (to 6.12.121 here) rewrites GRUB's
+      menu in a way Yohane's boot image can't fully load: GRUB stops with <q>gzio.mod not found, press any key</q>,
+      then boots. On a machine or VM without a serial port, init may also report <q>id "T0" respawning too
+      fast</q>. Both are harmless, and one command fixes them for good:</p>
+<pre><code>wget https://raw.githubusercontent.com/duskglow/yohane/main/tools/yohane-fix-boot
+sh yohane-fix-boot</code></pre>
+    <p>Run it as root, then reboot. Images made after alpha 2 have the fix built in.</p>
   </section>
 
   <section id="alpha2" class="release">

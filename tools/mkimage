@@ -141,13 +141,24 @@ else
   OUTS="root.ext4 vmlinuz initrd.img"
 fi
 
+# The serial login runs through a wrapper: without a serial port (a Proxmox VM without one, most PCs) a plain getty
+# on ttyS0 fails at once and init respawns it in a loop ("id T0 respawning too fast").
+SERIALGETTY='#!/bin/sh
+# yohane-serial-getty: a login prompt on the first serial port, if the machine has one. Without a port, sleep, so
+# init does not respawn the getty in a loop.
+if stty -F /dev/ttyS0 >/dev/null 2>&1; then
+  exec /sbin/getty -L ttyS0 115200 vt100
+fi
+exec sleep infinity'
+
 mmdebstrap --mode=unshare --variant=minbase --format=null \
   "${keyopts[@]}" \
   --include="$INCLUDE" \
   "${keyhooks[@]}" \
   "${HOOKS[@]}" \
   "${bthooks[@]}" \
-  --customize-hook='echo "T0:23:respawn:/sbin/getty -L ttyS0 115200 vt100" >> "$1/etc/inittab"' \
+  --customize-hook="printf '%s\\n' '$SERIALGETTY' > \"\$1/usr/sbin/yohane-serial-getty\" && chmod 755 \"\$1/usr/sbin/yohane-serial-getty\"" \
+  --customize-hook='echo "T0:23:respawn:/usr/sbin/yohane-serial-getty" >> "$1/etc/inittab"' \
   --customize-hook='grep -q "^[^#]" "$1/etc/fstab" 2>/dev/null || echo "/dev/vda / ext4 errors=remount-ro 0 1" > "$1/etc/fstab"' \
   --customize-hook="echo $HOSTNAME_ > \"\$1/etc/hostname\"" \
   --customize-hook='rm -f "$1/etc/apt/apt.conf.d/00mmdebstrap" "$1/etc/apt/apt.conf.d/99mmdebstrap" "$1/etc/dpkg/dpkg.cfg.d/99mmdebstrap" "$1/etc/resolv.conf" && : > "$1/etc/resolv.conf"' \
