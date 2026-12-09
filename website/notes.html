@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-09">Archive update &middot; 9 December 2026</a>
       <a href="#alpha2.1">Alpha 2.1 &middot; 8 December 2026</a>
       <a href="#security-2026-12-08">Security update &middot; OpenSSL 3.5.10</a>
       <a href="#alpha2">Alpha 2 &middot; 8 December 2026</a>
@@ -29,6 +30,36 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-09" class="release">
+    <h2>Archive update</h2>
+    <p class="when">9 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead"><code>nginx-extras</code> is in, with the third-party nginx modules it needs, all built on
+      libniji:</p>
+<pre><code>apt update
+apt install nginx-extras</code></pre>
+    <h3>New</h3>
+    <ul>
+      <li><strong>nginx modules:</strong> Lua scripting (<code>libnginx-mod-http-lua</code>, on LuaJIT), the
+        nginx development kit, <code>echo</code>, <code>headers-more</code>, <code>fancyindex</code>, WebDAV
+        extensions, PAM authentication, cache purge, GeoIP2 (HTTP and stream), upload progress, substitutions,
+        the fair upstream balancer and Nchan (pub/sub). Each is also installable on its own, with plain
+        <code>nginx</code>.</li>
+    </ul>
+    <p>Tested in a virtual machine: <code>nginx-extras</code> installs on an upgraded alpha 1.1, the configuration
+      with every module loads, and the Lua, echo, headers-more and fancyindex modules answer requests.</p>
+    <h3>Known issues</h3>
+    <p>Three harmless boot messages are now tracked on GitHub, with workarounds where there is one. Their fixes
+      are in the next images:</p>
+    <ul>
+      <li><a href="https://github.com/duskglow/yohane/issues/2">#2</a>: <q>stty: 'standard input':
+        Input/output error</q> and <q>tcgetattr</q> errors at boot, on machines without a serial port.</li>
+      <li><a href="https://github.com/duskglow/yohane/issues/3">#3</a>: a one-time warning on first boot while
+        creating <code>/etc/mtab</code>.</li>
+      <li><a href="https://github.com/duskglow/yohane/issues/4">#4</a>: <q>failed to load regulatory.db</q>, because
+        <code>wireless-regdb</code> isn't in the archive yet.</li>
+    </ul>
+  </section>
 
   <section id="alpha2.1" class="release">
     <h2>Alpha 2.1</h2>
