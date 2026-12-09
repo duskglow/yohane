@@ -35,8 +35,10 @@ changes as `packages/llvm-toolchain-19`, plus the newer build dependencies 21 li
 
 Restore each when Yohane builds what it needs.
 
-- **`0003-no-win-compiler-rt.patch`** (2026-12-08, revision 2): removes `libclang-rt-21-dev-win` from
-  `debian/control`. It's built with the mingw-w64 cross compilers (dropped above), and `debian/rules` builds the
+- **`0003-no-win-compiler-rt.patch`** (2026-12-08, revision 2; revision 3 on 2026-12-09): removes
+  `libclang-rt-21-dev-win` from `debian/control` and, since revision 3, from `debian/control.in`. `debian/rules`
+  regenerates `debian/control` from `control.in` during the build, so revision 2's Architecture: all build still
+  tried the mingw build and failed (`stdlib.h` not found). It's built with the mingw-w64 cross compilers (dropped above), and `debian/rules` builds the
   mingw compiler-rt only when that package is listed. Without it, the Architecture: all build can make the
   WebAssembly runtimes `libclang-rt-21-dev-wasm32` and `-wasm64`, the first step of rustc's wasm chain (design
   section 12; `wasi-libc` needs them).
