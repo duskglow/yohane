@@ -16,5 +16,10 @@ limits all expect the cgroup v2 hierarchy there.
   entry for `/sys/fs/cgroup` still sets the options, and an existing mount is left alone. Only v2 is mounted.
   Debian's `cgroupfs-mount` (v1 hierarchies) isn't in the archive and isn't needed alongside it.
 
-Reported by an alpha 2.1 user, 9 December 2026. The patched source is version `3.14-4devuan1yohane1`. That sorts
-above Devuan's, so `apt upgrade` brings the fix to existing installs as well as new images.
+Reported by an alpha 2.1 user, 9 December 2026. The patched source is version `3.14-4devuan1+1yohane1`
+(decision 41). It sorts above both Devuan's `3.14-4devuan1` and our earlier unpatched build
+`3.14-4devuan1+0yohane1`, so `apt upgrade` brings the fix to existing installs as well as new images.
+
+The first patched build used the old form `3.14-4devuan1yohane1`. Only its Architecture: all packages
+(`initscripts`, `sysv-rc`, which carry the fix) reached the release. Its amd64 build sorted below the unpatched
+`+0yohane1` build, so reprepro skipped it without an error. That is the bug decision 41 fixes.

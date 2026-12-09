@@ -75,7 +75,7 @@ case "$STAGE" in
   # byte. Stage 4 rebuilds everything in a root from stage 3's own archive, and is compared with stage 3.
   stage4)  opts=(--no-arch-all --arch-any); dbo="noautodbgsym"; patches=yes
            export YOHANE_CHROOT=${YOHANE_CHROOT_STAGE4:?set YOHANE_CHROOT_STAGE4};;
-  # Stage "indep": the Architecture: all packages of a source Yohane patched (version ...yohaneN). Devuan's
+  # Stage "indep": the Architecture: all packages of a source Yohane patched (version ...+1yohaneN). Devuan's
   # arch:all builds pin the unpatched version (libgs10-common for libgs10), so Yohane builds its own, once, at the
   # patched source version, in the stage 1 root; stages 2 and 3 binNMU only the arch-dependent packages, which
   # keep depending on the source version. Built like stage 1; the driver publishes them to "imported".
@@ -121,15 +121,16 @@ esac
 # listed in packages/<source>/drop-build-deps removed from debian/control by
 # tools/trimcontrol (decisions 16 and 24; the same rule tools/builddeps resolves
 # with). The result is rebuilt as a new source package with version
-# <version>yohane<N> (N from packages/<source>/revision, default 1), and that is
-# what sbuild builds.
+# <version>+1yohane<N> (N from packages/<source>/revision, default 1; decision 41:
+# above our own +0yohaneM rebuild of <version>, below every later Devuan/Debian
+# version such as +deb13u1), and that is what sbuild builds.
 target="${SRC}_${VER}"
 pkgdir="${YOHANE_PACKAGES:-}/$SRC"
 if [ "$patches" = yes ] && [ -n "${YOHANE_PACKAGES:-}" ] \
    && { ls "$pkgdir"/patches/*.patch >/dev/null 2>&1 || [ -s "$pkgdir/drop-build-deps" ]; }; then
   prep="$logdir/${SRC}_${VER}.prep.log"
   rev=$(cat "$pkgdir/revision" 2>/dev/null || echo 1)
-  newver="${VER}yohane${rev}"
+  newver="${VER}+1yohane${rev}"
   (
     set -e
     echo "== getsource $SRC $VER"
