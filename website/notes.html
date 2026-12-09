@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-09b">Archive update &middot; cgroups, NFS, Go</a>
       <a href="#archive-2026-12-09">Archive update &middot; 9 December 2026</a>
       <a href="#alpha2.1">Alpha 2.1 &middot; 8 December 2026</a>
       <a href="#security-2026-12-08">Security update &middot; OpenSSL 3.5.10</a>
@@ -30,6 +31,53 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-09b" class="release">
+    <h2>Archive update: cgroups, NFS and Go</h2>
+    <p class="when">9 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">The control-group filesystem is now mounted at boot, NFS is in, and so is Go. Upgrade, then
+      reboot so the new boot script runs:</p>
+<pre><code>apt update
+apt full-upgrade
+reboot</code></pre>
+    <h3>Fixed</h3>
+    <ul>
+      <li><strong>cgroups are mounted at boot</strong>
+        (<a href="https://github.com/duskglow/yohane/issues/5">#5</a>). Without systemd, nothing mounted
+        <code>/sys/fs/cgroup</code>, so container runtimes and other cgroup users had nothing to work with. The boot
+        script <code>mountkernfs.sh</code> (package <code>initscripts</code>) now mounts the unified cgroup v2
+        hierarchy there, with <code>nsdelegate</code>, whenever the kernel supports it. If you added the
+        <code>/etc/fstab</code> line from the issue as a workaround, you can remove it now.</li>
+    </ul>
+    <h3>New</h3>
+    <ul>
+      <li><strong>NFS:</strong> <code>nfs-common</code> (client) and <code>nfs-kernel-server</code>, with
+        <code>rpcbind</code>. They needed an addition to libniji, which this update brings in.</li>
+      <li><strong>Go 1.24:</strong> <code>golang-go</code> and the rest of the Go toolchain, plus
+        <code>go-md2man</code> and <code>gotestsum</code>.</li>
+      <li><strong>Container building blocks:</strong> <code>runc</code>, <code>containerd</code> and
+        <code>tini</code>. Docker itself comes later; see the known issues.</li>
+      <li><strong>libniji snapshot 2026-12-08.2</strong> (our build of the C library), with the
+        <code>&lt;nss.h&gt;</code> addition NFS needed and the ISO-2022-JP and UTF-7 character-set
+        conversions.</li>
+    </ul>
+    <p>Tested in a virtual machine: an alpha 2.1 disk upgrades cleanly. NFS version 3 and 4 mounts work, and the
+      server starts again after a reboot. After the reboot cgroup v2 is mounted with every controller, and a
+      cgroup can be created and used. Go builds and runs programs, with the exception below. <code>runc</code>
+      and <code>gotestsum</code> start.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li><strong>Some Go programs you build yourself don't start.</strong> When a program uses cgo (for example
+        it imports <code>net</code> or <code>os/user</code> and a C compiler is installed), Go links it itself,
+        and the result stops at start-up with <q>the TLS image lies outside the object's segments</q>. It is a
+        libniji loader bug: <a href="https://github.com/duskglow/libniji/issues/30">libniji#30</a>. Go programs
+        from the archive aren't affected. Until the fix arrives, either of these works:
+<pre><code>CGO_ENABLED=0 go build ...
+go build -ldflags=-linkmode=external ...</code></pre></li>
+      <li><strong>Docker isn't in yet.</strong> Building it runs a Go helper that hits the same bug. Docker
+        follows as soon as libniji carries the fix.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-09" class="release">
     <h2>Archive update</h2>
