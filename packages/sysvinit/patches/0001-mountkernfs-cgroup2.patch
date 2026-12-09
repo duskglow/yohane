@@ -1,0 +1,20 @@
+--- a/debian/src/initscripts/etc/init.d/mountkernfs.sh
++++ b/debian/src/initscripts/etc/init.d/mountkernfs.sh
+@@ -60,6 +60,17 @@
+ 		# domount is a no-op if already mounted
+ 		domount "$MNTMODE" efivarfs "" $efivarsmnt none ""
+ 	fi
++
++	#
++	# Mount the unified cgroup hierarchy (cgroup v2) on /sys/fs/cgroup
++	# (Yohane Linux). Container runtimes, elogind and resource limits
++	# expect it there. An /etc/fstab entry for /sys/fs/cgroup still
++	# sets the options; domount is a no-op if it is already mounted.
++	#
++	if [ -d /sys/fs/cgroup ] && grep -E -qs "cgroup2\$" /proc/filesystems
++	then
++		domount "$MNTMODE" cgroup2 "" /sys/fs/cgroup cgroup2 "-onosuid,nodev,noexec,nsdelegate"
++	fi
+ }
+ 
+ case "$1" in
