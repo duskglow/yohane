@@ -48,6 +48,12 @@ reboot</code></pre>
         script <code>mountkernfs.sh</code> (package <code>initscripts</code>) now mounts the unified cgroup v2
         hierarchy there, with <code>nsdelegate</code>, whenever the kernel supports it. If you added the
         <code>/etc/fstab</code> line from the issue as a workaround, you can remove it now.</li>
+      <li><strong>Version numbers of patched packages</strong> (later the same day). A package we change from
+        Devuan now gets <code>+1yohane1</code> added to its version, for example sysvinit
+        <code>3.14-4devuan1+1yohane1</code>. The old form could sort below our own unchanged build, and then the
+        update never reached you: sysvinit's own programs missed the cgroups update that way, while the boot
+        script that carries the fix did arrive. <code>apt full-upgrade</code> now brings every sysvinit package
+        up to date. The new form still sorts below Debian's security updates, so those always install.</li>
     </ul>
     <h3>New</h3>
     <ul>
