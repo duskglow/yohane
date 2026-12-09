@@ -1,0 +1,18 @@
+Description: build with debhelper compat 13
+ Compat 14 needs the debhelper 14 from trixie-backports. Yohane builds trixie's
+ debhelper 13.24, and taking the backport would change debhelper for every
+ build. Nothing in this package's rules depends on a compat 14 behaviour.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control
++++ b/debian/control
+@@ -1,7 +1,7 @@
+ Source: wasm-tools
+ Section: rust
+ Build-Depends:
+- debhelper-compat (= 14),
++ debhelper-compat (= 13),
+  dh-sequence-bash-completion,
+  dh-sequence-rust,
+  cmark-gfm <!nodoc>,

@@ -35,6 +35,10 @@ on, the current candidate is taken and the change reported.
 Every file is checked against the SHA256 of its signed index before it is
 included, and every architecture-dependent one is checked for ELF objects.
 
+YOHANE_DEBIAN_EXTRA_SUITES (optional, space-separated, for example "trixie-backports") adds more Debian suites from
+YOHANE_DEBIAN_MIRROR, pinned at 100: they supply only packages trixie doesn't have (rustc 1.95's wasm chain needs six
+Rust crates that only trixie-backports has), never a newer version of one it does.
+
 Needs YOHANE_MIRROR, YOHANE_DEBIAN_MIRROR, YOHANE_DEBIAN_SECURITY_MIRROR,
 YOHANE_KEYRINGS, YOHANE_REPREPRO (the reprepro base directory) and GNUPGHOME
 (holding the archive signing key).
@@ -138,7 +142,11 @@ def main():
             for s in ("trixie", "trixie-updates"):
                 f.write(f"deb [arch=amd64 signed-by={ukr}] {deb} {s} main\n")
             f.write(f"deb [arch=amd64 signed-by={ukr}] {debsec} trixie-security main\n")
+            for s in os.environ.get("YOHANE_DEBIAN_EXTRA_SUITES", "").split():
+                f.write(f"deb [arch=amd64 signed-by={ukr}] {deb} {s} main\n")
         with open(os.path.join(root, "etc/apt/preferences.d/yohane-overlay"), "w") as f:
+            for s in os.environ.get("YOHANE_DEBIAN_EXTRA_SUITES", "").split():
+                f.write(f"Package: *\nPin: release n={s}\nPin-Priority: 100\n\n")
             f.write("Package: *\nPin: release o=Devuan\nPin-Priority: 600\n\n"
                     "Package: *\nPin: release o=Debian\nPin-Priority: 500\n\n"
                     "Package: src:rustc-web\nPin: version *\nPin-Priority: -1\n")
