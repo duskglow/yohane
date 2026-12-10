@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-10">Archive update &middot; libniji 2026-12-09.2</a>
       <a href="#archive-2026-12-09b">Archive update &middot; cgroups, NFS, Go</a>
       <a href="#archive-2026-12-09">Archive update &middot; 9 December 2026</a>
       <a href="#alpha2.1">Alpha 2.1 &middot; 8 December 2026</a>
@@ -31,6 +32,40 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-10" class="release">
+    <h2>Archive update: libniji 2026-12-09.2</h2>
+    <p class="when">10 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">A newer libniji, mostly faster. Nothing else changes. Upgrade as usual:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <h3>What's new in libniji</h3>
+    <ul>
+      <li><strong>Faster number parsing:</strong> <code>strtod</code>, <code>strtof</code>, <code>strtold</code>,
+        <code>atof</code> and <code>scanf</code> share a new parser, several times cheaper per call.</li>
+      <li><strong>Faster program start:</strong> large programs such as vim and gdb start with well under half the
+        work they needed before, and every program starts with a smaller loader stack. Setting a UTF-8 locale is
+        about twice as cheap.</li>
+      <li><strong>Faster long-double hyperbolic functions</strong> (<code>sinhl</code>, <code>coshl</code> and
+        friends), now correctly rounded.</li>
+      <li><strong>Smaller memory footprint</strong> for everyday tools such as <code>ls</code> and
+        <code>sed</code>.</li>
+      <li><strong>New:</strong> <code>dlmopen</code>.</li>
+    </ul>
+    <p>Before shipping it, we compared it with the previous snapshot in two ways. A virtual machine ran the same
+      set of about 60 checks (services, file systems, TLS, NFS, Go, number parsing, a reboot) on both, with the same
+      results. And 21 packages that lean hard on the changed code (Python, gdb, perl, vim, OpenSSL, GnuTLS and
+      others) were rebuilt with their test suites, with the same test results as their published builds.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li>The Go and Docker issue from the last update
+        (<a href="https://github.com/duskglow/libniji/issues/30">libniji#30</a>) is not fixed yet; the workarounds
+        below still apply.</li>
+      <li>Perl's <code>h2ph</code> can't convert four of libniji's headers
+        (<a href="https://github.com/duskglow/libniji/issues/31">libniji#31</a>). The perl in the archive is not
+        affected; this only matters if you run <code>h2ph</code> on the system headers yourself.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-09b" class="release">
     <h2>Archive update: cgroups, NFS and Go</h2>
