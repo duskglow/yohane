@@ -4,18 +4,21 @@
     tools/getsource SOURCE VERSION OUTDIR
 
 Needs YOHANE_MIRROR (Devuan mirror base URL) and YOHANE_KEYRINGS. Searches
-excalibur, excalibur-updates and excalibur-security, then (when YOHANE_ARCHIVE is set)
+excalibur, excalibur-updates and excalibur-security; then, when YOHANE_DEBIAN_MIRROR is set, Debian trixie
+and trixie-updates (and trixie-security from YOHANE_DEBIAN_SECURITY_MIRROR), which builds layer under Devuan
+(decision 11) and which hold the sources Devuan drops, such as dbus-broker; then (when YOHANE_ARCHIVE is set)
 Yohane's own source-only suites "upstream", where tools/fetchupstream keeps the few sources
 that come from newer Debian suites, and "seeds", which holds bootstrap variants such as
 rustc's orig-stage0 source (decision 32); both are verified against Yohane's archive key. The chain of trust is
 checked end to end: the suite's InRelease is verified with gpgv against the
-pinned Devuan keyring, the Sources index against InRelease's SHA256, and each
+pinned Devuan (or Debian) keyring, the Sources index against InRelease's SHA256, and each
 file of the source package against the Sources entry's SHA256. Nothing is
 trusted on transport alone. Prints the path of the .dsc on success.
 """
 import gzip, hashlib, lzma, os, re, subprocess, sys, tempfile, urllib.request
 
 SUITES = ["excalibur", "excalibur-updates", "excalibur-security"]
+DEBIAN_SUITES = ["trixie", "trixie-updates"]
 
 
 def die(msg):
@@ -50,6 +53,16 @@ def main():
                            "devuan-archive-keyring.gpg")
     os.makedirs(outdir, exist_ok=True)
     places = [(mirror, suite, keyring, "xz") for suite in SUITES]
+    searched = list(SUITES)
+    dmirror = (os.environ.get("YOHANE_DEBIAN_MIRROR") or "").rstrip("/")
+    if dmirror:
+        dkr = os.path.join(os.environ["YOHANE_KEYRINGS"], "debian-archive-keyring.gpg")
+        places += [(dmirror, suite, dkr, "xz") for suite in DEBIAN_SUITES]
+        searched += DEBIAN_SUITES
+        dsec = (os.environ.get("YOHANE_DEBIAN_SECURITY_MIRROR") or "").rstrip("/")
+        if dsec:
+            places.append((dsec, "trixie-security", dkr, "xz"))
+            searched.append("trixie-security")
     archive = (os.environ.get("YOHANE_ARCHIVE") or "").rstrip("/")
     if archive:
         ykr = os.path.join(os.environ["YOHANE_KEYRINGS"], "yohane-archive-keyring.gpg")
@@ -89,7 +102,7 @@ def main():
                     dsc = os.path.join(outdir, name)
             print(dsc)
             return
-    die(f"{src} {ver} not found in {', '.join(SUITES)}" + (" or upstream/seeds" if archive else ""))
+    die(f"{src} {ver} not found in {', '.join(searched)}" + (" or upstream/seeds" if archive else ""))
 
 
 if __name__ == "__main__":
