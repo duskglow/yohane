@@ -16,6 +16,8 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
+      <a href="#archive-2026-12-11b">Archive update &middot; services, Docker cgroups</a>
       <a href="#archive-2026-12-11">Archive update &middot; Docker</a>
       <a href="#archive-2026-12-10">Archive update &middot; libniji 2026-12-09.2</a>
       <a href="#archive-2026-12-09b">Archive update &middot; cgroups, NFS, Go</a>
@@ -33,6 +35,43 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-11c" class="release">
+    <h2>Archive update: Rust for WebAssembly</h2>
+    <p class="when">11 December 2026, evening &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Rust compiles to WebAssembly again: the target we left out of alpha 1 is back. Upgrade, then
+      install it:</p>
+<pre><code>apt update
+apt full-upgrade
+apt install libstd-rust-dev-wasm32</code></pre>
+    <h3>New</h3>
+    <ul>
+      <li><strong>WebAssembly targets for Rust.</strong> <code>libstd-rust-dev-wasm32</code> has Rust's standard
+        library for <code>wasm32-unknown-unknown</code> (browsers and other hosts), <code>wasm32-wasip1</code> and
+        <code>wasm32-wasip2</code> (WASI). <code>rustc --target wasm32-wasip1</code> and
+        <code>cargo build --target wasm32-wasip1</code> work. <code>wasi-libc</code>, the C library for WASI
+        programs, is in the archive too. Rust is still 1.95; the compiler package is now
+        1.95.0+dfsg1-2+1yohane1.</li>
+      <li><strong>Five packages rebuilt with it.</strong> Rust programs carry their own copy of Rust's standard
+        library, so the packages built with Rust were rebuilt with the new compiler: <code>python3-bcrypt</code>,
+        <code>python3-cryptography</code>, <code>python3-rpds-py</code>, <code>python3-maturin</code> and
+        <code>sq</code>. Nothing changes in how they work.</li>
+    </ul>
+    <h3>Not yet</h3>
+    <ul>
+      <li><strong>C and C++ to WebAssembly.</strong> <code>clang --target=wasm32-wasip1</code> stops at the link:
+        <code>cannot open .../wasm32-unknown-wasip1/libclang_rt.builtins.a</code>. That runtime comes from LLVM,
+        which we built without its WebAssembly parts before <code>wasi-libc</code> existed here; it comes with a
+        later LLVM rebuild. Pure Rust doesn't need it, but a Rust crate that compiles C code does.</li>
+      <li><strong>No WebAssembly runtime.</strong> Yohane has no <code>wasmtime</code> or <code>nodejs</code> yet,
+        so you can build WebAssembly here but have to run it somewhere else.</li>
+    </ul>
+    <p>Tested in a virtual machine: a system upgraded from the archive built a Rust program for all three targets
+      and a new Cargo project for <code>wasm32-wasip1</code>, and each produced a WebAssembly module. We couldn't
+      run them, for the reason above. The five rebuilt packages were checked too: bcrypt hashed and verified a
+      password, <code>cryptography</code> encrypted, decrypted, signed and verified, <code>rpds</code> built its
+      maps and lists, and <code>sq</code> generated a key and signed a file.</p>
+  </section>
 
   <section id="archive-2026-12-11b" class="release">
     <h2>Archive update: services start again, Docker keeps cgroup v2</h2>
