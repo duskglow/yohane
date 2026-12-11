@@ -34,6 +34,43 @@
 
 <main class="wrap">
 
+  <section id="archive-2026-12-11b" class="release">
+    <h2>Archive update: services start again, Docker keeps cgroup v2</h2>
+    <p class="when">11 December 2026, later the same day &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Two bugs a user found installing Docker. One affects every Yohane system and needs one command
+      from you; the other is fixed by the upgrade.</p>
+<pre><code>rm -f /usr/sbin/policy-rc.d /usr/sbin/start-stop-daemon.REAL
+apt update
+apt full-upgrade
+reboot</code></pre>
+    <h3>Fixed</h3>
+    <ul>
+      <li><strong>Installed services never started.</strong> Every image so far, the disk image and the installer
+        (and so every system installed from it), shipped <code>/usr/sbin/policy-rc.d</code>, a file the image
+        build uses to keep services from starting while it runs, and never removed it. With it in place, a package you
+        install doesn't start its service, and upgrades don't restart services: Docker had to be started by hand,
+        and an <code>openssh-server</code> upgrade would keep running the old <code>sshd</code> until a reboot.
+        Booting was not affected. The <code>rm</code> above fixes an existing system (a leftover copy of
+        <code>start-stop-daemon</code> goes too; it's harmless), and the next image won't have either file. We
+        don't remove <code>policy-rc.d</code> from a package, because container images put the same file there
+        on purpose.</li>
+      <li><strong>Docker no longer breaks cgroup v2.</strong> Docker's start-up script, written for systems where
+        systemd doesn't start Docker, mounted the old cgroup v1 hierarchies inside the cgroup v2 tree. The
+        <code>Unknown subsys name 'cpuset'</code> and <code>'memory'</code> errors are the two mounts that failed;
+        the others worked, and took the CPU, I/O and process-count controllers away from cgroup v2. So
+        <code>docker run --cpus</code> was refused, <code>--pids-limit</code> was ignored, and there were no I/O
+        limits; memory limits still worked. The script now leaves <code>/sys/fs/cgroup</code> alone when cgroup v2
+        is mounted (<code>docker.io</code> 26.1.5+dfsg1-9+deb13u1+1yohane1). Reboot after the upgrade to clear the
+        mounts the old script made. The 9 December advice stands: if you haven't rebooted since that update,
+        reboot before you install Docker.</li>
+    </ul>
+    <p>Our Docker check this morning started Docker itself when it found it stopped, and tested only memory limits,
+      so it missed both bugs; it now checks both. In a virtual machine, a disk built with the fixed image tools
+      started Docker on install, with no cgroup v1 mounts, and Docker applied memory, CPU and process-count limits,
+      right after the install and again after a reboot. The upgrade path was checked as well: an alpha 2.1 system
+      that had the old Docker, after the commands above.</p>
+  </section>
+
   <section id="archive-2026-12-11" class="release">
     <h2>Archive update: Docker</h2>
     <p class="when">11 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
