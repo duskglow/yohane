@@ -20,3 +20,17 @@ Found by stage 2, whose build root holds only Yohane's archive (design section 4
 **Patch `0001-no-wasm-libcxx.patch` (2026-11-25):** sets `LIBCXX_WASM_ENABLE=no` in `debian/rules` and removes the
 `libc++-19-dev-wasm32` and `libc++abi-19-dev-wasm32` packages (both depend on wasi-libc) from `debian/control`.
 Without it the rules' preconfigure step checks for wasi-libc and stops ("Could not find wasi-libc on the system").
+## WebAssembly back (2026-12-11, revision 2)
+
+Yohane builds `wasi-libc` now (batch 5's wasm chain), so this source builds its WebAssembly parts again:
+
+- **`0001-no-wasm-libcxx.patch` is gone**, and `wasi-libc` is no longer in `drop-build-deps` (its group is now
+  `wasi-libc` alone, since `hello` stays dropped). The `libc++-19-dev-wasm32` and `libc++abi-19-dev-wasm32` packages
+  are back: C++ for `wasm32-wasi`.
+- **`0002-wasm-runtime-links.patch`:** Debian's `libclang-rt-19-dev-wasm32` ships only
+  `lib/wasi/libclang_rt.builtins-wasm32.a`, the path clang uses for `--target=wasm32-wasi`. For `wasm32-wasip1`,
+  `wasm32-wasip2` and `wasm32-unknown-unknown` (Rust's `cc` crate uses these names) clang looks in a per-target
+  directory, `lib/<target>/libclang_rt.builtins.a`, and the link stops (`cannot open
+  .../wasm32-unknown-wasip1/libclang_rt.builtins.a`). The patch adds `.links.in` files for the wasm32 and wasm64
+  packages that link each per-target name to the one library. Found in a VM test on 2026-12-11; Debian has the same
+  gap.

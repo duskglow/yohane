@@ -1,0 +1,14 @@
+diff -ruN a/debian/libclang-rt-X.Y-dev-wasm32.links.in b/debian/libclang-rt-X.Y-dev-wasm32.links.in
+--- a/debian/libclang-rt-X.Y-dev-wasm32.links.in	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/libclang-rt-X.Y-dev-wasm32.links.in	2026-12-11 17:07:03.505271746 +0000
+@@ -0,0 +1,4 @@
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm32.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm32-unknown-wasi/libclang_rt.builtins.a
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm32.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm32.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm32-unknown-wasip2/libclang_rt.builtins.a
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm32.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm32-unknown-unknown/libclang_rt.builtins.a
+diff -ruN a/debian/libclang-rt-X.Y-dev-wasm64.links.in b/debian/libclang-rt-X.Y-dev-wasm64.links.in
+--- a/debian/libclang-rt-X.Y-dev-wasm64.links.in	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/libclang-rt-X.Y-dev-wasm64.links.in	2026-12-11 17:07:03.506271746 +0000
+@@ -0,0 +1,2 @@
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm64.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm64-unknown-wasi/libclang_rt.builtins.a
++usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasi/libclang_rt.builtins-wasm64.a usr/lib/llvm-@LLVM_VERSION@/lib/clang/@LLVM_VERSION@/lib/wasm64-unknown-unknown/libclang_rt.builtins.a

@@ -1,7 +1,6 @@
 g++-multilib
 llvm-spirv-21
 spirv-tools
-wasi-libc
 hello
 mingw-w64-common
 lld

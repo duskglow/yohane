@@ -44,3 +44,18 @@ Restore each when Yohane builds what it needs.
   section 12; `wasi-libc` needs them).
 - **`indep-root`** = `stage4`: the Architecture: all packages build in the stage 4 root, which has LLVM 21's build
   dependencies, as rustc's do.
+
+## WebAssembly back (2026-12-11, revision 4)
+
+Yohane builds `wasi-libc` now (batch 5's wasm chain), so this source builds its WebAssembly parts again:
+
+- **`0001-no-wasm-libcxx.patch` is gone**, and `wasi-libc` is no longer in `drop-build-deps` (its group is now
+  `wasi-libc` alone, since `hello` stays dropped). The `libc++-21-dev-wasm32` and `libc++abi-21-dev-wasm32` packages
+  are back: C++ for `wasm32-wasi`.
+- **`0004-wasm-runtime-links.patch`:** Debian's `libclang-rt-21-dev-wasm32` ships only
+  `lib/wasi/libclang_rt.builtins-wasm32.a`, the path clang uses for `--target=wasm32-wasi`. For `wasm32-wasip1`,
+  `wasm32-wasip2` and `wasm32-unknown-unknown` (Rust's `cc` crate uses these names) clang looks in a per-target
+  directory, `lib/<target>/libclang_rt.builtins.a`, and the link stops (`cannot open
+  .../wasm32-unknown-wasip1/libclang_rt.builtins.a`). The patch adds `.links.in` files for the wasm32 and wasm64
+  packages that link each per-target name to the one library. Found in a VM test on 2026-12-11; Debian has the same
+  gap.
