@@ -52,6 +52,11 @@ apt install libstd-rust-dev-wasm32</code></pre>
         <code>cargo build --target wasm32-wasip1</code> work. <code>wasi-libc</code>, the C library for WASI
         programs, is in the archive too. Rust is still 1.95; the compiler package is now
         1.95.0+dfsg1-2+1yohane1.</li>
+      <li><strong>C to WebAssembly.</strong> clang compiles C against <code>wasi-libc</code> with
+        <code>--target=wasm32-wasi</code>, once you install the compiler runtime for your clang:
+        <code>apt install wasi-libc libclang-rt-19-dev-wasm32 lld-19</code> for <code>clang</code>, or
+        <code>libclang-rt-21-dev-wasm32 lld-21</code> for <code>clang-21</code>. Both were in the archive already;
+        neither clang package pulls them in.</li>
       <li><strong>Five packages rebuilt with it.</strong> Rust programs carry their own copy of Rust's standard
         library, so the packages built with Rust were rebuilt with the new compiler: <code>python3-bcrypt</code>,
         <code>python3-cryptography</code>, <code>python3-rpds-py</code>, <code>python3-maturin</code> and
@@ -59,16 +64,19 @@ apt install libstd-rust-dev-wasm32</code></pre>
     </ul>
     <h3>Not yet</h3>
     <ul>
-      <li><strong>C and C++ to WebAssembly.</strong> <code>clang --target=wasm32-wasip1</code> stops at the link:
-        <code>cannot open .../wasm32-unknown-wasip1/libclang_rt.builtins.a</code>. That runtime comes from LLVM,
-        which we built without its WebAssembly parts before <code>wasi-libc</code> existed here; it comes with a
-        later LLVM rebuild. Pure Rust doesn't need it, but a Rust crate that compiles C code does.</li>
+      <li><strong>C++, and C for the newer target names.</strong> C++ needs LLVM's libc++ for WebAssembly, and
+        <code>--target=wasm32-wasip1</code>, <code>wasm32-wasip2</code> and <code>wasm32-unknown-unknown</code> stop
+        at the link (<code>cannot open .../wasm32-unknown-wasip1/libclang_rt.builtins.a</code>), which a Rust crate
+        that compiles C code also hits. We built LLVM without its WebAssembly parts before <code>wasi-libc</code>
+        existed here; LLVM 19 and 21 are being rebuilt with them, and with the runtime where clang looks for the
+        newer names. They come in a later update.</li>
       <li><strong>No WebAssembly runtime.</strong> Yohane has no <code>wasmtime</code> or <code>nodejs</code> yet,
         so you can build WebAssembly here but have to run it somewhere else.</li>
     </ul>
     <p>Tested in a virtual machine: a system upgraded from the archive built a Rust program for all three targets
-      and a new Cargo project for <code>wasm32-wasip1</code>, and each produced a WebAssembly module. We couldn't
-      run them, for the reason above. The five rebuilt packages were checked too: bcrypt hashed and verified a
+      and a new Cargo project for <code>wasm32-wasip1</code>, and each produced a WebAssembly module, as did a C program built with
+      <code>clang</code> and with <code>clang-21</code> for <code>wasm32-wasi</code>. We couldn't run them, for the
+      reason above. The five rebuilt packages were checked too: bcrypt hashed and verified a
       password, <code>cryptography</code> encrypted, decrypted, signed and verified, <code>rpds</code> built its
       maps and lists, and <code>sq</code> generated a key and signed a file.</p>
   </section>
