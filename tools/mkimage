@@ -151,6 +151,12 @@ if stty -F /dev/ttyS0 >/dev/null 2>&1; then
 fi
 exec sleep infinity'
 
+# mmdebstrap keeps services from starting during the build with /usr/sbin/policy-rc.d ("exit 101") and a fake
+# start-stop-daemon (the real one moved to start-stop-daemon.REAL), and undoes both only in its cleanup, after the
+# customize hooks. The image is made in a customize hook, so the copy is unguarded here; otherwise no package
+# installed on the running system can start its service (the images before this fix shipped the guard).
+UNGUARD="rm -f \"$STAGE/tree/usr/sbin/policy-rc.d\" && for s in \"$STAGE/tree/usr/sbin/start-stop-daemon\" \"$STAGE/tree/sbin/start-stop-daemon\"; do if [ -e \"\$s.REAL\" ]; then mv -f \"\$s.REAL\" \"\$s\"; fi; done"
+
 mmdebstrap --mode=unshare --variant=minbase --format=null \
   "${keyopts[@]}" \
   --include="$INCLUDE" \
@@ -165,7 +171,7 @@ mmdebstrap --mode=unshare --variant=minbase --format=null \
   --customize-hook='[ -e "$1/etc/hosts" ] || printf "127.0.0.1\tlocalhost\n127.0.1.1\t%s\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n" "$(cat "$1/etc/hostname")" > "$1/etc/hosts"' \
   --customize-hook='rm -f "$1"/var/cache/apt/*.bin; rm -rf "$1"/var/lib/apt/lists/*' \
   --customize-hook="cp -L \"\$1\"/vmlinuz \"$STAGE/vmlinuz\" && cp -L \"\$1\"/initrd.img \"$STAGE/initrd.img\"" \
-  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* --exclude=./tmp/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && $MKFS; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
+  --customize-hook="{ mkdir \"$STAGE/tree\" && tar -C \"\$1\" --one-file-system --exclude=./dev/* --exclude=./tmp/* -cf - . | tar -C \"$STAGE/tree\" -xpf - && $UNGUARD && sz=\$(du -sm \"$STAGE/tree\" | cut -f1) && $MKFS; } 2>\"$STAGE/hook.log\"; rc=\$?; rm -rf \"$STAGE/tree\"; exit \$rc" \
   "$SUITE" /dev/null - <<<"$SOURCES" || { echo "mkimage: mmdebstrap failed; image hook said:" >&2; cat "$STAGE/hook.log" >&2 2>/dev/null; exit 1; }
 
 for f in $OUTS; do mv -f "$STAGE/$f" "$OUTDIR/$f"; done
