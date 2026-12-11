@@ -1,0 +1,2 @@
+# tools/buildone: build wasi-libc (Architecture: all only) in the stage 4 root (see README.md)
+stage4
