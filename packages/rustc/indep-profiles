@@ -1,2 +1,0 @@
-# tools/buildone: profiles for rustc's Architecture: all build only (see README.md)
-nowasm
