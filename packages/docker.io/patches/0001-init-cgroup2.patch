@@ -1,0 +1,15 @@
+--- a/debian/docker.io.docker.init
++++ b/debian/docker.io.docker.init
+@@ -58,6 +58,12 @@
+ 		|| [ ! -d /sys/fs/cgroup ]; then
+ 		return
+ 	fi
++	# Yohane Linux: the system mounts cgroup v2 on /sys/fs/cgroup at boot.
++	# Mounting v1 hierarchies inside it takes their controllers away from
++	# v2 (cpu, io, pids limits stop working), so leave it alone.
++	if [ "$(stat -f -c %T /sys/fs/cgroup 2>/dev/null)" = cgroup2fs ]; then
++		return
++	fi
+ 	if ! mountpoint -q /sys/fs/cgroup; then
+ 		mount -t tmpfs -o uid=0,gid=0,mode=0755 cgroup /sys/fs/cgroup
+ 	fi
