@@ -29,3 +29,17 @@ architecture-dependent packages are the same.
 **Version.** Patched, so `2.24.33-7+1yohane1` (decision 41). Checked with `dpkg --compare-versions`: above
 `2.24.33-7` and any `+0yohaneN`, below `2.24.33-8`, `2.24.33-7.1` and `2.24.33-7+deb13u1`. This stays patched, so a
 later same-version rebuild bumps `+1yohaneN`.
+
+## 0001: `libgtk2.0-doc` is built only without `nodoc` (revision 2)
+
+**Problem.** With the patched source at `+1yohane1`, `libgtk2.0-common` (`Architecture: all`) can't come from Debian:
+its source would be the unpatched `2.24.33-7`, and the release can hold only one version of a source. So Yohane
+builds the `Architecture: all` packages too, in the indep stage. That build failed at `dh_install`: `libgtk2.0-doc`
+needs the FAQ and tutorial, which need the dropped `docbook-utils`.
+
+**Change.** `0001-control-doc-package-nodoc.patch` marks `libgtk2.0-doc` `<!nodoc>`. Yohane builds with `nodoc`, so
+the indep build produces `libgtk2.0-common` and leaves the doc package out, like the other `-doc` packages Yohane
+doesn't ship.
+
+**Version.** The source changed, so `revision` is 2: `2.24.33-7+1yohane2`. Checked with `dpkg --compare-versions`:
+above `+1yohane1`, below `2.24.33-8`, `2.24.33-7.1` and `2.24.33-7+deb13u1`. `+1yohane1` was never published.
