@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-12b">Archive update &middot; printing</a>
       <a href="#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
       <a href="#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
       <a href="#archive-2026-12-11b">Archive update &middot; services, Docker cgroups</a>
@@ -36,6 +37,47 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-12b" class="release">
+    <h2>Archive update: printing</h2>
+    <p class="when">12 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Yohane can print. CUPS and its filters are in the archive, so a system can share printers and turn
+      text and PDF jobs into what the printer needs. Upgrade, then install CUPS:</p>
+<pre><code>apt update
+apt full-upgrade
+apt install cups cups-filters</code></pre>
+    <p><code>/etc/init.d/cups</code> starts the print server, and <code>lpadmin</code> or the web interface on port
+      631 adds printers.</p>
+    <h3>New</h3>
+    <ul>
+      <li><strong>Printing.</strong> <code>cups-filters</code> turns jobs into PostScript and printer formats, with
+        Ghostscript and Poppler. This also fixes <code>cups</code> itself, which the 12 December WebAssembly update
+        listed before its filters were ready, so it couldn't be installed.</li>
+      <li><strong>Text and fonts.</strong> Pango, HarfBuzz, Graphite and fontTools, which lay out and shape text for
+        printing and, later, the desktop. librsvg draws SVG images.</li>
+      <li><strong>Desktop settings.</strong> dconf and the GNOME settings schemas. <code>at-spi2-core</code>, the
+        accessibility bus, can be installed again; it also needed them.</li>
+      <li><strong>More groundwork for graphics.</strong> GTK 2's libraries are built, and the 12 December update's X
+        and Wayland libraries are joined by more pieces. They wait on mesa (see below).</li>
+    </ul>
+    <p>Before shipping, a system upgraded to this update installed CUPS, started it, and printed a text file and a PDF
+      to a file printer. Both came out as PostScript through the filter chain, with no errors in the CUPS log. After a
+      reboot, CUPS started on its own and printed again. GSettings read the desktop schemas through dconf. No
+      program crashed.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li>No graphics drivers yet. mesa doesn't build on libniji
+        (<a href="https://github.com/duskglow/libniji/issues/33">libniji#33</a>, fixed in libniji and due in the next
+        snapshot). Until then, <code>libglx0</code> and <code>libegl1</code> can't be installed, and the X server,
+        GTK 4 and graphviz wait.</li>
+      <li>GTK 2 is built but can't be installed yet: its icon themes need a tool from GTK 4, which needs mesa.</li>
+      <li>scipy is held back: on libniji, error messages from its sampling methods are lost
+        (<a href="https://github.com/duskglow/libniji/issues/34">libniji#34</a>).</li>
+      <li>AVIF images still wait on the AV1 library <code>aom</code>. Its libniji bug
+        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a>) is fixed, and it ships with the
+        next libniji update.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-12" class="release">
     <h2>Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</h2>
