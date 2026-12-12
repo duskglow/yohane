@@ -1,0 +1,19 @@
+Description: debian/rules: load the sphinxdoc addon only when docs are built
+ The documentation build dependencies (python3-sphinx, breathe, the theme) are
+ marked <!nodoc>, and the docs build in override_dh_auto_build already honours
+ nodoc, but "dh $@ --with sphinxdoc" runs for every target. Under the nodoc
+ build profile sphinx is not installed, so dh cannot load the addon and the
+ build stops at "dh clean". Pass --with sphinxdoc only without nodoc.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -24,7 +24,7 @@
+ include /usr/share/dpkg/default.mk
+
+ %:
+-	dh $@ --with sphinxdoc
++	dh $@ $(if $(filter nodoc,$(DEB_BUILD_OPTIONS)),,--with sphinxdoc)
+
+ override_dh_auto_configure:
+ 	dh_auto_configure -- $(BUILD_OPTIONS)
