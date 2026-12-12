@@ -1,0 +1,20 @@
+Description: debian/rules: load the sphinxdoc addon only when docs are built
+ The documentation build dependencies (python3-sphinx, the themes, nbsphinx)
+ are marked <!nodoc>, and the docs step (execute_before_dh_sphinxdoc-indep)
+ already honours nodoc, but "dh $@ --with python3,sphinxdoc" runs for every
+ target. Under the nodoc build profile sphinx is not installed, so dh cannot
+ load the addon and the build stops at "dh clean". Pass --with sphinxdoc only
+ without nodoc.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -30,7 +30,7 @@
+ 
+ 
+ %:
+-	dh $@ --with python3,sphinxdoc --buildsystem=pybuild
++	dh $@ --with python3 $(if $(filter nodoc,$(DEB_BUILD_OPTIONS)),,--with sphinxdoc) --buildsystem=pybuild
+ 
+ execute_after_dh_clean:
+ 	rm -f docs/AUTHORS.rst docs/LICENSE.rst docs/Changelog.rst docs/SUPPORT.rst docs/index.rst
