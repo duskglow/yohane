@@ -1,7 +1,7 @@
 Source: gtk+2.0
 Applies-To: 2.24.33-7
 Kind: build-profile
-Status: active (bootstrap)
+Status: active (bootstrap); drop-build-deps docbook-utils
 
 # gtk+2.0
 
@@ -15,3 +15,17 @@ same.
 
 **Restore** once xorg-server (`xvfb`) is in the archive: remove `build-profiles`, bump `rebuild` (same-version
 rebuild, `+0yohaneN`), and rebuild with the tests.
+
+## drop-build-deps: `docbook-utils`
+
+**Problem.** `docbook-utils` depends on `jadetex`, which pulls in all of TeX Live, and Yohane hasn't built TeX Live
+(`texlive-bin`) yet.
+
+**Why it can go.** gtk+2.0's `configure.ac` uses `docbook-utils` (`db2html`, `db2pdf`) only for the GTK FAQ and
+tutorial (`HAVE_DOCBOOK`, optional). Those go only into `libgtk2.0-doc` (`Architecture: all`), which Yohane imports
+rather than builds. The man pages come from `xsltproc` with `docbook-xml` and `docbook-xsl`, which stay. The
+architecture-dependent packages are the same.
+
+**Version.** Patched, so `2.24.33-7+1yohane1` (decision 41). Checked with `dpkg --compare-versions`: above
+`2.24.33-7` and any `+0yohaneN`, below `2.24.33-8`, `2.24.33-7.1` and `2.24.33-7+deb13u1`. This stays patched, so a
+later same-version rebuild bumps `+1yohaneN`.
