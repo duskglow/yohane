@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
       <a href="#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
       <a href="#archive-2026-12-11b">Archive update &middot; services, Docker cgroups</a>
       <a href="#archive-2026-12-11">Archive update &middot; Docker</a>
@@ -35,6 +36,48 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-12" class="release">
+    <h2>Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</h2>
+    <p class="when">12 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">C and C++ now compile to WebAssembly for every target Rust has, with clang 19 or 21. Perl builds
+      with its tests again, on a new libniji snapshot. Upgrade, then install the runtimes for your clang:</p>
+<pre><code>apt update
+apt full-upgrade
+apt install wasi-libc libclang-rt-19-dev-wasm32 libc++-19-dev-wasm32 lld-19</code></pre>
+    <p>For <code>clang-21</code>, install <code>libclang-rt-21-dev-wasm32 libc++-21-dev-wasm32 lld-21</code>
+      instead. The two <code>libc++</code> packages can't be installed together, as in Debian.</p>
+    <h3>New</h3>
+    <ul>
+      <li><strong>C++ to WebAssembly.</strong> LLVM 19 and 21 were rebuilt with their WebAssembly parts:
+        <code>libc++-19-dev-wasm32</code> and <code>libc++-21-dev-wasm32</code> have LLVM's C++ library for WASI, so
+        <code>clang++ --target=wasm32-wasip1 -fuse-ld=lld</code> builds C++ programs.</li>
+      <li><strong>C for every WebAssembly target name.</strong> <code>--target=wasm32-wasip1</code>,
+        <code>wasm32-wasip2</code> and <code>wasm32-unknown-unknown</code> now link, as
+        <code>wasm32-wasi</code> already did. This also fixes Rust crates that compile C code for those targets.</li>
+      <li><strong>libniji snapshot 2026-12-11.1.</strong> It fixes the <code>h2ph</code> issue from the 10 December
+        update (<a href="https://github.com/duskglow/libniji/issues/31">libniji#31</a>) and makes programs start
+        with a little less work.</li>
+      <li><strong>Perl rebuilt with its tests.</strong> Perl now builds with its full test suite on libniji and
+        passes it. Its version is 5.40.1-6+deb13u1+0yohane2, and its <code>.ph</code> header files come from the
+        current C library headers.</li>
+      <li><strong>Groundwork for printing and graphics.</strong> Libraries and tools from about 45 sources are in the
+        archive for the next steps: X client libraries, Wayland, <code>libdrm</code>, the Vulkan loader, <code>libglvnd</code> and
+        more. Nothing you'd notice uses them yet. Printing and the graphics stack follow in later updates.</li>
+    </ul>
+    <p>Before shipping, we ran the same checks as for the last snapshot. A virtual machine ran the same set of about
+      60 checks on the old and the new library, with the same results. 21 packages that lean hard on the C library,
+      perl and python among them, were rebuilt with their test suites, with the same results as their published
+      builds. Then a system upgraded to this update and rebooted built a C program for all four WebAssembly
+      targets and a C++ program for two, with both clang 19 and clang 21. Each produced a WebAssembly module, and
+      Rust still did too. Perl loaded its <code>.ph</code> files.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li>No WebAssembly runtime yet: you can build WebAssembly here but have to run it somewhere else.</li>
+      <li>The AV1 video codec library <code>aom</code> doesn't build on libniji yet
+        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a>), so AVIF images wait for it.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-11c" class="release">
     <h2>Archive update: Rust for WebAssembly</h2>
