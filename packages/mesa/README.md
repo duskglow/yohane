@@ -1,7 +1,7 @@
 Source: mesa
 Applies-To: 25.0.7-2+deb13u1
 Kind: build-profile
-Status: active (bootstrap)
+Status: active (bootstrap); held for libniji#33
 
 # mesa
 
@@ -17,3 +17,13 @@ purpose. It drops the `libva-dev` build dependency, the VA-API drivers (`-Dgalli
 
 **Restore** once libva is in the archive: remove `build-profiles`, bump `rebuild` (same-version rebuild,
 `+0yohane2`, which sorts above this build), and rebuild. That brings `mesa-va-drivers` back.
+
+## Held for libniji#33
+
+The `nolibva` build (2026-12-12) fails in `src/gallium/auxiliary/rtasm/rtasm_execmem.c`. That file defines
+`MAP_ANONYMOUS` as `MAP_ANON` when it isn't defined yet, before it includes `<sys/mman.h>`. libniji's header
+then keeps that definition and defines `MAP_ANON` as `MAP_ANONYMOUS`, so the two expand into each other and the
+compile fails with `'MAP_ANONYMOUS' undeclared`. With glibc the same file compiles. This is a libniji bug
+([libniji#33](https://github.com/duskglow/libniji/issues/33)), not mesa's. Held until libniji fixes it (batch rule:
+hold what libniji blocks, don't work around it). libva, libepoxy, x11-utils, xorg-server and the rest of the X and
+Wayland stack wait on mesa.
