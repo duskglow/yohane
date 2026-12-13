@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-13b">Archive update &middot; features back</a>
       <a href="#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
       <a href="#archive-2026-12-12b">Archive update &middot; printing</a>
       <a href="#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
@@ -38,6 +39,42 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-13b" class="release">
+    <h2>Archive update: features back from the bootstrap</h2>
+    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">To get Yohane started, we built some packages without optional parts whose dependencies didn't
+      exist yet. Many of those dependencies are in the archive now, so these packages are rebuilt with them, as Debian
+      builds them. Upgrade to get them:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <h3>Back</h3>
+    <ul>
+      <li><strong>Python's tkinter and IDLE.</strong> <code>python3-tk</code> works, and <code>idle</code> and
+        <code>python3-full</code> can be installed. Pillow (<code>python3-pil</code>) is in the archive too.</li>
+      <li><strong><code>git svn</code></strong> (<code>git-svn</code>), for working with Subversion repositories.</li>
+      <li><strong>htop</strong> shows CPU temperatures (with <code>lm-sensors</code>) and per-process delay
+        accounting.</li>
+      <li><strong>exim4's SQL lookups:</strong> <code>exim4-daemon-heavy</code> can look up data in MySQL, MariaDB
+        and PostgreSQL.</li>
+      <li><strong>rsyslog's MongoDB and SNMP outputs</strong> (<code>rsyslog-mongodb</code>,
+        <code>rsyslog-snmp</code>).</li>
+      <li><strong>AppArmor's Apache module</strong> (<code>libapache2-mod-apparmor</code>) and
+        <code>apparmor-notify</code>'s notifications.</li>
+      <li><strong>groff's X previewer</strong> (<code>gxditview</code>), <strong>chafa</strong>'s SVG and AVIF
+        loaders, and <strong>dracut</strong>'s manual pages.</li>
+    </ul>
+    <p>Before shipping, a system upgraded to this update installed all of these and checked each one: htop with its
+      netlink and sensors support, <code>git svn</code>, exim's MySQL and PostgreSQL lookups, tkinter and IDLE,
+      Pillow, rsyslog loading its MongoDB and SNMP modules, groff's previewer, chafa's loaders and the AppArmor
+      parser. No program crashed.</p>
+    <h3>Still left out</h3>
+    <ul>
+      <li>Some rsyslog plugins (Kafka, RELP, ZeroMQ, log normalisation) and groff's TeX-based tools wait for libraries
+        and TeX Live that Yohane doesn't build yet.</li>
+      <li>Anything that needs 32-bit libraries stays out: libniji has no 32-bit C library.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-13" class="release">
     <h2>Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</h2>
