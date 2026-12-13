@@ -1,7 +1,7 @@
 Source: chafa
 Applies-To: 1.14.5-1
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-13 (was: active)
 
 # chafa
 
@@ -21,3 +21,9 @@ harfbuzz, pango and librsvg build normally on this chafa.
 and AVIF images again. Versioning: this build is `1.14.5-1+1yohane1`, and an unpatched rebuild
 (`1.14.5-1+0yohaneN`) would sort *below* it, so the restore needs a version that sorts above `1.14.5-1+1yohane1`.
 Check it with `dpkg --compare-versions` and bring the scheme to the owner before building.
+
+## Restored (2026-12-13)
+
+The build dependencies dropped in the bootstrap (`librsvg2-dev`, `libavif-dev`) are in Yohane's archive now, so `drop-build-deps` is removed and the package builds as in Debian again. That brings back the `chafa` tool's SVG and AVIF image loaders.
+
+**Version.** It shipped as `1.14.5-1+1yohane1`, and a plain rebuild of the same Debian version (`+0yohane1`) would sort below that. Under decision 43 a version only means "a newer release", so `keep-plus1` keeps it in the `+1` series: `1.14.5-1+1yohane2` (`revision` 2), checked with `dpkg --compare-versions`. The next Debian revision starts again at `+0yohane1`.

@@ -1,7 +1,7 @@
 Source: dracut
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-13 (was: active)
 
 # dracut
 
@@ -18,3 +18,9 @@ pages, and removes `debian/dracut-core.manpages`, since there are no pages to in
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps` and
 the patch.
+
+## Restored (2026-12-13)
+
+The build dependencies dropped in the bootstrap (`asciidoc-base`) are in Yohane's archive now, so `drop-build-deps` and `patches/0001-no-manpages.patch` are removed and the package builds as in Debian again. That brings back its manual pages, built with asciidoc.
+
+**Version.** `106-6+0yohane1`, which sorts above the `106-6yohane1` it shipped as (checked with `dpkg --compare-versions`).

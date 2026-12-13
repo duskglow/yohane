@@ -1,7 +1,7 @@
 Source: systemd
 Applies-To: excalibur
 Kind: bootstrap-profile
-Status: active
+Status: restored 2026-12-13 (was: active)
 
 # systemd
 
@@ -18,3 +18,9 @@ This keeps large build-dependency chains out of the minimal bootstrap set (they 
 Listed as "rsync | meson (>= 1.3.0~)". sbuild installs only the first alternative, and rsync is not in Yohane's build set; meson is. Dropping rsync leaves meson.
 
 Found by stage 2, whose build root holds only Yohane's archive (design section 4): stage 1 could still install these from Devuan.
+
+## Restored (2026-12-13)
+
+The build dependencies dropped in the bootstrap (`rsync`) are in Yohane's archive now, so `drop-build-deps` is removed and the package builds as in Debian again. That brings back the build as in Debian (rsync is only used by the build); the packages are the same.
+
+**Version.** `257.13-1~deb13u1+0yohane1`, which sorts above the `257.13-1~deb13u1yohane1` it shipped as (checked with `dpkg --compare-versions`).

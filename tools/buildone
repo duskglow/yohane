@@ -124,10 +124,14 @@ esac
 # <version>+1yohane<N> (N from packages/<source>/revision, default 1; decision 41:
 # above our own +0yohaneM rebuild of <version>, below every later Devuan/Debian
 # version such as +deb13u1), and that is what sbuild builds.
+# packages/<source>/keep-plus1 takes the same path with nothing to apply (decision 43: a version only means "a newer
+# release"): a source that shipped as +1yohaneN for this Debian version stays in that series after its patches go,
+# so the rebuild (with revision bumped) still sorts above what shipped.
 target="${SRC}_${VER}"
 pkgdir="${YOHANE_PACKAGES:-}/$SRC"
 if [ "$patches" = yes ] && [ -n "${YOHANE_PACKAGES:-}" ] \
-   && { ls "$pkgdir"/patches/*.patch >/dev/null 2>&1 || [ -s "$pkgdir/drop-build-deps" ]; }; then
+   && { ls "$pkgdir"/patches/*.patch >/dev/null 2>&1 || [ -s "$pkgdir/drop-build-deps" ] \
+        || [ -e "$pkgdir/keep-plus1" ]; }; then
   prep="$logdir/${SRC}_${VER}.prep.log"
   rev=$(cat "$pkgdir/revision" 2>/dev/null || echo 1)
   newver="${VER}+1yohane${rev}"
@@ -149,9 +153,9 @@ if [ "$patches" = yes ] && [ -n "${YOHANE_PACKAGES:-}" ] \
       python3 -I "$HOME/aqours/tools/trimcontrol" tree/debian/control "$pkgdir/drop-build-deps"
       what="$what drop-build-deps($(tr -s ' \n' ' ' < "$pkgdir/drop-build-deps" | sed 's/ $//'))"
     fi
+    msg="rebuild (packages/$SRC/keep-plus1)"; [ -n "$what" ] && msg="apply packages/$SRC:$what"
     (cd tree && DEBEMAIL="aqours@koiren.ai" DEBFULLNAME="Yohane Linux Maintainers" \
-      dch --newversion "$newver" --distribution excalibur --force-distribution \
-          "Yohane: apply packages/$SRC:$what")
+      dch --newversion "$newver" --distribution excalibur --force-distribution "Yohane: $msg")
     dpkg-source --auto-commit -b tree
   ) > "$prep" 2>&1
   prc=$?
