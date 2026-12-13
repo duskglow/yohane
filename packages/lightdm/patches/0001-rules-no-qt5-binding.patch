@@ -1,0 +1,25 @@
+Description: debian/rules: no Qt 5 binding (liblightdm-qt5)
+ Yohane doesn't build Qt 5 yet. Configure without the Qt 5 binding and leave out
+ its two packages. The GObject binding and the daemon are unchanged.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -14,7 +14,7 @@
+ 		--enable-introspection=yes \
+ 		--disable-silent-rules \
+ 		--libexecdir=/usr/lib/$(DEB_HOST_MULTIARCH)/$(DEB_SOURCE)/ \
+-		--enable-liblightdm-qt5 \
++		--disable-liblightdm-qt5 \
+ 		--disable-liblightdm-qt \
+ 		--enable-gtk-doc
+ override_dh_installchangelogs:
+@@ -32,7 +32,7 @@
+ 	dh_missing --fail-missing -X etc/init/lightdm.conf -X etc/apparmor.d/lightdm-guest-session
+ 
+ %:
+-	dh $@
++	dh $@ -Nliblightdm-qt5-3-0 -Nliblightdm-qt5-3-dev
+ 
+ override_dh_auto_test:
+ 

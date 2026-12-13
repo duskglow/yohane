@@ -1,0 +1,25 @@
+Description: debian/rules: no Glade catalog (libxfce4ui-glade)
+ Glade needs WebKitGTK and GJS, which Yohane doesn't build yet. Configure without
+ the Glade module and leave its package out.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,14 +9,15 @@
+ endif
+ 
+ %:
+-	dh $@ --with gir
++	dh $@ --with gir -Nlibxfce4ui-glade
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- \
+ 		--with-vendor-info=$(XFVENDOR) \
+ 		--enable-gtk-doc \
+ 		--enable-introspection=yes \
+-		--enable-vala=no
++		--enable-vala=no \
++		--disable-gladeui2
+ 
+ override_dh_install:
+ 	find debian/tmp -name '*.la' -delete
