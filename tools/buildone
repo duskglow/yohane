@@ -314,8 +314,18 @@ if [ "$bootstrap_stage" = yes ] && { [ "$res" = ok ] || [ "$res" = oknc ]; }; th
       | awk '$7 != "UND" && $8 ~ /@GLIBC_2\.4[01]$/ { sub(/@@?/, "@", $8); print $8 }' | sort -u > "$allowed.tmp"
     mv -f "$allowed.tmp" "$allowed"; rm -rf "$t"
   fi
+  # The vector functions the chroot's libniji libmvec.so.1 exports (empty if it has none): elfgate lets a package
+  # use libmvec only for these.
+  mvsyms="${YOHANE_CHROOT%.tar.zst}.libmvec-syms"
+  if [ ! -e "$mvsyms" ]; then
+    t=$(mktemp -d); tar --zstd -C "$t" -xf "$YOHANE_CHROOT" ./usr/lib/x86_64-linux-gnu/ 2>/dev/null
+    mvlib=$(readlink -f "$t/usr/lib/x86_64-linux-gnu/libmvec.so.1" 2>/dev/null || true)
+    { [ -n "$mvlib" ] && [ -f "$mvlib" ] && readelf --dyn-syms -W "$mvlib" 2>/dev/null \
+      | awk '$7 != "UND" && $8 ~ /@@?GLIBC_/ { sub(/@@?/, "@", $8); print $8 }' | sort -u; } > "$mvsyms.tmp"
+    mv -f "$mvsyms.tmp" "$mvsyms"; rm -rf "$t"
+  fi
   gatelog="$logdir/${SRC}_${VER}.gate.log"
-  if "$HOME/aqours/tools/elfgate" "$allowed" "$work"/*.deb > "$gatelog" 2>&1; then
+  if YOHANE_LIBMVEC_SYMS="$mvsyms" "$HOME/aqours/tools/elfgate" "$allowed" "$work"/*.deb > "$gatelog" 2>&1; then
     stagedir="${YOHANE_INCOMING:?set YOHANE_INCOMING}/$STAGE/${SRC}_${VER}"
     rm -rf "$stagedir"; mkdir -p "$stagedir"
     changes=$(ls "$work"/*.changes | head -1)

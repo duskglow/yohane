@@ -9,7 +9,9 @@
 #   - needs a GLIBC_2.40/GLIBC_2.41 symbol that libniji does not define (the
 #     throwaway headers are glibc 2.41's, so a configure check or a fortify
 #     redirect can bind one), or
-#   - names libmvec (libniji has none),
+#   - names libmvec and needs a vector function libniji's libmvec doesn't export (the list is in
+#     $YOHANE_LIBMVEC_SYMS, "symbol@GLIBC_2.x" lines; with no list, any libmvec user is refused, as before
+#     libniji shipped libmvec),
 # or when its control file depends on libc6 (>= 2.40) or (>= 2.41) (it then
 # could not be installed on libniji, whose version sorts below 2.40).
 # Prints one "GATE <PASS|FAIL> <deb> [reason]" line per package; exit 1 if any fails.
@@ -26,7 +28,16 @@ for deb in "$@"; do
   while IFS= read -r -d '' f; do
     head -c 4 "$f" 2>/dev/null | grep -q 'ELF' || continue
     rel=${f#"$x"}
-    readelf -dW "$f" 2>/dev/null | grep -q 'NEEDED.*\[libmvec\.so' && why+="$rel needs libmvec; "
+    if readelf -dW "$f" 2>/dev/null | grep -q 'NEEDED.*\[libmvec\.so'; then
+      if [ -s "${YOHANE_LIBMVEC_SYMS:-}" ]; then
+        mv=$(readelf --dyn-syms -W "$f" 2>/dev/null \
+          | awk '$7 == "UND" && $8 ~ /^_ZGV.*@GLIBC_/ { sub(/ \(.*/, "", $8); print $8 }' | sort -u \
+          | comm -23 - <(sort -u "$YOHANE_LIBMVEC_SYMS") | tr '\n' ' ')
+        [ -n "$mv" ] && why+="$rel needs libmvec functions libniji lacks: $mv; "
+      else
+        why+="$rel needs libmvec (no libmvec in this root); "
+      fi
+    fi
     extra=$(readelf --dyn-syms -W "$f" 2>/dev/null \
       | awk '$7 == "UND" && $8 ~ /@GLIBC_2\.4[01]/ { sub(/ \(.*/, "", $8); print $8 }' | sort -u \
       | comm -23 - <(sort -u "$ALLOWED") | tr '\n' ' ')
