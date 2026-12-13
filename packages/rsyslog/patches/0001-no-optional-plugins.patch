@@ -1,24 +1,7 @@
 diff -ruN a/debian/control b/debian/control
---- a/debian/control	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/control	2026-11-30 18:28:45.906710145 +0000
-@@ -109,16 +109,6 @@
-  This plugin allows rsyslog to write syslog messages into a PostgreSQL
-  database.
- 
--Package: rsyslog-mongodb
--Architecture: any
--Depends: ${shlibs:Depends},
--         ${misc:Depends},
--         rsyslog (= ${binary:Version}),
--Recommends: mongodb-server
--Description: MongoDB output plugin for rsyslog
-- This plugin allows rsyslog to write syslog messages to MongoDB, a
-- scalable, high-performance, open source NoSQL database.
--
- Package: rsyslog-elasticsearch
- Architecture: any
- Depends: ${shlibs:Depends},
-@@ -129,16 +119,6 @@
+--- a/debian/control
++++ b/debian/control
+@@ -129,16 +129,6 @@
   distributed, multitenant-capable full-text search engine with a RESTful web
   interface and schema-free JSON documents.
  
@@ -35,7 +18,7 @@ diff -ruN a/debian/control b/debian/control
  Package: rsyslog-gssapi
  Architecture: any
  Depends: ${shlibs:Depends},
-@@ -173,25 +153,6 @@
+@@ -173,25 +163,6 @@
   using the DTLS protocol. This enables secure message exchange as specified in
   RFC 6012.
  
@@ -61,19 +44,10 @@ diff -ruN a/debian/control b/debian/control
  Package: rsyslog-hiredis
  Architecture: any
  Depends: ${shlibs:Depends},
-@@ -201,24 +162,6 @@
-  These plugins allow rsyslog to write syslog messages to Redis and read entries
-  from it. Redis is a key-value database with optional persistency.
+@@ -210,15 +181,6 @@
+  This plugin allows rsyslog to send syslog messages via SNMPv1 and SNMPv2c
+  traps. By default, SNMPv2c is preferred.
  
--Package: rsyslog-snmp
--Architecture: any
--Depends: ${shlibs:Depends},
--         ${misc:Depends},
--         rsyslog (= ${binary:Version})
--Description: SNMP protocol support for rsyslog
-- This plugin allows rsyslog to send syslog messages via SNMPv1 and SNMPv2c
-- traps. By default, SNMPv2c is preferred.
--
 -Package: rsyslog-kubernetes
 -Architecture: any
 -Depends: ${shlibs:Depends},
@@ -86,15 +60,9 @@ diff -ruN a/debian/control b/debian/control
  Package: rsyslog-docker
  Architecture: any
  Depends: ${shlibs:Depends},
-diff -ruN a/debian/rsyslog-czmq.install b/debian/rsyslog-czmq.install
---- a/debian/rsyslog-czmq.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-czmq.install	1970-01-01 00:00:00.000000000 +0000
-@@ -1,2 +0,0 @@
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omczmq.so
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/imczmq.so
 diff -ruN a/debian/rsyslog-czmq.README.Debian b/debian/rsyslog-czmq.README.Debian
---- a/debian/rsyslog-czmq.README.Debian	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-czmq.README.Debian	1970-01-01 00:00:00.000000000 +0000
+--- a/debian/rsyslog-czmq.README.Debian
++++ b/debian/rsyslog-czmq.README.Debian
 @@ -1,64 +0,0 @@
 -How to use rsyslog and CZMQ
 -===========================
@@ -160,26 +128,15 @@ diff -ruN a/debian/rsyslog-czmq.README.Debian b/debian/rsyslog-czmq.README.Debia
 -servercertpath:
 -	if CURVECLIENT, the servers public cert you wish to connect to
 -	if CURVESERVER, this servers cert
-diff -ruN a/debian/rsyslog.install b/debian/rsyslog.install
---- a/debian/rsyslog.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog.install	2026-11-30 18:28:45.880710356 +0000
-@@ -22,7 +22,6 @@
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/lmzstdw.so
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmanon.so
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmexternal.so
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmnormalize.so
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmjsonparse.so
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmutf8fix.so
- usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmpstrucdata.so
-diff -ruN a/debian/rsyslog-kafka.install b/debian/rsyslog-kafka.install
---- a/debian/rsyslog-kafka.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-kafka.install	1970-01-01 00:00:00.000000000 +0000
+diff -ruN a/debian/rsyslog-czmq.install b/debian/rsyslog-czmq.install
+--- a/debian/rsyslog-czmq.install
++++ b/debian/rsyslog-czmq.install
 @@ -1,2 +0,0 @@
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/imkafka.so
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omkafka.so
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omczmq.so
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/imczmq.so
 diff -ruN a/debian/rsyslog-kafka.README.Debian b/debian/rsyslog-kafka.README.Debian
---- a/debian/rsyslog-kafka.README.Debian	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-kafka.README.Debian	1970-01-01 00:00:00.000000000 +0000
+--- a/debian/rsyslog-kafka.README.Debian
++++ b/debian/rsyslog-kafka.README.Debian
 @@ -1,26 +0,0 @@
 -How to use rsyslog and Apache Kafka
 -===================================
@@ -207,81 +164,39 @@ diff -ruN a/debian/rsyslog-kafka.README.Debian b/debian/rsyslog-kafka.README.Deb
 -The full configuration details of this module, are found in the following file
 -(which is part of the rsyslog-doc package):
 -/usr/share/doc/rsyslog-doc/html/configuration/modules/omkafka.html
+diff -ruN a/debian/rsyslog-kafka.install b/debian/rsyslog-kafka.install
+--- a/debian/rsyslog-kafka.install
++++ b/debian/rsyslog-kafka.install
+@@ -1,2 +0,0 @@
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/imkafka.so
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omkafka.so
 diff -ruN a/debian/rsyslog-kubernetes.install b/debian/rsyslog-kubernetes.install
---- a/debian/rsyslog-kubernetes.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-kubernetes.install	1970-01-01 00:00:00.000000000 +0000
+--- a/debian/rsyslog-kubernetes.install
++++ b/debian/rsyslog-kubernetes.install
 @@ -1 +0,0 @@
 -usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmkubernetes.so
-diff -ruN a/debian/rsyslog-mongodb.install b/debian/rsyslog-mongodb.install
---- a/debian/rsyslog-mongodb.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-mongodb.install	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/ommongodb.so
-diff -ruN a/debian/rsyslog-mongodb.README.Debian b/debian/rsyslog-mongodb.README.Debian
---- a/debian/rsyslog-mongodb.README.Debian	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-mongodb.README.Debian	1970-01-01 00:00:00.000000000 +0000
-@@ -1,41 +0,0 @@
--How to use rsyslog and MongoDB
--==============================
--
--rsyslog since version 6.1.3 is capable of using an output module called
--“ommongodb” to write log messages to mongodb. To achieve this, make
--sure the following packages are installed:
--
-- mongodb-server
-- mongodb-clients
--
--After this, you need to make some adjustments to rsyslog.conf or better
--use a separate config file like /etc/rsyslog.d/mongodb.conf which will
--be included by the main config file.
--You need to load the module of course and configure an action:
--
-- module (load="ommongodb")
-- *.* action(type="ommongodb" server="127.0.0.1")
--
--In this case we send everything to the local MongoDB server. With the
--default settings, this should work directly. No username or password is
--needed if it isn’t configured in MongoDB. And the “db” and “collection”
--will automatically be created. The default database that rsyslog will
--use is “syslog” and the default name for the collection is “log“. These
--can be changed by various parameters, like:
--
-- *.* action(type="ommongodb" db="..." collection="..." template="...")
--
--To review what is written to the database, simply open a command line
--and enter “mongo“. This is to open the MongoDB Shell. You now need to
--change the database that is used with
--
-- use syslog
--
--That way all further commands will be used on the database that rsyslog
--uses. Next we let the shell show us the entries:
--
-- db.log.find()
--
--Please make sure to use the exact command. Of course there are a lot of
--other commands that you may find useful. Or information on how to secure
--the database. Please refer to the MongoDB documentation for that.
 diff -ruN a/debian/rsyslog-relp.install b/debian/rsyslog-relp.install
---- a/debian/rsyslog-relp.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-relp.install	1970-01-01 00:00:00.000000000 +0000
+--- a/debian/rsyslog-relp.install
++++ b/debian/rsyslog-relp.install
 @@ -1,2 +0,0 @@
 -usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/imrelp.so
 -usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omrelp.so
-diff -ruN a/debian/rsyslog-snmp.install b/debian/rsyslog-snmp.install
---- a/debian/rsyslog-snmp.install	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rsyslog-snmp.install	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/omsnmp.so
+diff -ruN a/debian/rsyslog.install b/debian/rsyslog.install
+--- a/debian/rsyslog.install
++++ b/debian/rsyslog.install
+@@ -22,7 +22,6 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/lmzstdw.so
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmanon.so
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmexternal.so
+-usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmnormalize.so
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmjsonparse.so
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmutf8fix.so
+ usr/lib/${DEB_HOST_MULTIARCH}/rsyslog/mmpstrucdata.so
 diff -ruN a/debian/rules b/debian/rules
---- a/debian/rules	2026-09-06 06:18:19.000000000 +0000
-+++ b/debian/rules	2026-11-30 18:28:45.878710372 +0000
-@@ -23,11 +23,11 @@
- 		$(confflags) \
- 		--enable-mysql \
- 		--enable-pgsql \
--		--enable-ommongodb \
-+		--disable-ommongodb \
+--- a/debian/rules
++++ b/debian/rules
+@@ -26,8 +26,8 @@
+ 		--enable-ommongodb \
  		--enable-elasticsearch \
  		--enable-clickhouse \
 -		--enable-imkafka \
@@ -296,9 +211,8 @@ diff -ruN a/debian/rules b/debian/rules
  		--enable-gnutls \
  		--enable-openssl \
 -		--enable-relp \
--		--enable-snmp \
 +		--disable-relp \
-+		--disable-snmp \
+ 		--enable-snmp \
  		--enable-pmaixforwardedfrom \
  		--enable-pmciscoios \
  		--enable-pmcisconames \
