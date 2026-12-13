@@ -1,7 +1,7 @@
 Source: libglvnd
 Applies-To: 1.7.0-1
 Kind: build-profile
-Status: active (bootstrap)
+Status: tests restored 2026-12-13
 
 # libglvnd
 
@@ -16,3 +16,8 @@ build dependency `nocheck` removes, and the packages are the same.
 
 **Restore** once xorg-server (`xvfb`) is in the archive: remove `build-profiles`, bump `rebuild` (same-version
 rebuild, `+0yohaneN`), and rebuild with the tests.
+
+## Tests restored (2026-12-13)
+
+xvfb is in the archive now, so `build-profiles` (`nocheck`) is removed and the package builds with its tests again.
+Same-version rebuild: `rebuild` 2, so `+0yohane2`, which sorts above the `+0yohane1` built without tests.

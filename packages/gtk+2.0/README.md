@@ -1,7 +1,7 @@
 Source: gtk+2.0
 Applies-To: 2.24.33-7
 Kind: build-profile
-Status: active (bootstrap); drop-build-deps docbook-utils
+Status: tests restored 2026-12-13; still patched (revision 3)
 
 # gtk+2.0
 
@@ -43,3 +43,9 @@ doesn't ship.
 
 **Version.** The source changed, so `revision` is 2: `2.24.33-7+1yohane2`. Checked with `dpkg --compare-versions`:
 above `+1yohane1`, below `2.24.33-8`, `2.24.33-7.1` and `2.24.33-7+deb13u1`. `+1yohane1` was never published.
+
+## Tests restored (2026-12-13)
+
+`xvfb` is in the archive now, so `build-profiles` (`nocheck`) is removed and the package builds with its tests again.
+The source is still patched (see above), and changed, so `revision` is 3: `+1yohane3`, checked with
+`dpkg --compare-versions`.

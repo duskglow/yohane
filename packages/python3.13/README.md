@@ -1,7 +1,7 @@
 Source: python3.13
 Applies-To: excalibur
 Kind: bootstrap (profile active, tk patch planned); build-fix 0001 dropped
-Status: profile active; tkinter restored 2026-12-13; xvfb/locales-all trims + test patch active
+Status: profile active (nobluetooth); locales-all trim active; xvfb tests restored 2026-12-13
 
 # python3.13
 
@@ -56,3 +56,10 @@ for the tests only: `xvfb` (waits on mesa) and `locales-all`, with the patch tha
 
 **Version.** Still patched, so `3.13.5-2+deb13u5+1yohane1`, which sorts above the `3.13.5-2+deb13u5yohane1` it shipped
 as and below Debian's next `+deb13u6` (checked with `dpkg --compare-versions`).
+
+## X server tests restored (2026-12-13)
+
+`xvfb` is in the archive now, so it's removed from `drop-build-deps` and `0001-tests-without-xvfb.patch` goes: the
+tkinter and IDLE tests run with an X server again. `locales-all` stays dropped: it comes from glibc, and libniji
+provides locales its own way. Still patched (the trim), so `revision` 2: `3.13.5-2+deb13u5+1yohane2`, checked with
+`dpkg --compare-versions`.
