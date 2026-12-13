@@ -1,7 +1,7 @@
 Description: debian/rules: leave out lv-tool (the SDL demo)
  lv-tool-0.4 is a stand-alone visualisation demo that needs SDL 1.2, which
  Yohane doesn't build yet. The libraries don't use SDL; dh -N leaves the
- package out, and --disable-lv-tool stops configure requiring SDL.
+ package out; --disable-lv-tool --disable-examples stop configure requiring SDL.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 --- a/debian/rules
@@ -15,7 +15,7 @@ Forwarded: not-needed
  
  override_dh_auto_configure:
 -	dh_auto_configure -- --enable-static
-+	dh_auto_configure -- --enable-static --disable-lv-tool
++	dh_auto_configure -- --enable-static --disable-lv-tool --disable-examples
  
  override_dh_installdocs:
  	dh_installdocs -A AUTHORS NEWS README TODO

@@ -2,24 +2,25 @@ Description: debian/rules: no Qt GUIs; doxygen HTML only without nodoc
  Yohane doesn't build Qt 5 yet, so qv4l2 and qvidcap (the Qt test GUIs, each in
  its own package) are turned off and left out with -N, the way Debian already
  leaves out qvidcap on armel/armhf. The doxygen HTML (libdvbv5-doc,
- Architecture: all) is built only without nodoc, so graphviz isn't needed.
+ Architecture: all) is turned off under nodoc (-Ddoxygen-doc=disabled), so
+ graphviz isn't needed.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 --- a/debian/rules
 +++ b/debian/rules
-@@ -5,7 +5,10 @@
- export DEB_BUILD_MAINT_OPTIONS = hardening=+bindnow
+@@ -6,6 +6,11 @@
  
  CONFIGURE_FLAGS += -Ddefault_library=both
--CONFIGURE_FLAGS += -Ddoxygen-html=true
-+CONFIGURE_FLAGS += -Ddoxygen-html=$(if $(filter nodoc,$(DEB_BUILD_OPTIONS)),false,true)
-+# Yohane: no Qt 5 yet, so no Qt GUIs (qv4l2, qvidcap); see packages/v4l-utils
+ CONFIGURE_FLAGS += -Ddoxygen-html=true
++# Yohane: no doxygen documentation under nodoc (it needs graphviz), and no Qt 5 yet, so no Qt GUIs
++# (qv4l2, qvidcap); see packages/v4l-utils
++CONFIGURE_FLAGS += $(if $(filter nodoc,$(DEB_BUILD_OPTIONS)),-Ddoxygen-doc=disabled)
 +CONFIGURE_FLAGS += -Dqv4l2=disabled -Dqvidcap=disabled
 +BUILD_PACKAGES += -Nqv4l2 -Nqvidcap
  CONFIGURE_FLAGS += -Dgconv=disabled
  CONFIGURE_FLAGS += -Dv4l2-compliance-32=false
  CONFIGURE_FLAGS += -Dv4l2-ctl-32=false
-@@ -15,7 +18,7 @@
+@@ -15,7 +20,7 @@
  gles2_architectures := armel armhf
  ifeq ($(DEB_HOST_ARCH),$(findstring $(DEB_HOST_ARCH), $(gles2_architectures)))
  CONFIGURE_FLAGS += -Dqvidcap=disabled
