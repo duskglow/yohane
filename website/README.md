@@ -15,3 +15,16 @@ The page follows the reader's light or dark setting and works at phone width.
 
 `mascot.webp` is Yohane Linux's mascot, a penguin idol. It is a transparent WebP (1493×1999), shown on the page at
 up to 380 px wide.
+
+## Release notes and their archive
+
+`notes.html` holds the five newest release sections. Older ones each have their own page in `notes/`, for example
+`notes/alpha1.html`, with the site's header and footer and the full contents list. Every page links to every release.
+
+After adding a section to `notes.html` (newest first, with its line in the contents list), run:
+
+    python3 -I tools/notes-archive.py website
+
+It moves any section past the fifth into `notes/`, rewrites links between sections (and `notes.html#...` links in the
+other pages) to wherever their target now lives, and keeps old `notes.html#<id>` bookmarks working with a small inline
+redirect. Running it again changes nothing. Publishing copies the `notes/` directory along with the other files.

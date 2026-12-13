@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Alpha 1</title>
+<meta name="description" content="Archived Yohane Linux release notes: Alpha 1.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>.</p>
+    <nav class="toc">
+      <a href="../notes.html#archive-2026-12-13b">Archive update &middot; features back</a>
+      <a href="../notes.html#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
+      <a href="../notes.html#archive-2026-12-12b">Archive update &middot; printing</a>
+      <a href="../notes.html#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
+      <a href="../notes.html#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
+      <a href="archive-2026-12-11b.html">Archive update &middot; services, Docker cgroups</a>
+      <a href="archive-2026-12-11.html">Archive update &middot; Docker</a>
+      <a href="archive-2026-12-10.html">Archive update &middot; libniji 2026-12-09.2</a>
+      <a href="archive-2026-12-09b.html">Archive update &middot; cgroups, NFS, Go</a>
+      <a href="archive-2026-12-09.html">Archive update &middot; 9 December 2026</a>
+      <a href="alpha2.1.html">Alpha 2.1 &middot; 8 December 2026</a>
+      <a href="security-2026-12-08.html">Security update &middot; OpenSSL 3.5.10</a>
+      <a href="alpha2.html">Alpha 2 &middot; 8 December 2026</a>
+      <a href="archive-2026-12-08b.html">Archive update &middot; libniji 2026-12-08.1</a>
+      <a href="archive-2026-12-08.html">Archive update &middot; 8 December 2026</a>
+      <a href="archive-2026-12-06.html">Archive update &middot; 6 December 2026</a>
+      <a href="alpha1.1.html">Alpha 1.1 &middot; 3 December 2026</a>
+      <a href="#alpha1">Alpha 1 &middot; 1 December 2026</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="alpha1" class="release">
+    <h2>Alpha 1</h2>
+    <p class="when">1 December 2026 &middot; suite <code>snowhalation</code> &middot;
+      libniji <code>snapshot-2026-12-01.1</code></p>
+
+    <p class="lead">The first public release: Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; rebuilt from source with
+      libniji, a clean-room C library binary-compatible with glibc 2.39, in place of the GNU C library.</p>
+
+    <h3>What's in it</h3>
+    <ul>
+      <li>About 450 source packages and more than 1,800 binary packages: the base system, its build tools (gcc 14,
+        binutils, Perl, Python 3.13) and everyday utilities such as sudo, rsync, tmux, screen, htop and strace. All
+        compiled on libniji; nothing links the GNU C library.</li>
+      <li>Built twice from source, the second time entirely on the first build's own output, with the same
+        result, so the system doesn't depend on whatever it was first built with.</li>
+      <li>sysvinit, apt and dpkg, as in Devuan. Linux 6.12 from Devuan.</li>
+      <li>OpenSSH with its sandbox fully on, and dhcpcd for the network.</li>
+      <li>A package archive at <code>apt.yohanelinux.com</code>, signed, with the source of every package except
+        libniji beside the binaries.</li>
+      <li>A UEFI disk image: on first boot it grows to fill its disk, makes its ssh host keys, and asks for a new
+        root password.</li>
+    </ul>
+<pre><code>https://apt.yohanelinux.com/images/yohane-0-alpha1-amd64.img.xz
+sha256  7dcba9f7c7b9371fcae5abe723f88e5d308e7e30dfb5919265fb23ae45141600</code></pre>
+
+    <h3>Known limitations</h3>
+    <div class="alpha">
+      <ul>
+        <li>A small server system: no desktop, and only a few hundred source packages.</li>
+        <li>No installer; the disk image is the way in.</li>
+        <li>UEFI only, and Secure Boot must be turned off.</li>
+        <li>Many base tools have no manual pages yet: the bootstrap built them without documentation.</li>
+        <li>Security fixes from Debian and Devuan aren't followed automatically yet, so don't expose it to anything
+          you don't trust.</li>
+        <li>libniji wasn't yet packaged in the archive, so the system couldn't be rebuilt entirely from the
+          archive's own sources. Fixed in alpha 1.1.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

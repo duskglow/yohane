@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Alpha 1.1</title>
+<meta name="description" content="Archived Yohane Linux release notes: Alpha 1.1.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>.</p>
+    <nav class="toc">
+      <a href="../notes.html#archive-2026-12-13b">Archive update &middot; features back</a>
+      <a href="../notes.html#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
+      <a href="../notes.html#archive-2026-12-12b">Archive update &middot; printing</a>
+      <a href="../notes.html#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
+      <a href="../notes.html#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
+      <a href="archive-2026-12-11b.html">Archive update &middot; services, Docker cgroups</a>
+      <a href="archive-2026-12-11.html">Archive update &middot; Docker</a>
+      <a href="archive-2026-12-10.html">Archive update &middot; libniji 2026-12-09.2</a>
+      <a href="archive-2026-12-09b.html">Archive update &middot; cgroups, NFS, Go</a>
+      <a href="archive-2026-12-09.html">Archive update &middot; 9 December 2026</a>
+      <a href="alpha2.1.html">Alpha 2.1 &middot; 8 December 2026</a>
+      <a href="security-2026-12-08.html">Security update &middot; OpenSSL 3.5.10</a>
+      <a href="alpha2.html">Alpha 2 &middot; 8 December 2026</a>
+      <a href="archive-2026-12-08b.html">Archive update &middot; libniji 2026-12-08.1</a>
+      <a href="archive-2026-12-08.html">Archive update &middot; 8 December 2026</a>
+      <a href="archive-2026-12-06.html">Archive update &middot; 6 December 2026</a>
+      <a href="#alpha1.1">Alpha 1.1 &middot; 3 December 2026</a>
+      <a href="alpha1.html">Alpha 1 &middot; 1 December 2026</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="alpha1.1" class="release">
+    <h2>Alpha 1.1</h2>
+    <p class="when">3 December 2026 &middot; suite <code>snowhalation</code> &middot;
+      libniji <code>snapshot-2026-12-03.2</code></p>
+
+    <p class="lead">Alpha 1.1 is alpha 1 with what has been built since. The big change is underneath: Yohane now
+      builds libniji itself, from libniji's own source package, like every other package in the distribution, and
+      ships that source in the archive. With it, the whole system can be rebuilt from the archive's own sources.</p>
+
+    <h3>libniji, built by Yohane</h3>
+    <ul>
+      <li>The C library packages (<code>libc6</code>, <code>libc6-dev</code>, <code>libc6-dbg</code>,
+        <code>libc-bin</code>, <code>libc-dev-bin</code>) are Yohane's build of libniji's source package
+        <code>niji 2.39+niji20261203.2-1</code>, version <code>2.39+niji20261203.2-1+0yohane1</code>. Alpha 1 shipped
+        libniji's own build of <code>snapshot-2026-12-01.1</code>.</li>
+      <li><code>locales</code> and <code>libc-l10n</code> hold only data, so they keep the source version, as in
+        Debian.</li>
+      <li>The <code>niji</code> source package is in the archive beside the binaries
+        (<code>apt-get source niji</code>).</li>
+      <li>libniji's maintainers checked Yohane's build of their source package against their own: programs behave
+        the same. (They checked <code>snapshot-2026-12-02.2</code>; the two snapshots since change only how the
+        packages are built.)</li>
+    </ul>
+
+    <h3>libniji changes since alpha 1</h3>
+    <ul>
+      <li><strong>dhcpcd's control commands work.</strong> <code>accept()</code> now issues the
+        <code>accept</code> system call. It used to issue <code>accept4</code>, which dhcpcd's sandboxed
+        control-socket helper doesn't allow, so commands like <code>dhcpcd -n</code> and <code>dhcpcd -U</code>
+        failed with &ldquo;Connection reset by peer&rdquo;.</li>
+      <li><strong>Older programs load.</strong> <code>exp2</code>, <code>expf</code>, <code>exp2f</code>,
+        <code>logf</code>, <code>log2f</code>, <code>powf</code> and <code>pthread_getattr_np</code> also have their
+        oldest symbol versions, so programs linked against much older C libraries run. Rust's own release binaries
+        are one example.</li>
+      <li><code>sysinfo(NULL)</code> and <code>mq_open</code> now pass their arguments to the kernel as given. Programs
+        see no difference; traces match stock systems.</li>
+      <li>The source package builds with Debian's toolchain and as a binary-only rebuild, which is how Yohane builds
+        every package.</li>
+    </ul>
+    <p>Each step is described in libniji's own notes, from
+      <a href="https://github.com/duskglow/libniji/releases/tag/snapshot-2026-12-01.2">snapshot-2026-12-01.2</a> to
+      <a href="https://github.com/duskglow/libniji/releases/tag/snapshot-2026-12-03.2">snapshot-2026-12-03.2</a>.</p>
+
+    <h3>Rust 1.95</h3>
+    <ul>
+      <li>libniji's source package needs Rust 1.95, newer than Devuan's 1.85, so the Rust toolchain
+        (<code>rustc</code>, <code>cargo</code>, <code>rust-clippy</code>, <code>rustfmt</code>,
+        <code>rust-analyzer</code>, <code>rust-src</code> and the rest) is now Debian's 1.95.0, built with LLVM 21.</li>
+      <li>It was bootstrapped from source the way Debian brings up a new architecture: once from an upstream
+        Rust 1.94 compiler used only as a seed, then rebuilt with itself. The seed isn't shipped.</li>
+      <li>New: <code>libstd-rust-dev-bpf</code>, the standard library for the BPF target.</li>
+      <li>Not yet: <code>libstd-rust-dev-wasm32</code>, the WebAssembly target. It needs a newer
+        <code>wasi-libc</code> and more of LLVM 21, and is planned for the next update.</li>
+    </ul>
+
+    <h3>The rest of Devuan's base system</h3>
+    <p>The archive now has every package Devuan marks <em>required</em>, and all its <em>important</em> and
+      <em>standard</em> ones that make sense for Yohane. New in the archive: <code>debconf-i18n</code>,
+      <code>linux-sysctl-defaults</code>, <code>krb5-locales</code>, <code>manpages</code> (the system-call and C
+      library manual sections), and <code>apt-listchanges</code> with <code>python3-debconf</code>. They arrived after
+      the alpha 1.1 image was made, so install them with apt:</p>
+<pre><code>apt install debconf-i18n linux-sysctl-defaults krb5-locales manpages apt-listchanges</code></pre>
+    <p>Four are left out on purpose: <code>reportbug</code> files bugs with Debian and Devuan, the wrong place for
+      Yohane's builds (report them <a href="https://github.com/duskglow/yohane/issues">here</a> instead);
+      <code>devuan-keyring</code>, because Yohane signs its archive with its own key; and <code>debian-faq</code> and
+      <code>doc-debian</code>, which describe Debian.</p>
+
+    <h3>The image</h3>
+    <p>A new disk image is built from the updated archive. It works the same way as alpha 1's: it grows to fill its
+      disk, makes its own ssh host keys, and asks for a new root password on first login. See the
+      <a href="../install.html">installation guide</a>.</p>
+<pre><code>https://apt.yohanelinux.com/images/alpha1.1/yohane-0-alpha1.1-amd64.img.xz
+sha256  bb3fd3b68bb7852eaaf4bedfd4c0ffef19ace7d78930a91a52ce84ec59050034</code></pre>
+
+    <h3>Upgrading from alpha 1</h3>
+    <p>An installed alpha 1 system upgrades in place. The C library is replaced while the system runs, and we
+      tested that:</p>
+<pre><code>apt update
+apt upgrade</code></pre>
+
+    <h3>Known issues</h3>
+    <div class="alpha">
+      <ul>
+        <li>While packages install, <code>ldconfig</code> prints messages such as &ldquo;Path given more than
+          once&rdquo; and &ldquo;is the dynamic linker, ignoring&rdquo;. They are harmless: the library cache is
+          built correctly. libniji's <code>ldconfig</code> prints notes that glibc's keeps for verbose mode, and a
+          fix is on its way.</li>
+        <li>debconf warns that it can't use its Readline frontend and falls back to plain prompts. The image has no
+          Perl readline module yet. Also harmless, and planned for the next update.</li>
+        <li><code>/etc/os-release</code> still says &ldquo;0 alpha 1&rdquo;. It describes the
+          <code>snowhalation</code> suite, which alpha 1.1 shares.</li>
+        <li>Everything listed for alpha 1 below still applies.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

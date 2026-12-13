@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Archive update: libniji 2026-12-08.1</title>
+<meta name="description" content="Archived Yohane Linux release notes: Archive update: libniji 2026-12-08.1.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>.</p>
+    <nav class="toc">
+      <a href="../notes.html#archive-2026-12-13b">Archive update &middot; features back</a>
+      <a href="../notes.html#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
+      <a href="../notes.html#archive-2026-12-12b">Archive update &middot; printing</a>
+      <a href="../notes.html#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
+      <a href="../notes.html#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
+      <a href="archive-2026-12-11b.html">Archive update &middot; services, Docker cgroups</a>
+      <a href="archive-2026-12-11.html">Archive update &middot; Docker</a>
+      <a href="archive-2026-12-10.html">Archive update &middot; libniji 2026-12-09.2</a>
+      <a href="archive-2026-12-09b.html">Archive update &middot; cgroups, NFS, Go</a>
+      <a href="archive-2026-12-09.html">Archive update &middot; 9 December 2026</a>
+      <a href="alpha2.1.html">Alpha 2.1 &middot; 8 December 2026</a>
+      <a href="security-2026-12-08.html">Security update &middot; OpenSSL 3.5.10</a>
+      <a href="alpha2.html">Alpha 2 &middot; 8 December 2026</a>
+      <a href="#archive-2026-12-08b">Archive update &middot; libniji 2026-12-08.1</a>
+      <a href="archive-2026-12-08.html">Archive update &middot; 8 December 2026</a>
+      <a href="archive-2026-12-06.html">Archive update &middot; 6 December 2026</a>
+      <a href="alpha1.1.html">Alpha 1.1 &middot; 3 December 2026</a>
+      <a href="alpha1.html">Alpha 1 &middot; 1 December 2026</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-08b" class="release">
+    <h2>Archive update: libniji 2026-12-08.1</h2>
+    <p class="when">8 December 2026, later the same day &middot; suite <code>snowhalation</code> &middot; no new image</p>
+
+    <p class="lead">A new libniji, and most of what was waiting for it. libniji's maintainers fixed the five
+      differences the last two batches found. Yohane built the new libniji from its source package, and with it
+      the packages that couldn't build or run before. Each was tested in a virtual machine upgraded from alpha 1.1.</p>
+<pre><code>apt update
+apt full-upgrade
+apt install chrony btrfs-progs xfsprogs</code></pre>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Time:</strong> <code>chrony</code>, running inside its usual system-call filter. libniji no longer
+        makes a call the filter forbids when it starts a thread.</li>
+      <li><strong>Filesystems:</strong> <code>btrfs-progs</code> and <code>xfsprogs</code>. Filesystems are made,
+        checked and mounted in the tests.</li>
+      <li><strong>C++:</strong> the Boost 1.83 libraries and their headers, and with them <code>galera-4</code>, the
+        cluster library for MariaDB.</li>
+    </ul>
+
+    <h3>Built differently from Debian</h3>
+    <ul>
+      <li>Boost is built without its MPI parts (<code>libboost-mpi*</code>, <code>libboost-graph-parallel*</code>),
+        because Yohane has no MPI implementation yet. <code>libboost-all-dev</code> is left out for the same reason;
+        <code>libboost1.83-all-dev</code> is there and lists everything else.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>The libc upgrade no longer prints <code>ldconfig</code>'s diagnostics for every library directory.</li>
+    </ul>
+
+    <h3>Known issue</h3>
+    <ul>
+      <li>For the same seed, <code>rand()</code> and <code>random()</code> give a different sequence of numbers than
+        on other distributions. Programs that only need random-looking numbers are unaffected. A program or test
+        that expects particular numbers from a fixed seed will see different ones; galera-4's own test suite is one.
+        This is deliberate: libniji has its own generators, and C and POSIX promise only that a seed repeats its
+        sequence, not any particular numbers. <code>rand_r()</code> and the <code>drand48()</code> family give the
+        same numbers as elsewhere.</li>
+    </ul>
+
+    <h3>Still waiting</h3>
+    <p>NFS (<code>nfs-common</code>, <code>nfs-kernel-server</code>) waits for one more libniji header fix, found by
+      this build. <code>nginx-extras</code> still needs its third-party modules. Next: alpha 2, with an installer ISO.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

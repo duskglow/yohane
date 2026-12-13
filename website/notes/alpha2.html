@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Alpha 2</title>
+<meta name="description" content="Archived Yohane Linux release notes: Alpha 2.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>.</p>
+    <nav class="toc">
+      <a href="../notes.html#archive-2026-12-13b">Archive update &middot; features back</a>
+      <a href="../notes.html#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
+      <a href="../notes.html#archive-2026-12-12b">Archive update &middot; printing</a>
+      <a href="../notes.html#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
+      <a href="../notes.html#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
+      <a href="archive-2026-12-11b.html">Archive update &middot; services, Docker cgroups</a>
+      <a href="archive-2026-12-11.html">Archive update &middot; Docker</a>
+      <a href="archive-2026-12-10.html">Archive update &middot; libniji 2026-12-09.2</a>
+      <a href="archive-2026-12-09b.html">Archive update &middot; cgroups, NFS, Go</a>
+      <a href="archive-2026-12-09.html">Archive update &middot; 9 December 2026</a>
+      <a href="alpha2.1.html">Alpha 2.1 &middot; 8 December 2026</a>
+      <a href="security-2026-12-08.html">Security update &middot; OpenSSL 3.5.10</a>
+      <a href="#alpha2">Alpha 2 &middot; 8 December 2026</a>
+      <a href="archive-2026-12-08b.html">Archive update &middot; libniji 2026-12-08.1</a>
+      <a href="archive-2026-12-08.html">Archive update &middot; 8 December 2026</a>
+      <a href="archive-2026-12-06.html">Archive update &middot; 6 December 2026</a>
+      <a href="alpha1.1.html">Alpha 1.1 &middot; 3 December 2026</a>
+      <a href="alpha1.html">Alpha 1 &middot; 1 December 2026</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="alpha2" class="release">
+    <h2>Alpha 2</h2>
+    <p class="when">8 December 2026 &middot; suite <code>snowhalation</code> &middot; installer ISO and disk image in
+      <a href="https://apt.yohanelinux.com/images/alpha2/">images/alpha2/</a></p>
+
+    <p class="lead">Yohane now has an installer. Alpha 2 is a UEFI installer ISO and a fresh disk image, both made
+      from today's archive: libniji 2026-12-08.1, Linux 6.12.121, and everything added since alpha 1.1. See the
+      <a href="../install.html">installation guide</a>.</p>
+
+    <h3>The installer</h3>
+    <ul>
+      <li>The ISO boots a live Yohane system. Log in as <code>root</code> (no password) on the screen or the serial
+        console, and the installer starts.</li>
+      <li>It asks for the disk, a hostname, the time zone, DHCP or a static address, a root password, and optionally
+        a user who can use <code>sudo</code>. It then erases the disk, makes a 256&nbsp;MiB EFI system partition and
+        an ext4 root, copies the system in, and installs GRUB with an EFI boot entry.</li>
+      <li>The installed system gets its own ssh host keys and machine ID. The live system's parts are removed.</li>
+      <li>It's deliberately small: whole disks only, no partitioning, encryption or RAID. Debian's own installer,
+        rebuilt on libniji, comes later.</li>
+    </ul>
+
+    <h3>New in the image</h3>
+    <ul>
+      <li><code>en_US.UTF-8</code> is generated, so programs started from an ssh session set to American English no
+        longer warn about the locale (and valkey starts).</li>
+      <li>debconf's readline front end (<code>libterm-readline-gnu-perl</code>).</li>
+      <li>Linux 6.12.121, Debian's security update of the 6.12 kernel.</li>
+      <li>The system names itself &ldquo;Yohane Linux 0 alpha 2&rdquo; in <code>/etc/os-release</code> and at the
+        login prompt.</li>
+    </ul>
+
+    <h3>Upgrading from alpha 1 or 1.1</h3>
+    <p>There's no need to reinstall. An upgrade brings the same packages, the new kernel included:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <p>Reboot afterwards to run the new kernel.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
