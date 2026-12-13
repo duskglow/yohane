@@ -1,7 +1,7 @@
 Source: mesa
 Applies-To: 25.0.7-2+deb13u1
 Kind: build-profile
-Status: active (bootstrap); held for libniji#33
+Status: active (bootstrap); held for libniji#35
 
 # mesa
 
@@ -27,3 +27,11 @@ compile fails with `'MAP_ANONYMOUS' undeclared`. With glibc the same file compil
 ([libniji#33](https://github.com/duskglow/libniji/issues/33)), not mesa's. Held until libniji fixes it (batch rule:
 hold what libniji blocks, don't work around it). libva, libepoxy, x11-utils, xorg-server and the rest of the X and
 Wayland stack wait on mesa.
+
+## Held for libniji#35 (#33 fixed in snapshot 2026-12-12.3)
+
+With #33 fixed, the build gets most of the way and stops in the Rust OpenCL frontend (rusticl). It generates its
+libc bindings with bindgen, and libniji declares `malloc` and friends with `long unsigned int` instead of `size_t`,
+so bindgen emits `c_ulong` (`u64`), and `malloc(bin.len())` (a `usize`) doesn't compile. This is a libniji bug
+([libniji#35](https://github.com/duskglow/libniji/issues/35)), not mesa's. Building mesa without rusticl would only
+work around it, so mesa stays held (batch rule).
