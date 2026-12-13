@@ -1,7 +1,7 @@
 Source: scipy
 Applies-To: 1.15.3-1
 Kind: hold
-Status: held for libniji#34 (not in the release)
+Status: released 2026-12-13 (libniji#34 fixed in 2026-12-13.1); rebuild 2
 
 # scipy
 
@@ -20,3 +20,10 @@ excludes `python3-scipy`, so it doesn't ship (batch rule: hold what libniji bloc
 
 **Release** once a libniji snapshot fixes #34: requeue scipy (its tests must pass), then drop `python3-scipy` from
 the release's stage4 `FilterFormula`.
+
+## Released (2026-12-13)
+
+libniji fixed #34 in snapshot 2026-12-13.1. On it, scipy's whole test suite passes (73,370 passed, none failed;
+the 44 `test_sampling.py` failures are gone). The held build is already in the archive as `1.15.3-1+0yohane1`, so this
+one is a same-version rebuild (`rebuild` 2): `1.15.3-1+0yohane2`, checked with `dpkg --compare-versions`.
+`python3-scipy` is taken out of the release's exclusions when this build is published.
