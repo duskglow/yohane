@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,64 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-13c">Archive update &middot; graphics, GTK 4</a>
       <a href="#archive-2026-12-13b">Archive update &middot; features back</a>
       <a href="#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
       <a href="#archive-2026-12-12b">Archive update &middot; printing</a>
       <a href="#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
-      <a href="#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-13c" class="release">
+    <h2>Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</h2>
+    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Yohane has the base a desktop is built on: OpenGL and Vulkan drivers, the X server and GTK 4. There
+      isn't a desktop yet, but graphical programs can run. This update also brings a new libniji snapshot with
+      significant speed-ups, and scipy. Upgrade to get it:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <h3>New</h3>
+    <ul>
+      <li><strong>Graphics drivers (mesa 25.0).</strong> OpenGL, OpenGL ES, EGL and Vulkan for Intel, AMD and
+        NVIDIA (nouveau) hardware and for virtual machines, plus software rendering (llvmpipe and lavapipe) where
+        there's no GPU. VA-API video decoding comes with <code>mesa-va-drivers</code> and libva.
+        <code>libglx0</code> and <code>libegl1</code> can be installed now.</li>
+      <li><strong>The X server.</strong> Xorg, Xvfb (a virtual X server for tests and headless use) and Xwayland, with
+        libepoxy and the X utilities.</li>
+      <li><strong>GTK 4</strong>, with GStreamer and its base plugins, colord, SANE scanner support and the
+        codecs they use (Ogg, Vorbis, Opus, Theora). GTK 2 can be installed now too, and graphviz is back with its
+        GTK output.</li>
+      <li><strong>scipy</strong>, held back since the printing update, is in the archive: libniji fixed the bug that
+        broke its error messages (<a href="https://github.com/duskglow/libniji/issues/34">libniji#34</a>).</li>
+      <li><strong>libniji snapshot 2026-12-13.1</strong>, with significant speed-ups and more to come. Long-double
+        maths functions such as <code>powl</code> and <code>sinhl</code> are 50 to 70 times faster; parsing numbers
+        with <code>strtod</code> is up to 14 times faster; <code>scanf</code> and <code>printf</code> are faster;
+        large programs such as vim start with about a third of the work; and programs give unused memory back to the
+        system. It also fixes the header issues that held mesa
+        (<a href="https://github.com/duskglow/libniji/issues/33">libniji#33</a>,
+        <a href="https://github.com/duskglow/libniji/issues/35">libniji#35</a>).</li>
+    </ul>
+    <p>Before shipping, we checked the new libniji more thoroughly than usual, because it changes how memory is
+      allocated. A virtual machine ran our usual set of about 60 checks on the old and the new library, with the same
+      results. 33 packages that lean hard on the C library, from perl and python to git, curl and icu, were rebuilt
+      with their test suites, and all matched their published builds. Then a system upgraded to this update started
+      Xvfb, and GTK 4 drew a window with OpenGL (through EGL and mesa), with Vulkan (lavapipe) and with Cairo.
+      graphviz drew a graph, and scipy reported its errors correctly. No program crashed.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li>No desktop environment yet: that's next (Xfce). There's no window manager, so the X server is mostly
+        useful headless (Xvfb) for now.</li>
+      <li>Some packages were built without their test suites, because the tests need programs that weren't built
+        yet (Xvfb, the Weston compositor). They'll be rebuilt with their tests.</li>
+      <li>A few optional pieces still wait for their libraries: <code>colord-sensor-argyll</code> (argyll),
+        <code>mesa-opencl-icd</code> (an OpenCL loader), Intel's VA-API drivers in <code>va-driver-all</code>, and
+        the SDL demos and Qt test tools of libvisual and v4l-utils.</li>
+    </ul>
+  </section>
+
   <section id="archive-2026-12-13b" class="release">
     <h2>Archive update: features back from the bootstrap</h2>
     <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -184,51 +231,6 @@ apt install wasi-libc libclang-rt-19-dev-wasm32 libc++-19-dev-wasm32 lld-19</cod
     </ul>
   </section>
 
-  <section id="archive-2026-12-11c" class="release">
-    <h2>Archive update: Rust for WebAssembly</h2>
-    <p class="when">11 December 2026, evening &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Rust compiles to WebAssembly again: the target we left out of alpha 1 is back. Upgrade, then
-      install it:</p>
-<pre><code>apt update
-apt full-upgrade
-apt install libstd-rust-dev-wasm32</code></pre>
-    <h3>New</h3>
-    <ul>
-      <li><strong>WebAssembly targets for Rust.</strong> <code>libstd-rust-dev-wasm32</code> has Rust's standard
-        library for <code>wasm32-unknown-unknown</code> (browsers and other hosts), <code>wasm32-wasip1</code> and
-        <code>wasm32-wasip2</code> (WASI). <code>rustc --target wasm32-wasip1</code> and
-        <code>cargo build --target wasm32-wasip1</code> work. <code>wasi-libc</code>, the C library for WASI
-        programs, is in the archive too. Rust is still 1.95; the compiler package is now
-        1.95.0+dfsg1-2+1yohane1.</li>
-      <li><strong>C to WebAssembly.</strong> clang compiles C against <code>wasi-libc</code> with
-        <code>--target=wasm32-wasi</code>, once you install the compiler runtime for your clang:
-        <code>apt install wasi-libc libclang-rt-19-dev-wasm32 lld-19</code> for <code>clang</code>, or
-        <code>libclang-rt-21-dev-wasm32 lld-21</code> for <code>clang-21</code>. Both were in the archive already;
-        neither clang package pulls them in.</li>
-      <li><strong>Five packages rebuilt with it.</strong> Rust programs carry their own copy of Rust's standard
-        library, so the packages built with Rust were rebuilt with the new compiler: <code>python3-bcrypt</code>,
-        <code>python3-cryptography</code>, <code>python3-rpds-py</code>, <code>python3-maturin</code> and
-        <code>sq</code>. Nothing changes in how they work.</li>
-    </ul>
-    <h3>Not yet</h3>
-    <ul>
-      <li><strong>C++, and C for the newer target names.</strong> C++ needs LLVM's libc++ for WebAssembly, and
-        <code>--target=wasm32-wasip1</code>, <code>wasm32-wasip2</code> and <code>wasm32-unknown-unknown</code> stop
-        at the link (<code>cannot open .../wasm32-unknown-wasip1/libclang_rt.builtins.a</code>), which a Rust crate
-        that compiles C code also hits. We built LLVM without its WebAssembly parts before <code>wasi-libc</code>
-        existed here; LLVM 19 and 21 are being rebuilt with them, and with the runtime where clang looks for the
-        newer names. They come in a later update.</li>
-      <li><strong>No WebAssembly runtime.</strong> Yohane has no <code>wasmtime</code> or <code>nodejs</code> yet,
-        so you can build WebAssembly here but have to run it somewhere else.</li>
-    </ul>
-    <p>Tested in a virtual machine: a system upgraded from the archive built a Rust program for all three targets
-      and a new Cargo project for <code>wasm32-wasip1</code>, and each produced a WebAssembly module, as did a C program built with
-      <code>clang</code> and with <code>clang-21</code> for <code>wasm32-wasi</code>. We couldn't run them, for the
-      reason above. The five rebuilt packages were checked too: bcrypt hashed and verified a
-      password, <code>cryptography</code> encrypted, decrypted, signed and verified, <code>rpds</code> built its
-      maps and lists, and <code>sq</code> generated a key and signed a file.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -236,6 +238,7 @@ apt install libstd-rust-dev-wasm32</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">11 December 2026</td><td><a href="notes/archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
         <tr><td class="date">11 December 2026</td><td><a href="notes/archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
         <tr><td class="date">11 December 2026</td><td><a href="notes/archive-2026-12-11.html">Archive update: Docker</a></td></tr>
         <tr><td class="date">10 December 2026</td><td><a href="notes/archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
