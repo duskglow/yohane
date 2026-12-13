@@ -43,3 +43,5 @@ are removed and apparmor builds as in Debian again. That brings back the Apache 
 
 **Version.** `4.1.0-1+0yohane1`, which sorts above the `4.1.0-1yohane1` it shipped as (checked with
 `dpkg --compare-versions`). Its `Architecture: all` packages are rebuilt at the same version.
+
+**Version, corrected (2026-12-13).** The restore above first built `4.1.0-1+0yohane1`. Its `Architecture: all` packages, built in the indep stage, carry the source version unchanged, so they came out as plain `4.1.0-1`, which sorts below the `4.1.0-1yohane1` builds that shipped, and the archive kept the old ones. `keep-plus1` (decision 43) keeps the source in the `+1` series instead: `4.1.0-1+1yohane1` for every package built from it, checked with `dpkg --compare-versions` against the shipped builds and Debian's next revision.

@@ -19,3 +19,5 @@ Status: restored 2026-12-13 (was: active)
 The build dependencies dropped in the bootstrap (`libsvn-perl`, `subversion`) are in Yohane's archive now, so `drop-build-deps` is removed and the package builds as in Debian again. That brings back `git svn` (the `git-svn` package) for working with Subversion repositories.
 
 **Version.** `1:2.47.3-0+deb13u1+0yohane1`, which sorts above the `1:2.47.3-0+deb13u1yohane1` it shipped as (checked with `dpkg --compare-versions`).
+
+**Version, corrected (2026-12-13).** The restore above first built `1:2.47.3-0+deb13u1+0yohane1`. Its `Architecture: all` packages, built in the indep stage, carry the source version unchanged, so they came out as plain `1:2.47.3-0+deb13u1`, which sorts below the `1:2.47.3-0+deb13u1yohane1` builds that shipped, and the archive kept the old ones. `keep-plus1` (decision 43) keeps the source in the `+1` series instead: `1:2.47.3-0+deb13u1+1yohane1` for every package built from it, checked with `dpkg --compare-versions` against the shipped builds and Debian's next revision.
