@@ -1,0 +1,35 @@
+Description: build with udev.pc from systemd-dev; keep the rules in /lib/udev
+ colord's meson build looks up udev.pc (dependency('udev')) to know where to
+ install its udev rules. Debian's colord build-depends on systemd-dev, which
+ ships udev.pc; the Devuan merge dropped it, and eudev ships only eudev.pc, so
+ meson stops: Dependency "udev" not found. debian/control gets systemd-dev back.
+ systemd-dev's udev.pc says /usr/lib/udev, while Devuan's colord ships the rules
+ in /lib/udev (what debian/colord.install lists), so debian/rules moves them
+ there after the install step. The package matches Devuan's layout.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -21,6 +21,7 @@
+  libsane-dev [linux-any],
+  libsqlite3-dev,
+  libudev-dev,
++ systemd-dev [linux-any],
+  meson (>= 0.52.0),
+  polkitd,
+  shared-mime-info <!nocheck>,
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -36,6 +36,10 @@
+ execute_after_dh_fixperms-arch:
+ 	chmod 644 debian/colord/usr/share/bash-completion/completions/colormgr
+ 
++execute_after_dh_auto_install-arch:
++	# Yohane: udev.pc (systemd-dev) says /usr/lib/udev; Devuan ships the rules in /lib/udev (packages/colord)
++	if [ -d debian/tmp/usr/lib/udev ]; then mkdir -p debian/tmp/lib && mv debian/tmp/usr/lib/udev debian/tmp/lib/; fi
++
+ execute_before_dh_install:
+ 	# Exclude systemd and udev related files
+ 	grep -E -v 'lib/systemd|lib/udev|lib/tmpfiles\.d' debian/colord.install > debian/colord.install.kfreebsd
