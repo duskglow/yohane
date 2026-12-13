@@ -1,7 +1,7 @@
 Source: mesa
 Applies-To: 25.0.7-2+deb13u1
 Kind: build-profile
-Status: active (bootstrap); held for libniji#35
+Status: restored 2026-12-13 (VA-API back; #33 and #35 fixed)
 
 # mesa
 
@@ -35,3 +35,10 @@ libc bindings with bindgen, and libniji declares `malloc` and friends with `long
 so bindgen emits `c_ulong` (`u64`), and `malloc(bin.len())` (a `usize`) doesn't compile. This is a libniji bug
 ([libniji#35](https://github.com/duskglow/libniji/issues/35)), not mesa's. Building mesa without rusticl would only
 work around it, so mesa stays held (batch rule).
+
+## Restored: VA-API (2026-12-13)
+
+libva is built (on snapshot 2026-12-13.1, after #35), so `build-profiles` (`pkg.mesa.nolibva`) is removed and mesa
+builds as in Debian, with its VA-API video drivers (`mesa-va-drivers`) and every video codec. Same-version rebuild:
+`rebuild` 2, so `25.0.7-2+deb13u1+0yohane2`, which sorts above the `+0yohane1` bootstrap build (checked with
+`dpkg --compare-versions`).
