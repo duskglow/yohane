@@ -1,7 +1,7 @@
 Source: python3.13
 Applies-To: excalibur
 Kind: bootstrap (profile active, tk patch planned); build-fix 0001 dropped
-Status: profile active; 0001 dropped 2026-11-22 (builds with valgrind again)
+Status: profile active; tkinter restored 2026-12-13; xvfb/locales-all trims + test patch active
 
 # python3.13
 
@@ -46,3 +46,13 @@ directly; with no display, the tkinter/IDLE tests skip themselves. Restore with 
 locales-all comes from glibc, which Yohane does not build; libniji provides no locales-all. It serves locale tests.
 
 Found by stage 2, whose build root holds only Yohane's archive (design section 4): stage 1 could still install these from Devuan.
+
+## Restored: tkinter (2026-12-13)
+
+`tk-dev` and `blt-dev` are in Yohane's archive now, so they're removed from `drop-build-deps`, and python3.13 builds
+tkinter again: `python3.13-tk` gets a working `_tkinter`, and IDLE (`idle-python3.13`, `idle`) runs. Still dropped,
+for the tests only: `xvfb` (waits on mesa) and `locales-all`, with the patch that goes with them
+(`0001-tests-without-xvfb.patch`). Bluetooth sockets stay off (`pkg.python3.13.nobluetooth`): bluez isn't built.
+
+**Version.** Still patched, so `3.13.5-2+deb13u5+1yohane1`, which sorts above the `3.13.5-2+deb13u5yohane1` it shipped
+as and below Debian's next `+deb13u6` (checked with `dpkg --compare-versions`).
