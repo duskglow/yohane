@@ -26,7 +26,7 @@ diff -ruN a/debian/rules b/debian/rules
  execute_after_dh_fixperms-arch:
  	chmod 644 debian/colord/usr/share/bash-completion/completions/colormgr
  
-+execute_after_dh_auto_install-arch:
++execute_after_dh_auto_install:
 +	# Yohane: udev.pc (systemd-dev) says /usr/lib/udev; Devuan ships the rules in /lib/udev (packages/colord)
 +	if [ -d debian/tmp/usr/lib/udev ]; then mkdir -p debian/tmp/lib && mv debian/tmp/usr/lib/udev debian/tmp/lib/; fi
 +

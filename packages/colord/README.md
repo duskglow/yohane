@@ -26,3 +26,7 @@ avoids files moving between the two in a later upgrade, which dpkg handles badly
 
 **Version.** Patched, so `1.4.7-3devuan1+1yohane1` (decision 41), checked with `dpkg --compare-versions`: above
 `1.4.7-3devuan1`, below `1.4.7-3devuan2` and `1.4.7-4`.
+
+**Revision 2 (2026-12-13).** The `debian/rules` hook first ran for the `Architecture: any` build only; the indep
+build (`colord-data` and friends, built by Yohane because the source is patched) installs the rules too and stopped at
+`dh_missing`. The hook now runs for both: `1.4.7-3devuan1+1yohane2`, checked with `dpkg --compare-versions`.
