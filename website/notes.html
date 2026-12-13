@@ -16,6 +16,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
       <a href="#archive-2026-12-12b">Archive update &middot; printing</a>
       <a href="#archive-2026-12-12">Archive update &middot; C and C++ for WebAssembly</a>
       <a href="#archive-2026-12-11c">Archive update &middot; Rust for WebAssembly</a>
@@ -37,6 +38,43 @@
 </header>
 
 <main class="wrap">
+
+  <section id="archive-2026-12-13" class="release">
+    <h2>Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</h2>
+    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">A security update for the exim4 mail server, AVIF image support, and a new libniji snapshot. If
+      you run exim4, upgrade now:</p>
+<pre><code>apt update
+apt full-upgrade</code></pre>
+    <h3>Security</h3>
+    <ul>
+      <li><strong>exim4 4.98.2-1+deb13u7.</strong> Debian's latest security update for exim4, rebuilt on libniji.
+        It replaces <code>+deb13u6</code>.</li>
+    </ul>
+    <h3>New</h3>
+    <ul>
+      <li><strong>AVIF images and AV1 video.</strong> The AV1 codec library <code>aom</code> builds on libniji now
+        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a> is fixed), and with it
+        <code>libavif</code> and the <code>rav1e</code> encoder. <code>avifenc</code> and <code>avifdec</code> are in
+        <code>libavif-bin</code>.</li>
+      <li><strong>libniji snapshot 2026-12-12.3.</strong> It fixes the header bugs that held aom
+        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a>) and mesa
+        (<a href="https://github.com/duskglow/libniji/issues/33">libniji#33</a>).</li>
+    </ul>
+    <p>Before shipping, a virtual machine ran our usual set of about 60 checks on the old and the new library, with the
+      same results, and 21 packages that lean hard on the C library were rebuilt with their test suites; 20 matched
+      their published builds, and vim's one difference was a test timing out while the machine was busy, as on earlier
+      checks. Then a system upgraded to this update restarted exim4 and had it process a local message, turned a PNG into AVIF
+      and back, encoded an AV1 frame with <code>aomenc</code>, and printed. No program crashed.</p>
+    <h3>Known issues</h3>
+    <ul>
+      <li>Still no graphics drivers: mesa now stops on a different libniji header issue
+        (<a href="https://github.com/duskglow/libniji/issues/35">libniji#35</a>), which libniji is fixing first. Until
+        then, <code>libglx0</code>, <code>libegl1</code> and GTK 2 can't be installed, and the X server waits.</li>
+      <li>scipy is still held back (<a href="https://github.com/duskglow/libniji/issues/34">libniji#34</a>); the fix is
+        in libniji and comes with the next snapshot we ship.</li>
+    </ul>
+  </section>
 
   <section id="archive-2026-12-12b" class="release">
     <h2>Archive update: printing</h2>
