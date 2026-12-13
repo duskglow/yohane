@@ -1,7 +1,7 @@
 Source: apparmor
 Applies-To: excalibur
 Kind: bootstrap
-Status: planned (patch written when the package is first built)
+Status: restored 2026-12-13
 
 # apparmor
 
@@ -33,3 +33,13 @@ dh-apparmor (bind9, cups, man-db, unbound) and libapparmor (dbus, systemd).
 **Patch `0002-apache2-profile-not-installed.patch`:** lists `etc/apparmor.d/usr.sbin.apache2` in `debian/not-installed`.
 The upstream build still installs that profile, and with `libapache2-mod-apparmor` gone (0001) nothing ships it, so
 dh_missing failed.
+
+## Restored (2026-12-13)
+
+The build dependencies dropped in the bootstrap (`apache2-dev`, `dh-apache2`, `python3-notify2`) are in Yohane's
+archive now, so `drop-build-deps`, `patches/0001-no-apache2.patch` and `patches/0002-apache2-profile-not-installed.patch`
+are removed and apparmor builds as in Debian again. That brings back the Apache module
+(`libapache2-mod-apparmor`) and its profile, and `apparmor-notify`'s desktop notifications.
+
+**Version.** `4.1.0-1+0yohane1`, which sorts above the `4.1.0-1yohane1` it shipped as (checked with
+`dpkg --compare-versions`). Its `Architecture: all` packages are rebuilt at the same version.
