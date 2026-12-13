@@ -18,8 +18,9 @@ up to 380 px wide.
 
 ## Release notes and their archive
 
-`notes.html` holds the five newest release sections. Older ones each have their own page in `notes/`, for example
-`notes/alpha1.html`, with the site's header and footer and the full contents list. Every page links to every release.
+`notes.html` holds the five newest release sections, with a contents list at the top, and ends with a table of the
+older releases (date, release). Each older release has its own page in `notes/`, for example `notes/alpha1.html`,
+which ends with the table of every release. `notes/.order` keeps the archived releases in order for the script.
 
 After adding a section to `notes.html` (newest first, with its line in the contents list), run:
 
