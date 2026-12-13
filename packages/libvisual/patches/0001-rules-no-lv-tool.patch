@@ -1,0 +1,17 @@
+Description: debian/rules: leave out lv-tool (the SDL demo)
+ lv-tool-0.4 is a stand-alone visualisation demo that needs SDL 1.2, which
+ Yohane doesn't build yet. The libraries don't use SDL; dh -N leaves the
+ package out.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -5,7 +5,7 @@
+ export GETTEXT_PACKAGE=libvisual-0.4
+ 
+ %:
+-	dh $@
++	dh $@ -Nlv-tool-0.4
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- --enable-static
