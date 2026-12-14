@@ -1,0 +1,15 @@
+Description: debian/pulseaudio.install: no virtual surround sink
+ module-virtual-surround-sink is built only with FFTW, which 0001 turns off.
+ Leave it out of the pulseaudio package.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/pulseaudio.install
++++ b/debian/pulseaudio.install
+@@ -75,7 +75,6 @@
+ usr/lib/pulse-*/modules/module-virtual-sink.so
+ usr/lib/pulse-*/modules/module-virtual-source.so
+ usr/lib/pulse-*/modules/module-switch-on-port-available.so
+-usr/lib/pulse-*/modules/module-virtual-surround-sink.so
+ usr/lib/pulse-*/modules/module-x11*.so
+ usr/lib/pulse-*/modules/module-allow-passthrough.so
+ [linux-any] usr/lib/pulse-*/modules/module-systemd-login.so

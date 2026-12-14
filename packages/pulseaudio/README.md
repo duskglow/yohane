@@ -1,7 +1,7 @@
 Source: pulseaudio
 Applies-To: 17.0+dfsg1-2
 Kind: dependency trim (decision 24)
-Status: 0001 + drop-build-deps active (Bluetooth, JACK, LIRC, equalizer out; simple database)
+Status: 0001 + 0002 + drop-build-deps active (Bluetooth, JACK, LIRC, equalizer, virtual surround out; simple database)
 
 # pulseaudio
 
@@ -12,6 +12,8 @@ rather than after BlueZ, JACK, LIRC, FFTW (with MPI) and Samba:
 - JACK (`pulseaudio-module-jack`): `-Djack=disabled`.
 - LIRC infrared remotes (`pulseaudio-module-lirc`): `-Dlirc=disabled`.
 - The equalizer (`pulseaudio-equalizer`; FFTW): `-Dfftw=disabled`.
+  The virtual surround sink (`module-virtual-surround-sink`) needs FFTW too, so
+  `0002-install-no-virtual-surround.patch` leaves it out of the `pulseaudio` package.
 - The settings database uses PulseAudio's own simple file format (`-Ddatabase=simple`) instead of TDB, which
   comes from Samba. On a fresh system this makes no difference you can see: PulseAudio remembers volumes and
   devices either way.
