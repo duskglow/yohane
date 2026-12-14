@@ -1,7 +1,7 @@
 Source: libsndfile
 Applies-To: 1.2.2-2+deb13u1 (excalibur)
 Kind: bootstrap-profile
-Status: active (first build without MP3; restore once lame and mpg123 are built)
+Status: MP3 restored 2026-12-14
 
 # libsndfile
 
@@ -16,3 +16,8 @@ changes.
 
 **Restore.** Once lame and mpg123 are in the archive: remove `build-profiles`, bump `rebuild` (same-version rebuild,
 `+0yohaneN`), and build again with MP3.
+
+## MP3 restored (2026-12-14)
+
+lame and mpg123 are in the archive now, so `build-profiles` is removed and libsndfile builds with MP3 again.
+Same-version rebuild: `rebuild` 2, so `+0yohane2`, which sorts above the `+0yohane1` built without MP3.
