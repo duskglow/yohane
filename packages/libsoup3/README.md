@@ -12,3 +12,6 @@ it is in `drop-build-deps`, and the NTLM tests skip themselves without it. No pa
 The rules enable every optional feature (`-Dauto_features=enabled`), so dropping winbind also needs
 `-Dntlm=disabled` (0001): no NTLM single sign-on through `ntlm_auth`; NTLM with a password still works.
 Restore both when samba is built.
+
+The tests need PHP under Apache (`php`, `libapache2-mod-php`), which Yohane doesn't build yet: both are in
+`drop-build-deps`, and `build-profiles` sets `nocheck`. Restore when PHP is built.

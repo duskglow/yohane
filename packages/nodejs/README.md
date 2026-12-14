@@ -8,3 +8,8 @@ Status: active (batch 7, decision 45)
 Yohane builds nodejs with the `nocheck` profile (`build-profiles`), which drops `pkg-js-tools` (a test-only build dependency): pkg-js-tools is not in Yohane yet, and the test suite takes hours.
 The binaries are the same; only the build-time tests are skipped. Restore: delete `build-profiles` when
 the test dependency is built or imported.
+
+**Bootstrap loop:** nodejs build-depends on node-acorn, node-cjs-module-lexer, node-minimatch and node-undici,
+which depend on nodejs. `pkg.nodejs.nobuiltin` (Debian's own profile) builds nodejs with its bundled copies
+instead, installed as files under the nodejs package rather than taken from those packages. Node works the
+same. Restore: drop `pkg.nodejs.nobuiltin` and rebuild (`rebuild`) once nodejs is in the archive.
