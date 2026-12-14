@@ -1,0 +1,68 @@
+Description: symbols: no SyncTeX or EPUB web view
+ 0001 builds atril without SyncTeX and EPUB, so the SyncTeX search functions and
+ the EPUB web view (EvWebView) are not built.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/libatrildocument3t64.symbols
++++ b/debian/libatrildocument3t64.symbols
+@@ -120,7 +120,6 @@
+  ev_document_get_title@Base 1.8.0
+  ev_document_get_type@Base 1.8.0
+  ev_document_get_uri@Base 1.8.0
+- ev_document_has_synctex@Base 1.8.0
+  ev_document_has_text_page_labels@Base 1.8.0
+  ev_document_images_get_image@Base 1.8.0
+  ev_document_images_get_image_mapping@Base 1.8.0
+@@ -176,8 +175,6 @@
+  ev_document_security_get_type@Base 1.8.0
+  ev_document_security_has_document_security@Base 1.8.0
+  ev_document_security_set_password@Base 1.8.0
+- ev_document_synctex_backward_search@Base 1.8.0
+- ev_document_synctex_forward_search@Base 1.8.0
+  ev_document_text_get_text@Base 1.8.0
+  ev_document_text_get_text_layout@Base 1.8.0
+  ev_document_text_get_text_mapping@Base 1.8.0
+--- a/debian/libatrilview3t64.symbols
++++ b/debian/libatrilview3t64.symbols
+@@ -1,8 +1,6 @@
+ libatrilview.so.3 libatrilview3t64 #MINVER#
+ * Build-Depends-Package: libatrilview-dev
+-#MISSING: 1.14.0# ev_web_view_find_set_highlight_search@Base 1.10.1
+-#MISSING: 1.14.0# ev_web_view_get_has_selection@Base 1.10.1
+- ev_annotation_window_get_annotation@Base 1.8.0
++#MISSING: 1.14.0##MISSING: 1.14.0# ev_annotation_window_get_annotation@Base 1.8.0
+  ev_annotation_window_get_rectangle@Base 1.8.0
+  ev_annotation_window_get_type@Base 1.8.0
+  ev_annotation_window_grab_focus@Base 1.8.0
+@@ -209,7 +207,6 @@
+  ev_view_get_type@Base 1.8.0
+  ev_view_handle_link@Base 1.8.0
+  ev_view_hide_cursor@Base 1.8.0
+- ev_view_highlight_forward_search@Base 1.8.0
+  ev_view_is_caret_navigation_enabled@Base 1.19.6
+  ev_view_is_loading@Base 1.20.1
+  ev_view_new@Base 1.8.0
+@@ -238,23 +235,3 @@
+  ev_view_zoom_in@Base 1.8.0
+  ev_view_zoom_out@Base 1.8.0
+  ev_view_zoom_reset@Base 1.20.1
+- ev_web_view_copy@Base 1.10.1
+- ev_web_view_disconnect_handlers@Base 1.10.1
+- ev_web_view_find_cancel@Base 1.10.1
+- ev_web_view_find_changed@Base 1.10.1
+- ev_web_view_find_next@Base 1.10.1
+- ev_web_view_find_previous@Base 1.10.1
+- ev_web_view_find_search_changed@Base 1.10.1
+- ev_web_view_get_type@Base 1.10.1
+- ev_web_view_handle_link@Base 1.10.1
+- ev_web_view_new@Base 1.10.1
+- ev_web_view_next_page@Base 1.10.1
+- ev_web_view_previous_page@Base 1.10.1
+- ev_web_view_reload@Base 1.10.1
+- ev_web_view_reload_page@Base 1.10.1
+- ev_web_view_select_all@Base 1.10.1
+- ev_web_view_set_handler@Base 1.10.1
+- ev_web_view_set_model@Base 1.10.1
+- ev_web_view_zoom_in@Base 1.10.1
+- ev_web_view_zoom_out@Base 1.10.1
+- ev_web_view_zoom_reset@Base 1.20.1

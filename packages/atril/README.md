@@ -11,3 +11,7 @@ between a PDF and its TeX source; TeX Live's libsynctex) and EPUB (WebKitGTK). 0
 `--disable-dvi --disable-epub --disable-caja --disable-synctex` and drops the Caja files from the install
 lists; `drop-build-deps` drops the four libraries. PDF, PostScript, DjVu, XPS and comic books stay.
 Restore EPUB with WebKitGTK, DVI and SyncTeX with TeX Live.
+
+Without SyncTeX and EPUB, `libatrildocument` loses its three SyncTeX functions and `libatrilview` the EPUB
+web view (`ev_web_view_*`) and `ev_view_highlight_forward_search`; 0002 removes them from the symbols files.
+Restore together with 0001.

@@ -1,0 +1,16 @@
+Description: debian/rules: build without NTLM single sign-on
+ -Dauto_features=enabled turns on NTLM single sign-on, which needs ntlm_auth from
+ winbind (samba). Yohane doesn't build samba yet. NTLM password authentication
+ still works.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -28,6 +28,7 @@
+ 	dh_auto_configure -- \
+ 		-Dauto_features=enabled \
+ 		-Dautobahn=disabled \
++		-Dntlm=disabled \
+ 		-Dinstalled_tests=true \
+ 		-Dpkcs11_tests=$(test_features) \
+ 		$(SYSPROF)
