@@ -1,0 +1,17 @@
+Description: debian/rules: no documentation under the nodoc profile
+ The rules ask meson for the Doxygen documentation unconditionally, but doxygen is a
+ <!nodoc> build dependency. Yohane builds with nodoc during the bootstrap; under it,
+ build the libraries without the documentation.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -17,7 +17,7 @@
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- \
+-		-Dbuild-documentation=true \
++		-Dbuild-documentation=$(if $(filter nodoc,$(DEB_BUILD_PROFILES)),false,true) \
+ 		-Dmaintainer-mode=true \
+ 		-Dwarnings=max
+ 

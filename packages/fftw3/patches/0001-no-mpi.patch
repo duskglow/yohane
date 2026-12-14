@@ -1,0 +1,77 @@
+Description: build without the MPI variants
+ Yohane doesn't build an MPI implementation yet (mpi-default-dev is in drop-build-deps).
+ Configure with --disable-mpi and drop libfftw3-mpi3 and libfftw3-mpi-dev.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/control
++++ b/debian/control
+@@ -91,22 +91,6 @@
+  .
+  This package contains the wisdom management tools.
+ 
+-Package: libfftw3-mpi3
+-Architecture: any
+-Multi-Arch: same
+-Depends: ${misc:Depends},
+-         ${shlibs:Depends}
+-Suggests: libfftw3-mpi-dev
+-Pre-Depends: ${misc:Pre-Depends}
+-Description: MPI Library for computing Fast Fourier Transforms
+- The FFTW library computes Fast Fourier Transforms (FFT) in one or more
+- dimensions. It is extremely fast. This package contains the shared library
+- versions of the fftw libraries in single, double and long double precisions.
+- Note that on some architectures double is the same as long double in which
+- case there is no long double library.
+- .
+- To get the static library and the header files, you need to install
+- libfftw3-mpi-dev. For documentation, see libfftw3-doc.
+ 
+ Package: libfftw3-dev
+ Architecture: any
+@@ -127,20 +111,6 @@
+  This package contains the header files and static libraries.
+  For documentation, see libfftw3-doc.
+ 
+-Package: libfftw3-mpi-dev
+-Architecture: any
+-Multi-Arch: same
+-Section: libdevel
+-Depends: libfftw3-mpi3 (=${binary:Version}),
+-         ${misc:Depends}
+-Suggests: libfftw3-doc
+-Description: MPI Library for computing Fast Fourier Transforms - development
+- The FFTW library computes Fast Fourier Transforms (FFT) in one or more
+- dimensions. It is extremely fast. This package contains the statically linked
+- library, header files and test programs.
+- .
+- This package contains the header files and static libraries for the
+- mpi libraries. For documentation, see libfftw3-doc.
+ 
+ Package: libfftw3-doc
+ Architecture: all
+--- a/debian/rules
++++ b/debian/rules
+@@ -60,7 +60,7 @@
+ endif
+ 
+ # common configure options
+-archconfflags := $(archconfflags) --prefix=/usr --enable-shared --enable-threads --enable-openmp --enable-mpi --libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) MPILIBS="$(shell mpicc --showme:link)"
++archconfflags := $(archconfflags) --prefix=/usr --enable-shared --enable-threads --enable-openmp --disable-mpi --libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH)
+ 
+ %:
+ 	dh $@
+@@ -137,14 +137,6 @@
+ 	  dh_install -plibfftw3-bin --sourcedir=debian/tmp-$$s; \
+ 	  dh_install -plibfftw3-$${s}3 --sourcedir=debian/tmp-$$s; \
+ 	  dh_install -plibfftw3-dev --sourcedir=debian/tmp-$$s; \
+-	  if [ $$s != "quad" ]; then \
+-	    dh_install -plibfftw3-mpi3 --sourcedir=debian/tmp-$$s; \
+-	    dh_install -plibfftw3-mpi-dev --sourcedir=debian/tmp-$$s; \
+-	    rm debian/libfftw3-$${s}3/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi*; \
+-	  fi; \
+ 	done
+-	rm debian/libfftw3-dev/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi* \
+-	   debian/libfftw3-dev/usr/include/*mpi*
+-	chrpath --delete debian/libfftw3-mpi3/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi*so*
+ 
+ 	find $(CURDIR)/debian/libfftw3-dev -type d -empty -delete

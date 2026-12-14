@@ -1,0 +1,16 @@
+Description: libcanberra0.symbols: no tdb cache functions
+ ca_cache_lookup_sound and ca_cache_store_sound are libcanberra's tdb cache, which
+ 0001 disables. They are internal (no header declares them).
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/libcanberra0.symbols
++++ b/debian/libcanberra0.symbols
+@@ -1,8 +1,6 @@
+ libcanberra.so.0 libcanberra0 #MINVER#
+ * Build-Depends-Package: libcanberra-dev
+  CANBERRA_0@CANBERRA_0 0.3
+- (arch=!hurd-any)ca_cache_lookup_sound@Base 0.9
+- (arch=!hurd-any)ca_cache_store_sound@Base 0.9
+  ca_context_cache@Base 0.2
+  ca_context_cache_full@Base 0.2
+  ca_context_cancel@Base 0.2

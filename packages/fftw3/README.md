@@ -1,7 +1,7 @@
 Source: fftw3
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: drop-build-deps + 0001 active
 
 # fftw3
 
@@ -13,3 +13,7 @@ Status: active
 **How:** `drop-build-deps` lists `mpi-default-dev`; `tools/buildone` removes them from `debian/control` with `tools/trimcontrol`. The binary packages that need them may then fail to build; if so, a patch under `patches/` drops them from `debian/control` too, and this section says which.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps`.
+
+**Batch 7 (2026-12-14):** the rules configure with `--enable-mpi` and call `mpicc`, so the trim needs
+`patches/0001-no-mpi.patch`: `--disable-mpi`, and `libfftw3-mpi3` and `libfftw3-mpi-dev` dropped from
+`debian/control` and the install rules. Restore: drop 0001 together with the `drop-build-deps` entry.
