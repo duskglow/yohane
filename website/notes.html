@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,71 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#alpha3">Alpha 3 &middot; desktop installer</a>
       <a href="#archive-2026-12-14">Archive update &middot; Xfce desktop</a>
       <a href="#archive-2026-12-13d">Archive update &middot; test suites back</a>
       <a href="#archive-2026-12-13c">Archive update &middot; graphics, GTK 4</a>
       <a href="#archive-2026-12-13b">Archive update &middot; features back</a>
-      <a href="#archive-2026-12-13">Archive update &middot; exim4 security, AVIF</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="alpha3" class="release">
+    <h2>Alpha 3: the desktop installer</h2>
+    <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3/">images/alpha3/</a></p>
+    <p class="lead">Alpha 3 adds a third image: an installer ISO that puts the Xfce desktop on a computer. It brings
+      libniji 2026-12-14.1, which lets the desktop's video drivers load, and everything that came into the archive
+      since alpha 2.1. The <a href="install.html">installation guide</a> covers all three images.</p>
+    <p><img src="shots/alpha3-desktop.png" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="The Xfce desktop on Yohane alpha 3, just after logging in: the panel at the top, Home and File System icons, and the launcher dock at the bottom."></p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>The desktop installer ISO.</strong> It runs the same installer as the server ISO, and installs Xfce
+        with the LightDM login screen, the X server and its video drivers, and PulseAudio for sound. It needs a disk
+        of 8&nbsp;GiB or more, and asks for a user account, which logs in on the login screen and can use
+        <code>sudo</code>.</li>
+      <li><strong>The desktop starts on a real screen.</strong> libniji 2026-12-14.1 does &ldquo;lazy
+        binding&rdquo;: when a program loads a library that calls functions nothing has provided yet, libniji looks
+        each one up the first time it's called instead of refusing to load the library. The X server's video drivers
+        depend on that, so they load now. This fixes the <a href="#archive-2026-12-14">known issue</a> in the Xfce
+        update. A system that already has the desktop gets the fix with <code>apt full-upgrade</code>.</li>
+      <li><strong>Everything added to the archive since alpha 2.1</strong> is in the images or a single
+        <code>apt install</code> away: Docker and cgroup v2, NFS, Go, Rust and C/C++ for WebAssembly, printing,
+        graphics drivers and GTK 4, the packages' own test suites, and the Xfce desktop. The archive updates below
+        and in <a href="#older">older releases</a> have the details.</li>
+      <li>The system calls itself &ldquo;Yohane Linux 0 alpha 3 (snowhalation)&rdquo;.</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Every image was installed or booted in QEMU/KVM under UEFI before release. The server disk image booted, grew
+      to fill its disk and passed all its checks: network, ssh, apt, services, and a boot menu rebuilt by
+      <code>update-grub</code>. The server ISO was driven through each of its installer screens, and the installed
+      system booted and let the new user log in and use <code>sudo</code>.</p>
+    <p>Our first Xfce test used a virtual screen with no hardware, and missed the video driver problem. So for the
+      desktop ISO we used emulated hardware closer to a real computer: QEMU's standard VGA card, an Intel HD Audio
+      sound card, and a USB keyboard and tablet. After the install, the real X server started on the VGA card and
+      loaded its modesetting, fbdev and vesa drivers. LightDM showed its login screen, and the user logged in to a
+      full Xfce session with its own login session and seat. PulseAudio played a test tone through the sound card,
+      and so did a program using ALSA directly, through the plugin that passes ALSA sound to PulseAudio. The keyboard
+      and tablet reached the X server, <code>sudo</code> worked, and no program crashed.</p>
+    <p><img src="shots/alpha3-login.png" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="LightDM's login screen on Yohane alpha 3: a user name and password box in the middle of a dark screen, with the host name and clock at the top."></p>
+    <h3>Before you rely on it</h3>
+    <ul>
+      <li>The desktop is basic for now. There's no web browser, text editor, image viewer or office suite yet, so the
+        browser button on the dock has nothing to open. These come in later archive updates. There's no wallpaper or
+        theme yet either.</li>
+      <li>alsa-utils (<code>aplay</code>, <code>alsamixer</code>) isn't in the archive yet. Set the volume with the
+        panel's sound plugin.</li>
+      <li>We've only tested in virtual machines. If you try a real computer, please
+        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
+      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
+    </ul>
+    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
+  </section>
+
   <section id="archive-2026-12-14" class="release">
     <h2>Archive update: the Xfce desktop</h2>
     <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -45,7 +99,9 @@ apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-gre
       yet. The fix is under way in libniji (issue #36); it comes with the next libniji snapshot and the alpha 3 images,
       and an <code>apt full-upgrade</code> then fixes installed systems. Until then the desktop only runs under a
       virtual X server (Xvfb), as in our test below. We tested on Xvfb only, which loads no video drivers, so we missed
-      this: from now on, desktop tests run the real X server and drivers on emulated hardware.</p>
+      this: from now on, desktop tests run the real X server and drivers on emulated hardware.
+      <strong>Fixed later the same day</strong> by libniji 2026-12-14.1, in <a href="#alpha3">alpha 3</a>. On a
+      system that already has the desktop, <code>apt full-upgrade</code> brings the fix.</p>
     <p><img src="shots/xfce-2026-12-14.png" width="1280" height="800" style="max-width: 100%; height: auto;"
       alt="An Xfce desktop on Yohane: the panel at the top, a terminal window with a root prompt, and Thunar showing /usr/share."></p>
     <h3>What's new</h3>
@@ -185,43 +241,6 @@ apt full-upgrade</code></pre>
     </ul>
   </section>
 
-  <section id="archive-2026-12-13" class="release">
-    <h2>Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</h2>
-    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">A security update for the exim4 mail server, AVIF image support, and a new libniji snapshot. If
-      you run exim4, upgrade now:</p>
-<pre><code>apt update
-apt full-upgrade</code></pre>
-    <h3>Security</h3>
-    <ul>
-      <li><strong>exim4 4.98.2-1+deb13u7.</strong> Debian's latest security update for exim4, rebuilt on libniji.
-        It replaces <code>+deb13u6</code>.</li>
-    </ul>
-    <h3>New</h3>
-    <ul>
-      <li><strong>AVIF images and AV1 video.</strong> The AV1 codec library <code>aom</code> builds on libniji now
-        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a> is fixed), and with it
-        <code>libavif</code> and the <code>rav1e</code> encoder. <code>avifenc</code> and <code>avifdec</code> are in
-        <code>libavif-bin</code>.</li>
-      <li><strong>libniji snapshot 2026-12-12.3.</strong> It fixes the header bugs that held aom
-        (<a href="https://github.com/duskglow/libniji/issues/32">libniji#32</a>) and mesa
-        (<a href="https://github.com/duskglow/libniji/issues/33">libniji#33</a>).</li>
-    </ul>
-    <p>Before shipping, a virtual machine ran our usual set of about 60 checks on the old and the new library, with the
-      same results, and 21 packages that lean hard on the C library were rebuilt with their test suites; 20 matched
-      their published builds, and vim's one difference was a test timing out while the machine was busy, as on earlier
-      checks. Then a system upgraded to this update restarted exim4 and had it process a local message, turned a PNG into AVIF
-      and back, encoded an AV1 frame with <code>aomenc</code>, and printed. No program crashed.</p>
-    <h3>Known issues</h3>
-    <ul>
-      <li>Still no graphics drivers: mesa now stops on a different libniji header issue
-        (<a href="https://github.com/duskglow/libniji/issues/35">libniji#35</a>), which libniji is fixing first. Until
-        then, <code>libglx0</code>, <code>libegl1</code> and GTK 2 can't be installed, and the X server waits.</li>
-      <li>scipy is still held back (<a href="https://github.com/duskglow/libniji/issues/34">libniji#34</a>); the fix is
-        in libniji and comes with the next snapshot we ship.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -229,6 +248,7 @@ apt full-upgrade</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
         <tr><td class="date">12 December 2026</td><td><a href="notes/archive-2026-12-12b.html">Archive update: printing</a></td></tr>
         <tr><td class="date">12 December 2026</td><td><a href="notes/archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
         <tr><td class="date">11 December 2026</td><td><a href="notes/archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
