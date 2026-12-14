@@ -29,3 +29,9 @@ Kept on purpose:
 The identity strings now name alpha 2: `PRETTY_NAME`, `VERSION="0 alpha 2 (snowhalation)"` and the login banners.
 `revision` is 2, so the source becomes `...yohane2`. Systems that upgrade from alpha 1 or 1.1 report alpha 2,
 which matches the packages they then have. `VERSION_ID` stays "0".
+
+## Alpha 3 (2026-12-14): revision 3
+
+The identity strings name alpha 3 (the first release with a desktop image). `revision` is 3, so the source becomes
+`...yohane3`. Systems that upgrade from earlier alphas report alpha 3, which matches the packages they then have.
+`VERSION_ID` stays "0".
