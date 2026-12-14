@@ -38,6 +38,14 @@
 <pre><code>apt update
 apt full-upgrade
 apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-greeter xorg pulseaudio</code></pre>
+    <p><strong>Known issue (added 14 December): the desktop doesn't start on a real screen yet.</strong> The X server
+      can't load any video driver on Yohane, so it stops with "no screens found" and LightDM never shows its login
+      screen. The cause is in libniji: Xorg loads a video driver before the helper modules the driver calls into, which
+      needs the C library to look functions up when they're first called ("lazy binding"), and libniji doesn't do that
+      yet. The fix is under way in libniji (issue #36); it comes with the next libniji snapshot and the alpha 3 images,
+      and an <code>apt full-upgrade</code> then fixes installed systems. Until then the desktop only runs under a
+      virtual X server (Xvfb), as in our test below. We tested on Xvfb only, which loads no video drivers, so we missed
+      this: from now on, desktop tests run the real X server and drivers on emulated hardware.</p>
     <p><img src="shots/xfce-2026-12-14.png" width="1280" height="800" style="max-width: 100%; height: auto;"
       alt="An Xfce desktop on Yohane: the panel at the top, a terminal window with a root prompt, and Thunar showing /usr/share."></p>
     <h3>What's new</h3>
