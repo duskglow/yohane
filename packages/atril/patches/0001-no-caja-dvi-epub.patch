@@ -1,0 +1,36 @@
+Description: no Caja extension, DVI or EPUB support
+ Yohane doesn't build Caja (MATE's file manager), TeX Live's kpathsea or
+ WebKitGTK yet. Atril still reads PDF, PostScript, DjVu, XPS and comic
+ books.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/atril-common.install
++++ b/debian/atril-common.install
+@@ -1,5 +1,4 @@
+ usr/share/atril/
+-usr/share/caja/extensions/
+ usr/share/doc/atril/html/
+ usr/share/help/
+ usr/share/icons/
+--- a/debian/atril.install
++++ b/debian/atril.install
+@@ -1,6 +1,5 @@
+ usr/bin/
+ usr/libexec/atrild
+-usr/lib/*/caja/
+ usr/share/applications/atril.desktop
+ usr/share/dbus-1/
+ usr/share/glib-2.0/
+--- a/debian/rules
++++ b/debian/rules
+@@ -40,7 +40,9 @@
+ 	dh_auto_configure $(DHFLAGS) -- \
+ 		--enable-gtk-doc \
+ 		--enable-djvu \
+-		--enable-dvi \
++		--disable-dvi \
++		--disable-epub \
++		--disable-caja \
+ 		--enable-t1lib \
+ 		--enable-pixbuf \
+ 		--enable-comics \

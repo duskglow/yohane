@@ -1,0 +1,19 @@
+Description: debian/control: build with rustc and cargo, not rustc-web
+ Debian builds Firefox ESR with rustc-web, a newer Rust packaged beside the
+ one the rest of the release uses. Yohane's own rustc is already 1.95, newer
+ than the 1.90 Firefox needs, so it builds with that.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/control
++++ b/debian/control
+@@ -23,8 +23,8 @@
+                libpulse-dev,
+                libasound2-dev,
+                nasm (>= 2.14) [amd64 i386],
+-               rustc-web (>= 1.90),
+-               cargo-web (>= 1.90),
++               rustc (>= 1.90),
++               cargo (>= 1.90),
+                llvm-dev,
+                libclang-dev,
+                clang,

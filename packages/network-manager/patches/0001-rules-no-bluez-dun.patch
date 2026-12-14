@@ -1,0 +1,16 @@
+Description: debian/rules: no Bluetooth dial-up networking
+ Yohane doesn't build BlueZ yet (it needs evolution-data-server). Wired,
+ Wi-Fi, mobile broadband and VPN connections are unaffected.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -47,7 +47,7 @@
+ 		-Ddocs=true \
+ 		-Dconcheck=true \
+ 		-Dteamdctl=true \
+-		-Dbluez5_dun=true \
++		-Dbluez5_dun=false \
+ 		-Dvapi=true \
+ 		-Difupdown=true \
+ 		-Difcfg_rh=false \

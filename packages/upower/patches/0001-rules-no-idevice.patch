@@ -1,0 +1,15 @@
+Description: debian/rules: no iPhone/iPad battery reporting
+ Yohane doesn't build libimobiledevice yet. Laptop batteries, UPSes and
+ other devices are unaffected.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -22,6 +22,7 @@
+ 		-Dgtk-doc=true \
+ 		-Dintrospection=enabled \
+ 		-Dpolkit=enabled \
++		-Didevice=disabled \
+ 		$(EXTRA_MESON_ARGS)
+ 
+ override_dh_auto_test:

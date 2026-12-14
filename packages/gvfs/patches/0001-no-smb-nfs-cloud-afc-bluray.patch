@@ -1,0 +1,83 @@
+Description: no SMB, NFS, online-account, Apple device or Blu-ray backends
+ Yohane doesn't build samba, libnfs, GNOME Online Accounts (with its Google
+ and OneDrive backends), libimobiledevice or libbluray yet. Local disks
+ through udisks2, MTP phones, cameras, audio CDs, SFTP, FTP, WebDAV, the
+ trash, archives and network discovery all stay.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/gvfs-backends.install
++++ b/debian/gvfs-backends.install
+@@ -1,10 +1,7 @@
+ #!/usr/bin/dh-exec
+-usr/libexec/gvfs-afc-volume-monitor				[!hurd-any !i386]
+-usr/libexec/gvfs-goa-volume-monitor				[!i386]
+ usr/libexec/gvfs-gphoto2-volume-monitor				[!hurd-any]
+ usr/libexec/gvfs-mtp-volume-monitor				[!hurd-any]
+ usr/libexec/gvfsd-admin						[!hurd-any]
+-usr/libexec/gvfsd-afc						[!hurd-any !i386]
+ usr/libexec/gvfsd-afp
+ usr/libexec/gvfsd-afp-browse
+ usr/libexec/gvfsd-archive
+@@ -12,28 +9,18 @@
+ usr/libexec/gvfsd-dav
+ usr/libexec/gvfsd-dnssd
+ usr/libexec/gvfsd-ftp
+-usr/libexec/gvfsd-google					[!i386]
+ usr/libexec/gvfsd-gphoto2					[!hurd-any]
+ usr/libexec/gvfsd-http
+ usr/libexec/gvfsd-mtp						[!hurd-any]
+ usr/libexec/gvfsd-network
+-usr/libexec/gvfsd-nfs
+-usr/libexec/gvfsd-onedrive					[!i386]
+ usr/libexec/gvfsd-recent
+ usr/libexec/gvfsd-sftp
+-usr/libexec/gvfsd-smb						[!hurd-any]
+-usr/libexec/gvfsd-smb-browse					[!hurd-any]
+ usr/libexec/gvfsd-wsdd
+-usr/lib/systemd/user/gvfs-afc-volume-monitor.service		[!hurd-any !i386]
+-usr/lib/systemd/user/gvfs-goa-volume-monitor.service		[!hurd-any !i386]
+ usr/lib/systemd/user/gvfs-gphoto2-volume-monitor.service	[!hurd-any]
+ usr/lib/systemd/user/gvfs-mtp-volume-monitor.service		[!hurd-any]
+-usr/share/dbus-1/services/org.gtk.vfs.AfcVolumeMonitor.service	[!hurd-any !i386]
+ usr/share/dbus-1/services/org.gtk.vfs.GPhoto2VolumeMonitor.service [!hurd-any]
+-usr/share/dbus-1/services/org.gtk.vfs.GoaVolumeMonitor.service	[!i386]
+ usr/share/dbus-1/services/org.gtk.vfs.MTPVolumeMonitor.service	[!hurd-any]
+ usr/share/gvfs/mounts/admin.mount				[!hurd-any]
+-usr/share/gvfs/mounts/afc.mount					[!hurd-any !i386]
+ usr/share/gvfs/mounts/afp-browse.mount
+ usr/share/gvfs/mounts/afp.mount
+ usr/share/gvfs/mounts/archive.mount
+@@ -44,20 +31,13 @@
+ usr/share/gvfs/mounts/ftp.mount
+ usr/share/gvfs/mounts/ftpis.mount
+ usr/share/gvfs/mounts/ftps.mount
+-usr/share/gvfs/mounts/google.mount				[!i386]
+ usr/share/gvfs/mounts/gphoto2.mount				[!hurd-any]
+ usr/share/gvfs/mounts/http.mount
+ usr/share/gvfs/mounts/mtp.mount					[!hurd-any]
+ usr/share/gvfs/mounts/network.mount
+-usr/share/gvfs/mounts/nfs.mount
+-usr/share/gvfs/mounts/onedrive.mount				[!i386]
+ usr/share/gvfs/mounts/recent.mount
+ usr/share/gvfs/mounts/sftp.mount
+-usr/share/gvfs/mounts/smb-browse.mount				[!hurd-any]
+-usr/share/gvfs/mounts/smb.mount					[!hurd-any]
+ usr/share/gvfs/mounts/wsdd.mount
+-usr/share/gvfs/remote-volume-monitors/afc.monitor		[!hurd-any !i386]
+-usr/share/gvfs/remote-volume-monitors/goa.monitor		[!i386]
+ usr/share/gvfs/remote-volume-monitors/gphoto2.monitor		[!hurd-any]
+ usr/share/gvfs/remote-volume-monitors/mtp.monitor		[!hurd-any]
+ usr/share/polkit-1/actions/org.gtk.vfs.file-operations.policy	[!hurd-any]
+--- a/debian/rules
++++ b/debian/rules
+@@ -45,7 +45,9 @@
+ 		$(BLURAY_BACKEND) \
+ 		$(GOA_BACKEND) \
+ 		$(SYSTEMD_FLAGS) \
+-		$(HURD_FLAGS)
++		$(HURD_FLAGS) \
++		-Dsmb=false -Dnfs=false -Dgoa=false -Dgoogle=false -Donedrive=false \
++		-Dafc=false -Dbluray=false
+ 
+ override_dh_link-arch:
+ 	dh_link -a

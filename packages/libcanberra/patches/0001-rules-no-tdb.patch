@@ -1,0 +1,17 @@
+Description: debian/rules: build without the tdb sound cache
+ Yohane doesn't build samba (which provides libtdb) yet. libcanberra's tdb
+ cache only remembers which sound files it found; without it, it looks them
+ up each time.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/rules
++++ b/debian/rules
+@@ -19,7 +19,7 @@
+ 
+ # Linux-specific flags:
+ ifeq ($(DEB_HOST_ARCH_OS), linux)
+-DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa --disable-oss --enable-tdb
++DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa --disable-oss --disable-tdb
+ else
+ DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa --enable-oss --disable-tdb
+ endif
