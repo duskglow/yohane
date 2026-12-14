@@ -13,7 +13,7 @@
 #   - root's password is emptied, so the console login "root" needs none and starts the installer
 #     (/etc/profile.d/yohane-install.sh);
 #   - with yohane.install=auto on the kernel command line, the installer runs unattended now, using
-#     yohane.disk=, yohane.hostname=, yohane.timezone= and yohane.after= (poweroff or reboot); add live-boot's
+#     yohane.disk=, yohane.hostname=, yohane.timezone=, yohane.user= (locked password) and yohane.after= (poweroff or reboot); add live-boot's
 #     noeject too, or shutdown waits for someone to remove the medium and press Enter.
 case "$1" in start) ;; *) exit 0;; esac
 grep -qw 'boot=live' /proc/cmdline || exit 0
@@ -33,6 +33,8 @@ if [ "$(arg yohane.install)" = auto ]; then
   [ -n "$(arg yohane.disk)" ] && set -- "$@" --disk "$(arg yohane.disk)"
   [ -n "$(arg yohane.hostname)" ] && set -- "$@" --hostname "$(arg yohane.hostname)"
   [ -n "$(arg yohane.timezone)" ] && set -- "$@" --timezone "$(arg yohane.timezone)"
+  # test media only: a user with a locked password (a hash's $ signs don't survive GRUB); the test sets one later
+  [ -n "$(arg yohane.user)" ] && set -- "$@" --user "$(arg yohane.user)" --user-password-hash '!'
   case "$(arg yohane.after)" in poweroff) set -- "$@" --poweroff;; reboot) set -- "$@" --reboot;; esac
   echo "YOHANE-INSTALL: START $*" > /dev/console
   ( /usr/sbin/yohane-install "$@" > /dev/console 2>&1 || echo "YOHANE-INSTALL: FAILED (see /var/log/yohane-install.log)" > /dev/console ) &

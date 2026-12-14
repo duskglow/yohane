@@ -7,7 +7,12 @@
 #     --hostname NAME      (default yohane)
 #     --timezone ZONE      (default Etc/UTC)
 #     --root-password-hash HASH   crypt(3) hash for root (default: root locked, ssh keys only)
+#     --user NAME --user-password-hash HASH   a user account that can use sudo (the desktop medium needs one)
 #     --poweroff | --reboot       after a successful install
+#
+# A desktop medium (tools/mkiso --desktop, marked by /etc/yohane-desktop in its squashfs) needs a user account,
+# because LightDM's login screen doesn't let root in, and a disk of at least 8 GiB. Its live system has LightDM
+# switched off, so the installer keeps the console; the installed system gets it switched back on.
 #
 # The live medium (tools/mkiso) boots with "yohane.install=auto" plus yohane.disk=, yohane.hostname= and
 # yohane.timezone= on the kernel command line to run --auto from boot (/etc/init.d/yohane-live); test media use it.
@@ -25,6 +30,7 @@ LOG=/var/log/yohane-install.log
 TITLE="Yohane Linux installer"
 MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uuid configfile echo test boot all_video efi_gop gfxterm serial terminal"
 AUTO=; DISK=; HOST=yohane; TZONE=Etc/UTC; RPWHASH=; AFTER=; NET=dhcp; NETADDR=; NETGW=; NETDNS=; USERNAME=; UPWHASH=
+DESKTOP=
 
 die() { echo "yohane-install: $*" | tee -a "$LOG" >&2; [ -n "$AUTO" ] || whiptail --title "$TITLE" --msgbox "Installation failed:\n\n$*\n\nDetails are in $LOG." 14 70; cleanup; exit 1; }
 say() { echo "yohane-install: $*" | tee -a "$LOG"; [ -n "$AUTO" ] || whiptail --title "$TITLE" --infobox "$*" 8 70; }
@@ -42,9 +48,11 @@ while [ $# -gt 0 ]; do
     --hostname) HOST=$2; shift 2;;
     --timezone) TZONE=$2; shift 2;;
     --root-password-hash) RPWHASH=$2; shift 2;;
+    --user) USERNAME=$2; shift 2;;
+    --user-password-hash) UPWHASH=$2; shift 2;;
     --poweroff) AFTER=poweroff; shift;;
     --reboot) AFTER=reboot; shift;;
-    *) echo "usage: yohane-install [--auto [--disk DEV] [--hostname NAME] [--timezone ZONE] [--root-password-hash HASH] [--poweroff|--reboot]]" >&2; exit 2;;
+    *) echo "usage: yohane-install [--auto [--disk DEV] [--hostname NAME] [--timezone ZONE] [--root-password-hash HASH] [--user NAME --user-password-hash HASH] [--poweroff|--reboot]]" >&2; exit 2;;
   esac
 done
 [ "$(id -u)" = 0 ] || { echo "yohane-install: run as root" >&2; exit 1; }
@@ -54,9 +62,11 @@ done
 SRC=$(ls -d /run/live/rootfs/*.squashfs 2>/dev/null | head -1)
 [ -n "$SRC" ] && [ -x "$SRC/sbin/init" ] || die "this isn't the Yohane live system (no /run/live/rootfs/*.squashfs)"
 [ -d /sys/firmware/efi ] || die "this machine didn't boot with UEFI. Yohane needs UEFI (with Secure Boot off) for now."
+[ -e "$SRC/etc/yohane-desktop" ] && DESKTOP=1
+MINGIB=4; [ -n "$DESKTOP" ] && MINGIB=8
 
-# Candidate disks: writable whole disks of at least 4 GiB, not the live medium, not floppy/loop/CD/zram.
-MINBYTES=$(( 4 * 1024 * 1024 * 1024 ))
+# Candidate disks: writable whole disks of at least MINGIB GiB, not the live medium, not floppy/loop/CD/zram.
+MINBYTES=$(( MINGIB * 1024 * 1024 * 1024 ))
 medium_disk() { local src; src=$(findmnt -no SOURCE /run/live/medium 2>/dev/null) || return; lsblk -no PKNAME "$src" 2>/dev/null | head -1; }
 disks() {
   local live; live=$(medium_disk)
@@ -73,9 +83,10 @@ part() { case "$1" in *[0-9]) echo "${1}p$2";; *) echo "$1$2";; esac; }
 # ---------------------------------------------------------------- questions (interactive)
 ask() {
   local list n choices=() ans p1 p2
-  whiptail --title "$TITLE" --yesno "This installs Yohane Linux 0 (snowhalation), a Devuan-based system built on libniji, to a disk of this machine.\n\nThe disk you choose will be ERASED.\n\nContinue?" 13 70 || exit 0
+  local what="Yohane Linux 0 (snowhalation)"; [ -n "$DESKTOP" ] && what="Yohane Linux 0 (snowhalation) with the Xfce desktop"
+  whiptail --title "$TITLE" --yesno "This installs $what, a Devuan-based system built on libniji, to a disk of this machine.\n\nThe disk you choose will be ERASED.\n\nContinue?" 13 70 || exit 0
   list=$(disks); n=$(printf '%s\n' "$list" | grep -c .)
-  [ "$n" -gt 0 ] || die "no disk to install to was found (Yohane needs a writable disk of at least 4 GiB)."
+  [ "$n" -gt 0 ] || die "no disk to install to was found (Yohane needs a writable disk of at least $MINGIB GiB)."
   while IFS='|' read -r name size model; do choices+=("$name" "$size  $model"); done <<< "$list"
   DISK=$(whiptail --title "$TITLE" --menu "Install to which disk? It will be erased." 16 70 8 "${choices[@]}" 3>&1 1>&2 2>&3) || exit 0
   whiptail --title "$TITLE" --defaultno --yesno "Erase $DISK and install Yohane Linux on it?\n\nEverything on $DISK will be lost." 10 70 || exit 0
@@ -99,7 +110,10 @@ ask() {
     whiptail --title "$TITLE" --msgbox "The passwords were empty or didn't match. Try again." 8 70
   done
   RPWHASH=$(printf '%s\n' "$p1" | openssl passwd -6 -stdin 2>/dev/null) || RPWHASH=$(mkpasswd_fallback "$p1")
-  if whiptail --title "$TITLE" --yesno "Create a user account too? It can use sudo.\n\nssh doesn't accept root's password, so without a user you log in on the console first (or add an ssh key for root)." 12 70; then
+  if [ -n "$DESKTOP" ]; then
+    whiptail --title "$TITLE" --msgbox "Now a user account for the desktop. It can use sudo.\n\nThe desktop's login screen doesn't let root log in, so this account is the one you log in with." 11 70
+  fi
+  if [ -n "$DESKTOP" ] || whiptail --title "$TITLE" --yesno "Create a user account too? It can use sudo.\n\nssh doesn't accept root's password, so without a user you log in on the console first (or add an ssh key for root)." 12 70; then
     USERNAME=$(whiptail --title "$TITLE" --inputbox "User name (lower case):" 9 70 3>&1 1>&2 2>&3) || exit 0
     while :; do
       p1=$(whiptail --title "$TITLE" --passwordbox "Password for $USERNAME:" 9 70 3>&1 1>&2 2>&3) || exit 0
@@ -126,6 +140,8 @@ fi
 case "$HOST" in ''|*[!a-zA-Z0-9-]*) die "hostname \"$HOST\" may only use letters, digits and -";; esac
 [ -e "/usr/share/zoneinfo/$TZONE" ] || die "unknown time zone $TZONE"
 [ -z "$USERNAME" ] || case "$USERNAME" in [a-z_]*) ;; *) die "user name \"$USERNAME\" must start with a lower-case letter";; esac
+[ -z "$USERNAME" ] || [ -n "$UPWHASH" ] || die "user $USERNAME needs a password (--user-password-hash)"
+[ -z "$DESKTOP" ] || [ -n "$USERNAME" ] || die "the desktop needs a user account (--user NAME --user-password-hash HASH): its login screen doesn't let root in"
 
 # ---------------------------------------------------------------- disk
 say "Partitioning $DISK..."
@@ -159,6 +175,8 @@ say "Configuring the new system..."
 in_t dpkg --purge live-boot live-boot-initramfs-tools || true
 rm -f $T/etc/profile.d/yohane-install.sh $T/usr/sbin/yohane-install $T/etc/issue.yohane-live
 [ -e $T/etc/init.d/yohane-live ] && { in_t update-rc.d -f yohane-live remove; rm -f $T/etc/init.d/yohane-live; }
+# the desktop medium's live system keeps LightDM off (the installer needs the console); the installed system starts it
+if [ -n "$DESKTOP" ] && [ -e $T/etc/init.d/lightdm ]; then in_t update-rc.d lightdm enable || die "couldn't switch LightDM on"; fi
 printf 'UUID=%s / ext4 errors=remount-ro 0 1\nUUID=%s /boot/efi vfat umask=0077 0 1\n' "$UROOT" "$UESP" > $T/etc/fstab
 echo "$HOST" > $T/etc/hostname
 sed -i "s/^127\.0\.1\.1\s.*/127.0.1.1\t$HOST/" $T/etc/hosts
@@ -176,7 +194,8 @@ else
   in_t passwd -l root
 fi
 if [ -n "$USERNAME" ]; then
-  in_t useradd -m -s /bin/bash -G sudo "$USERNAME" || die "couldn't create user $USERNAME"
+  groups=sudo; [ -n "$DESKTOP" ] && groups=sudo,audio,video
+  in_t useradd -m -s /bin/bash -G "$groups" "$USERNAME" || die "couldn't create user $USERNAME"
   printf '%s:%s\n' "$USERNAME" "$UPWHASH" | chroot $T chpasswd -e >> "$LOG" 2>&1 || die "couldn't set $USERNAME's password"
 fi
 rm -f $T/etc/ssh/ssh_host_*; in_t ssh-keygen -A

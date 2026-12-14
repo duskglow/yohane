@@ -1,7 +1,7 @@
 #!/bin/bash
 # mkiso: build Yohane Linux's installer ISO (UEFI), unprivileged.
 #
-#   tools/mkiso --archive URL --keyring-file F [--final-source LINE] [--test-key PUBKEY --test-disk DEV] OUTDIR
+#   tools/mkiso --archive URL --keyring-file F [--desktop] [--final-source LINE] [--test-key PUBKEY --test-disk DEV] OUTDIR
 #
 # Installs the "snowhalation" suite of the archive at URL into a live system with tools/mkimage --release
 # --squashfs: the same packages as tools/mkdisk's image, plus live-boot and what tools/yohane-install needs.
@@ -18,11 +18,17 @@
 # /etc/init.d/yohane-live) and runs the installer; the installed system gets its own root password, ssh host
 # keys and machine id from tools/yohane-install.
 #
+# --desktop makes the desktop medium (decision 44): the same system plus the Xfce desktop, LightDM, X and PulseAudio
+# ($DESKTOP_PKGS). /etc/yohane-desktop marks it for yohane-install, which then asks for a user account (LightDM
+# doesn't let root in) and switches LightDM on in the installed system; the live system keeps it off, so the
+# installer has the console.
 # --final-source: the apt sources line for the live and installed systems (default the public archive).
 # --test-key PUBKEY --test-disk DEV make a TEST medium, not for release: root's authorized_keys in the live system
-# (so also in the installed one) get PUBKEY, and the default menu entry installs to DEV unattended and powers off.
+# (so also in the installed one) get PUBKEY, and the default menu entry installs to DEV unattended and powers off
+# (a desktop test medium also makes the user "tester", password locked: the test sets one).
 set -euo pipefail
-ARCHIVE=""; KEYRING=""; TESTKEY=""; TESTDISK=""
+ARCHIVE=""; KEYRING=""; TESTKEY=""; TESTDISK=""; DESKTOP=""
+DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils"
 FINAL="deb https://apt.yohanelinux.com snowhalation main"
 while [ $# -gt 1 ]; do
   case "$1" in
@@ -31,10 +37,11 @@ while [ $# -gt 1 ]; do
     --final-source) FINAL=$2; shift 2;;
     --test-key) TESTKEY=$2; shift 2;;
     --test-disk) TESTDISK=$2; shift 2;;
+    --desktop) DESKTOP=1; shift;;
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
 done
-OUT=${1:?usage: mkiso --archive URL --keyring-file F [--final-source LINE] [--test-key PUBKEY --test-disk DEV] OUTDIR}
+OUT=${1:?usage: mkiso --archive URL --keyring-file F [--desktop] [--final-source LINE] [--test-key PUBKEY --test-disk DEV] OUTDIR}
 [ -n "$ARCHIVE" ] && [ -r "$KEYRING" ] || { echo "mkiso: need --archive and a readable --keyring-file" >&2; exit 2; }
 [ -z "$TESTKEY$TESTDISK" ] || { [ -r "$TESTKEY" ] && [ -n "$TESTDISK" ]; } || { echo "mkiso: --test-key and --test-disk go together" >&2; exit 2; }
 for t in mksquashfs mkfs.vfat mmd mcopy; do
@@ -62,12 +69,18 @@ GRUB_TERMINAL="console serial"
 GRUB_SERIAL_COMMAND="serial --unit=0 --speed=115200"'
 MODS="part_gpt part_msdos fat iso9660 ext2 normal linux search search_label configfile echo test all_video efi_gop gfxterm serial terminal"
 
+desk=(); extra=""; what="Yohane Linux 0 (snowhalation)"; testuser=""
+if [ -n "$DESKTOP" ]; then
+  extra=",$DESKTOP_PKGS"; what="Yohane Linux 0 desktop (snowhalation)"; testuser=" yohane.user=tester"
+  desk=(--hook 'echo "Yohane Linux desktop medium (tools/mkiso --desktop)" > "$1/etc/yohane-desktop"'
+        --hook 'chroot "$1" update-rc.d lightdm disable >/dev/null')
+fi
 testhooks=()
-[ -z "$TESTKEY" ] || testhooks=(--hook "mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
+[ -z "$TESTKEY" ] || testhooks=(--hook"mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
 
 "$T"/mkimage --no-mirror --release --squashfs --hostname yohane \
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
-  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl" \
+  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl$extra" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
   --hook "printf '%s\\n' '$DEFGRUB' > \"\$1/etc/default/grub\"" \
   --hook 'mkdir -p "$1/boot/grub/x86_64-efi" && cp "$1"/usr/lib/grub/x86_64-efi/*.mod "$1"/usr/lib/grub/x86_64-efi/*.lst "$1/boot/grub/x86_64-efi/"' \
@@ -77,6 +90,7 @@ testhooks=()
   --hook "install -m 755 \"$W/yohane-install\" \"\$1/usr/sbin/yohane-install\" && install -m 755 \"$W/yohane-live\" \"\$1/etc/init.d/yohane-live\" && install -m 644 \"$W/yohane-install-profile.sh\" \"\$1/etc/profile.d/yohane-install.sh\" && chroot \"\$1\" update-rc.d yohane-live defaults >/dev/null" \
   --hook 'rm -f "$1"/etc/ssh/ssh_host_*; : > "$1/etc/machine-id"; rm -f "$1/var/lib/dbus/machine-id"' \
   --hook "chroot \"\$1\" passwd -l root >/dev/null" \
+  "${desk[@]}" \
   "${testhooks[@]}" \
   --hook "rm -f \"\$1\"/etc/apt/sources.list.d/*.list; printf '%s\n' '$FINAL' > \"\$1/etc/apt/sources.list\"" \
   "$W/live"
@@ -92,10 +106,10 @@ entry() {   # entry TITLE EXTRA-ARGS CONSOLES
   printf 'set timeout=5\nserial --unit=0 --speed=115200\nterminal_input console serial\nterminal_output console serial\n'
   if [ -n "$TESTDISK" ]; then
     entry "TEST: install to $TESTDISK unattended, then power off" \
-      "noeject yohane.install=auto yohane.disk=$TESTDISK yohane.hostname=yohane-test yohane.after=poweroff" "console=tty0 console=ttyS0,115200"
+      "noeject yohane.install=auto yohane.disk=$TESTDISK yohane.hostname=yohane-test$testuser yohane.after=poweroff" "console=tty0 console=ttyS0,115200"
   fi
-  entry "Install Yohane Linux 0 (snowhalation)" "" "console=ttyS0,115200 console=tty0"
-  entry "Install Yohane Linux 0 (snowhalation), serial console" "" "console=tty0 console=ttyS0,115200"
+  entry "Install $what" "" "console=ttyS0,115200 console=tty0"
+  entry "Install $what, serial console" "" "console=tty0 console=ttyS0,115200"
 } > "$W/iso/boot/grub/grub.cfg"
 
 # the EFI system partition image
