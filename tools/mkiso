@@ -76,7 +76,7 @@ if [ -n "$DESKTOP" ]; then
         --hook 'chroot "$1" update-rc.d lightdm disable >/dev/null')
 fi
 testhooks=()
-[ -z "$TESTKEY" ] || testhooks=(--hook"mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
+[ -z "$TESTKEY" ] || testhooks=(--hook "mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
 
 "$T"/mkimage --no-mirror --release --squashfs --hostname yohane \
   --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
