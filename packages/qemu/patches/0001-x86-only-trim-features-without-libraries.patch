@@ -1,0 +1,991 @@
+Description: x86 only; no Xen, SPICE, user mode, network storage and other features without libraries
+ The system emulators are x86 only for now (qemu-system-x86, and qemu-system-data with the x86
+ firmware): the other targets' firmware needs cross compilers Yohane doesn't build yet.
+ Yohane doesn't build these features' libraries yet (Ceph, GlusterFS, iSCSI, NFS, libblkio, PMDK, RDMA,
+ SPICE, virglrenderer, SDL, libcacard, usbredir, VDE, brlapi, Capstone, PipeWire, JACK, Xen). Their
+ configure comments become --disable, and qemu-system-xen, qemu-system-modules-spice, qemu-user,
+ qemu-user-static and qemu-user-binfmt are dropped. See packages/qemu/README.md.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control-in	2026-12-15 14:55:04.703957038 +0000
++++ b/debian/control-in	2026-12-15 14:55:04.792957037 +0000
+@@ -25,13 +25,13 @@
+ # iasl (from acpica-tools) is used only in a single test these days, not for building
+ # acpica-tools,
+ # libcapstone is in universe in ubuntu
+-:debian:# --enable-capstone
++:debian:# --disable-capstone
+ :debian: libcapstone-dev,
+ # --enable-linux-aio	linux-any
+  libaio-dev            [linux-any],
+ # libsndio is in universe in ubuntu
+ # --disable-sndio
+-# --audio-drv-list=pipewire,pa,alsa,jack,oss,sdl	:system-arch-linux:
++# --audio-drv-list=pa,alsa,oss	:system-arch-linux:
+  libjack-dev    [:system-arch-linux:],
+  libpulse-dev   [:system-arch:],
+  libasound2-dev [:system-arch-linux:],
+@@ -40,9 +40,9 @@
+ # --enable-attr
+ # --enable-bpf	 :system-arch-linux:
+  libbpf-dev	[:system-arch-linux:],
+-# --enable-blkio	:system-arch-linux-64:
++# --disable-blkio	:system-arch-linux-64:
+  libblkio-dev	       [:system-arch-linux-64:],
+-# --enable-brlapi	:system-arch:
++# --disable-brlapi	:system-arch:
+  libbrlapi-dev         [:system-arch:],
+ # --enable-virtfs	:system-arch-linux:
+ # needed for virtfs
+@@ -59,53 +59,53 @@
+ # --enable-gtk --enable-vte	:system-arch:
+  libgtk-3-dev    [:system-arch:],
+  libvte-2.91-dev [:system-arch:],
+-# --enable-libiscsi
++# --disable-libiscsi
+  libiscsi-dev,
+ # --enable-curses	:system-arch:
+  libncurses-dev        [:system-arch:],
+-# --enable-virglrenderer	:system-arch-linux:
++# --disable-virglrenderer	:system-arch-linux:
+  libvirglrenderer-dev          [:system-arch-linux:],
+ # --enable-opengl	:system-arch-linux:
+  libepoxy-dev [:system-arch-linux:],
+  libdrm-dev   [:system-arch-linux:],
+  libgbm-dev   [:system-arch-linux:],
+-# --enable-libnfs
++# --disable-libnfs
+  libnfs-dev,
+ # --enable-numa	:system-arch-linux:
+  libnuma-dev   [:system-arch-linux:],
+-# --enable-smartcard	 :system-arch:
++# --disable-smartcard	 :system-arch:
+  libcacard-dev		[:system-arch:],
+ # --enable-pixman	 :system-arch:
+  libpixman-1-dev	[:system-arch:],
+-# --enable-rbd		amd64 arm64 loong64 mips64el ppc64el riscv64 s390x
++# --disable-rbd		amd64 arm64 loong64 mips64el ppc64el riscv64 s390x
+  librbd-dev            [amd64 arm64 loong64 mips64el ppc64el riscv64 s390x],
+ # gluster is 64bit-only: #1039604
+-# --enable-glusterfs	 :system-arch-linux-64:
++# --disable-glusterfs	 :system-arch-linux-64:
+  libglusterfs-dev	[:system-arch-linux-64:],
+ # --enable-vnc-sasl	 :system-arch:
+  libsasl2-dev		[:system-arch:],
+-# --enable-sdl	:system-arch:
++# --disable-sdl	:system-arch:
+  libsdl2-dev [:system-arch:],
+ # --enable-seccomp	amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+  libseccomp-dev        [amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x],
+ # --enable-slirp	 :system-arch:
+  libslirp-dev		[:system-arch:],
+-# --enable-spice	 :spice-arch:
++# --disable-spice	 :spice-arch:
+  libspice-server-dev	[:spice-arch:],
+-# --enable-rdma		linux-any
++# --disable-rdma		linux-any
+  librdmacm-dev [linux-any], libibverbs-dev [linux-any], libibumad-dev [linux-any],
+ # --enable-linux-io-uring	linux-any
+  liburing-dev                  [linux-any],
+ # --enable-libusb	:system-arch-linux:
+  libusb-1.0-0-dev      [:system-arch-linux:],
+-# --enable-usb-redir	:system-arch-linux:
++# --disable-usb-redir	:system-arch-linux:
+  libusbredirparser-dev [:system-arch-linux:],
+ # --enable-libssh
+  libssh-dev,
+ # --enable-zstd
+  libzstd-dev,
+ # vde is debian-only since ubuntu/vde2 is in universe
+-:debian:# --enable-vde	 :system-arch:
++:debian:# --disable-vde	 :system-arch:
+ :debian: libvdeplug-dev	[:system-arch:],
+  libxen-dev [linux-amd64],
+ # --enable-nettle	 :system-arch:
+@@ -119,7 +119,7 @@
+  libjpeg-dev	[:system-arch:],
+ # --enable-png	 :system-arch:
+  libpng-dev	[:system-arch:],
+-# --enable-libpmem	amd64 arm64
++# --disable-libpmem	amd64 arm64
+  libpmem-dev           [amd64 arm64],
+ # --enable-kvm		:system-arch-linux:
+ # --enable-vhost-net	:system-arch-linux:	# is it really linux-specific?
+@@ -199,14 +199,7 @@
+ Multi-Arch: foreign
+ Build-Profiles: <!pkg.qemu.omit-system>
+ Depends: ${misc:Depends},
+- qemu-system-arm,
+- qemu-system-mips,
+- qemu-system-ppc,
+- qemu-system-riscv,
+- qemu-system-s390x,
+- qemu-system-sparc,
+- qemu-system-x86,
+- qemu-system-misc
++ qemu-system-x86
+ Description: QEMU full system emulation binaries
+  QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+  CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+@@ -225,14 +218,7 @@
+ # we need to ensure qemu-block-extra is upgraded with qemu-system-* or qemu-utils
+  qemu-system-any (= ${binary:Version}) [:system-arch:] | qemu-utils (= ${binary:Version}),
+ Enhances: qemu-utils,
+- qemu-system-arm,
+- qemu-system-mips,
+- qemu-system-ppc,
+- qemu-system-riscv,
+- qemu-system-s390x,
+- qemu-system-sparc,
+- qemu-system-x86,
+- qemu-system-misc,
++ qemu-system-x86
+ :debian:Provides: qemu-block-supplemental [amd64 arm64 ppc64el riscv64 s390x],
+ Description: extra block backend modules for qemu-system and qemu-utils
+  QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+@@ -336,20 +322,6 @@
+  This package is not a management/control/GUI interface for qemu, use something
+  else (like virt-manager) for that.
+ 
+-Package: qemu-system-modules-spice
+-Architecture: :spice-arch:
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${misc:Depends}, ${shlibs:Depends},
+-# spice modules depends on ui-opengl
+- qemu-system-modules-opengl (= ${binary:Version}),
+-# we need to ensure qemu-system-modules-spice is upgraded with qemu-system-*
+- qemu-system-any (= ${binary:Version}),
+-Replaces: qemu-system-common (<< 1:8.1.0+ds-1~exp2~)
+-Breaks:   qemu-system-common (<< 1:8.1.0+ds-1~exp2~)
+-Description: QEMU full system emulation binaries (spice display modules)
+- This package provides optional spice display (qxl and spice-app) and audio
+- support modules for QEMU full system emulation (qemu-system-*) packages.
+-
+ Package: qemu-system-modules-opengl
+ Architecture: :system-arch:
+ Build-Profiles: <!pkg.qemu.omit-system>
+@@ -363,215 +335,6 @@
+  system emulation (qemu-system-*) packages.  It also provides D-Bus display
+  type.
+ 
+-Package: qemu-system-misc
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends},
+- qemu-system-common (= ${binary:Version}),
+- qemu-system-data (>> ${source:Upstream-Version}~),
+-# depends on qemu-system-riscv & -s390x since 9.1.1 for now to avoid breaking
+-# existing setups which used to get riscv&s390 binaries from -misc.
+-# Downgrade to Recommends for one release cycle once tests are fixed
+- qemu-system-riscv,
+-:debian: qemu-system-s390x,
+-Recommends: qemu-utils,
+-# alpha uses vgabios
+-# alpha m68k sh4 uses bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (miscellaneous)
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- various other hardware which did not made into separate packages.
+- Emulators for the following architectures are provided:
+-  ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-arm
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# aarch64 arm uses bootroms
+- ipxe-qemu,
+-# for now virtio-vga won't check arch and insist on vgabios-virtio.bin
+- seabios,
+- qemu-efi-aarch64, qemu-efi-arm,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (arm)
+- QEMU is a fast processor emulator: currently the package supports
+- ARM emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following arm hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-mips
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# all mips targets uses vgabios and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (mips)
+- QEMU is a fast processor emulator: currently the package supports
+- MIPS emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following mips hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-ppc
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# ppc targets use vgabios-stdvga and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (ppc)
+- QEMU is a fast processor emulator: currently the package supports
+- PowerPC emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following PowerPC hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-riscv
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends},
+- qemu-system-common (= ${binary:Version}),
+- qemu-system-data (>> ${source:Upstream-Version}~),
+- opensbi (>> 1.5.1-1~),
+-Recommends: qemu-utils,
+- ipxe-qemu,
+-Breaks:   qemu-system-data (<< 1:9.1.0+ds-4~), qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Replaces: qemu-system-data (<< 1:9.1.0+ds-4~), qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (riscv)
+- QEMU is a fast processor emulator: currently the package supports
+- riscv emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following riscv hardware: ${qemu:archlist}.
+-
+-Package: qemu-system-s390x
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-:debian:Breaks:   qemu-system-misc (<< 1:9.1.0+ds-9~)
+-:debian:Replaces: qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (s390x)
+- QEMU is a fast processor emulator: currently the package supports
+- s390x emulation. By using dynamic translation it achieves reasonable
+- speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following s390x hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-sparc
+-Architecture: :system-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# sparc64 uses vgabios-stdvga and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (sparc)
+- QEMU is a fast processor emulator: currently the package supports
+- SPARC emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following sparc hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+ :ubuntu:# xen support generally is disabled on ubuntu, for a while we used
+ :ubuntu:# an extra build with xen enabled. In the meantime Debian followed that
+ :ubuntu:# approach but with a different name, so add a transitional until
+@@ -596,7 +359,6 @@
+ Recommends: qemu-utils,
+  ovmf,
+  qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [:spice-arch:],
+  qemu-system-modules-opengl (= ${binary:Version}),
+  qemu-block-extra (= ${binary:Version}),
+ :ubuntu: cpu-checker,
+@@ -619,95 +381,6 @@
+  On x86 host hardware this package also enables KVM kernel virtual machine
+  usage on systems which supports it.
+ 
+-Package: qemu-system-xen
+-Architecture: amd64
+-Multi-Arch: no
+-Build-Profiles: <!pkg.qemu.omit-system-xen>
+-# do we really need qemu-system-data? keymaps only?
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-data (>> ${source:Upstream-Version}~),
+- seabios, ipxe-qemu
+-Recommends: qemu-utils,
+- ovmf,
+-:ubuntu:# For the transition from the former qemu-system-x86-xen name
+-:ubuntu:Breaks: qemu-system-x86-xen (<<1:7.0+dfsg-7ubuntu1)
+-:ubuntu:Replaces: qemu-system-x86-xen (<<1:7.0+dfsg-7ubuntu1)
+-:ubuntu:Provides: qemu-system-x86-xen
+-Description: QEMU full system emulation (Xen helper package)
+- This package provides the i386 system emulation binary to work
+- together with the Xen hypervisor for some types of DomUs.
+- This package is not useful by its own.
+-
+-Package: qemu-user
+-Architecture: :user-arch:
+-Multi-Arch: foreign
+-Built-Using: ${built-using}
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends}
+-Breaks:   qemu-user-static (<< 1:9.1.0), qemu-user-binfmt (<< 1:9.1.0)
+-Replaces: qemu-user-static (<< 1:9.1.0), qemu-user-binfmt (<< 1:9.1.0)
+-Recommends: qemu-user-binfmt
+-Description: QEMU user mode emulation (static binaries)
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides statically linked user mode emulation binaries.
+- In user mode QEMU can launch Linux processes compiled for one CPU
+- on another CPU.
+- .
+- If qemu-user-binfmt package is also installed, it will register binary
+- format handlers from this qemu-user package with the kernel automatically
+- so it will be possible to run foreign binaries directly.  Without
+- qemu-user-binfmt, it is possible to register certain binfmt(s) by using:
+-     cat /usr/share/qemu/binfmt.d/qemu-ARCH.conf \
+-       > /proc/sys/fs/binfmt_misc/register
+-
+-# remove this package in favour of qemu-user-binfmt in the future
+-Package: qemu-user-static
+-Architecture: :user-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends},
+- qemu-user (>= ${binary:Version}), qemu-user-binfmt (>= ${binary:Version})
+-Section: oldlibs
+-Description: QEMU user mode emulation (compat/transitional package)
+- In the past, this package provided statically-built qemu user-mode emulation
+- binaries. Now this functionality is provided by qemu-user package, and this
+- package just to help migration to qemu-user.
+- .
+- This package provides old/compatibility symlinks from qemu-user-static binaries
+- pointing to corresponding qemu-user binaries, and old qemu-debootstrap script.
+- Neither of these should be used in practice.
+- .
+- Please remove this package once you ensure nothing is using the old interfaces.
+-
+-Package: qemu-user-binfmt
+-Architecture: :user-arch:
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends}, qemu-user (= ${binary:Version})
+-Breaks:   qemu-user-static (<< 1:9.1.0)
+-Replaces: qemu-user-static (<< 1:9.1.0)
+-# Recommend systemd for binfmt-misc registration
+-Recommends: systemd
+-# When qemu-user-static is removed, this package should provide it,
+-# since the old user-static provided automatic binfmt registration
+-#Provides: qemu-user-static
+-Description: QEMU user mode binfmt registration for qemu-user
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides binfmt support registration for the user-mode emulation
+- binaries from qemu-user.  This package does not contain additional binaries,
+- just (sym)links to binfmt registration data in /usr/lib/binfmt.d/ so it is
+- picked up automatically by, eg, systemd.  Actual files are provided by
+- qemu-user package.
+-
+ Package: qemu-utils
+ Architecture: :utils-arch:
+ Multi-Arch: foreign
+--- a/debian/control	2026-12-15 14:55:04.703957038 +0000
++++ b/debian/control	2026-12-15 14:55:04.810957037 +0000
+@@ -24,13 +24,13 @@
+ # iasl (from acpica-tools) is used only in a single test these days, not for building
+ # acpica-tools,
+ # libcapstone is in universe in ubuntu
+-# --enable-capstone
++# --disable-capstone
+  libcapstone-dev,
+ # --enable-linux-aio	linux-any
+  libaio-dev            [linux-any],
+ # libsndio is in universe in ubuntu
+ # --disable-sndio
+-# --audio-drv-list=pipewire,pa,alsa,jack,oss,sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --audio-drv-list=pa,alsa,oss	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libjack-dev    [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libpulse-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libasound2-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+@@ -39,9 +39,9 @@
+ # --enable-attr
+ # --enable-bpf	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libbpf-dev	[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-blkio	amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64
++# --disable-blkio	amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64
+  libblkio-dev	       [amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64],
+-# --enable-brlapi	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-brlapi	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libbrlapi-dev         [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-virtfs	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+ # needed for virtfs
+@@ -58,53 +58,53 @@
+ # --enable-gtk --enable-vte	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libgtk-3-dev    [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libvte-2.91-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-libiscsi
++# --disable-libiscsi
+  libiscsi-dev,
+ # --enable-curses	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libncurses-dev        [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-virglrenderer	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-virglrenderer	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libvirglrenderer-dev          [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-opengl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libepoxy-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libdrm-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libgbm-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-libnfs
++# --disable-libnfs
+  libnfs-dev,
+ # --enable-numa	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libnuma-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-smartcard	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-smartcard	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libcacard-dev		[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-pixman	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libpixman-1-dev	[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-rbd		amd64 arm64 loong64 mips64el ppc64el riscv64 s390x
++# --disable-rbd		amd64 arm64 loong64 mips64el ppc64el riscv64 s390x
+  librbd-dev            [amd64 arm64 loong64 mips64el ppc64el riscv64 s390x],
+ # gluster is 64bit-only: #1039604
+-# --enable-glusterfs	 amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64
++# --disable-glusterfs	 amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64
+  libglusterfs-dev	[amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64],
+ # --enable-vnc-sasl	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libsasl2-dev		[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libsdl2-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-seccomp	amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+  libseccomp-dev        [amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x],
+ # --enable-slirp	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libslirp-dev		[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-spice	 amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64
++# --disable-spice	 amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64
+  libspice-server-dev	[amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+-# --enable-rdma		linux-any
++# --disable-rdma		linux-any
+  librdmacm-dev [linux-any], libibverbs-dev [linux-any], libibumad-dev [linux-any],
+ # --enable-linux-io-uring	linux-any
+  liburing-dev                  [linux-any],
+ # --enable-libusb	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libusb-1.0-0-dev      [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-usb-redir	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-usb-redir	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libusbredirparser-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-libssh
+  libssh-dev,
+ # --enable-zstd
+  libzstd-dev,
+ # vde is debian-only since ubuntu/vde2 is in universe
+-# --enable-vde	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
++# --disable-vde	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libvdeplug-dev	[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+  libxen-dev [linux-amd64],
+ # --enable-nettle	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+@@ -118,7 +118,7 @@
+  libjpeg-dev	[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+ # --enable-png	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+  libpng-dev	[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
+-# --enable-libpmem	amd64 arm64
++# --disable-libpmem	amd64 arm64
+  libpmem-dev           [amd64 arm64],
+ # --enable-kvm		amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+ # --enable-vhost-net	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64	# is it really linux-specific?
+@@ -194,14 +194,7 @@
+ Multi-Arch: foreign
+ Build-Profiles: <!pkg.qemu.omit-system>
+ Depends: ${misc:Depends},
+- qemu-system-arm,
+- qemu-system-mips,
+- qemu-system-ppc,
+- qemu-system-riscv,
+- qemu-system-s390x,
+- qemu-system-sparc,
+- qemu-system-x86,
+- qemu-system-misc
++ qemu-system-x86
+ Description: QEMU full system emulation binaries
+  QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+  CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+@@ -220,14 +213,7 @@
+ # we need to ensure qemu-block-extra is upgraded with qemu-system-* or qemu-utils
+  qemu-system-any (= ${binary:Version}) [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64] | qemu-utils (= ${binary:Version}),
+ Enhances: qemu-utils,
+- qemu-system-arm,
+- qemu-system-mips,
+- qemu-system-ppc,
+- qemu-system-riscv,
+- qemu-system-s390x,
+- qemu-system-sparc,
+- qemu-system-x86,
+- qemu-system-misc,
++ qemu-system-x86
+ Provides: qemu-block-supplemental [amd64 arm64 ppc64el riscv64 s390x],
+ Description: extra block backend modules for qemu-system and qemu-utils
+  QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+@@ -300,20 +286,6 @@
+  This package is not a management/control/GUI interface for qemu, use something
+  else (like virt-manager) for that.
+ 
+-Package: qemu-system-modules-spice
+-Architecture: amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${misc:Depends}, ${shlibs:Depends},
+-# spice modules depends on ui-opengl
+- qemu-system-modules-opengl (= ${binary:Version}),
+-# we need to ensure qemu-system-modules-spice is upgraded with qemu-system-*
+- qemu-system-any (= ${binary:Version}),
+-Replaces: qemu-system-common (<< 1:8.1.0+ds-1~exp2~)
+-Breaks:   qemu-system-common (<< 1:8.1.0+ds-1~exp2~)
+-Description: QEMU full system emulation binaries (spice display modules)
+- This package provides optional spice display (qxl and spice-app) and audio
+- support modules for QEMU full system emulation (qemu-system-*) packages.
+-
+ Package: qemu-system-modules-opengl
+ Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+ Build-Profiles: <!pkg.qemu.omit-system>
+@@ -327,215 +299,6 @@
+  system emulation (qemu-system-*) packages.  It also provides D-Bus display
+  type.
+ 
+-Package: qemu-system-misc
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends},
+- qemu-system-common (= ${binary:Version}),
+- qemu-system-data (>> ${source:Upstream-Version}~),
+-# depends on qemu-system-riscv & -s390x since 9.1.1 for now to avoid breaking
+-# existing setups which used to get riscv&s390 binaries from -misc.
+-# Downgrade to Recommends for one release cycle once tests are fixed
+- qemu-system-riscv,
+- qemu-system-s390x,
+-Recommends: qemu-utils,
+-# alpha uses vgabios
+-# alpha m68k sh4 uses bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (miscellaneous)
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- various other hardware which did not made into separate packages.
+- Emulators for the following architectures are provided:
+-  ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-arm
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# aarch64 arm uses bootroms
+- ipxe-qemu,
+-# for now virtio-vga won't check arch and insist on vgabios-virtio.bin
+- seabios,
+- qemu-efi-aarch64, qemu-efi-arm,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (arm)
+- QEMU is a fast processor emulator: currently the package supports
+- ARM emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following arm hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-mips
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# all mips targets uses vgabios and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (mips)
+- QEMU is a fast processor emulator: currently the package supports
+- MIPS emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following mips hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-ppc
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# ppc targets use vgabios-stdvga and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (ppc)
+- QEMU is a fast processor emulator: currently the package supports
+- PowerPC emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following PowerPC hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-riscv
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends},
+- qemu-system-common (= ${binary:Version}),
+- qemu-system-data (>> ${source:Upstream-Version}~),
+- opensbi (>> 1.5.1-1~),
+-Recommends: qemu-utils,
+- ipxe-qemu,
+-Breaks:   qemu-system-data (<< 1:9.1.0+ds-4~), qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Replaces: qemu-system-data (<< 1:9.1.0+ds-4~), qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (riscv)
+- QEMU is a fast processor emulator: currently the package supports
+- riscv emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following riscv hardware: ${qemu:archlist}.
+-
+-Package: qemu-system-s390x
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Breaks:   qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Replaces: qemu-system-misc (<< 1:9.1.0+ds-9~)
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (s390x)
+- QEMU is a fast processor emulator: currently the package supports
+- s390x emulation. By using dynamic translation it achieves reasonable
+- speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following s390x hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+-Package: qemu-system-sparc
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-system>
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-common (= ${binary:Version}), qemu-system-data (>> ${source:Upstream-Version}~),
+-Recommends: qemu-utils,
+-# sparc64 uses vgabios-stdvga and bootroms
+- seabios,
+- ipxe-qemu,
+- qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+- qemu-system-modules-opengl (= ${binary:Version}),
+- qemu-block-extra (= ${binary:Version}),
+-Suggests: samba, vde2,
+-Provides: ${qemu:Provides}
+-Conflicts: ${qemu:Conflicts}
+-Description: QEMU full system emulation binaries (sparc)
+- QEMU is a fast processor emulator: currently the package supports
+- SPARC emulation. By using dynamic translation it achieves
+- reasonable speed while being easy to port on new host CPUs.
+- .
+- This package provides the full system emulation binaries to emulate
+- the following sparc hardware: ${qemu:archlist}.
+- .
+- In system emulation mode QEMU emulates a full system, including a processor
+- and various peripherals.  It enables easier testing and debugging of system
+- code.  It can also be used to provide virtual hosting of several virtual
+- machines on a single server.
+-
+ 
+ Package: qemu-system-x86
+ Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+@@ -547,7 +310,6 @@
+ Recommends: qemu-utils,
+  ovmf,
+  qemu-system-gui (= ${binary:Version}),
+- qemu-system-modules-spice (= ${binary:Version}) [amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
+  qemu-system-modules-opengl (= ${binary:Version}),
+  qemu-block-extra (= ${binary:Version}),
+ Suggests: samba, vde2,
+@@ -569,91 +331,6 @@
+  On x86 host hardware this package also enables KVM kernel virtual machine
+  usage on systems which supports it.
+ 
+-Package: qemu-system-xen
+-Architecture: amd64
+-Multi-Arch: no
+-Build-Profiles: <!pkg.qemu.omit-system-xen>
+-# do we really need qemu-system-data? keymaps only?
+-Depends: ${shlibs:Depends}, ${misc:Depends}, qemu-system-data (>> ${source:Upstream-Version}~),
+- seabios, ipxe-qemu
+-Recommends: qemu-utils,
+- ovmf,
+-Description: QEMU full system emulation (Xen helper package)
+- This package provides the i386 system emulation binary to work
+- together with the Xen hypervisor for some types of DomUs.
+- This package is not useful by its own.
+-
+-Package: qemu-user
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Built-Using: ${built-using}
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends}
+-Breaks:   qemu-user-static (<< 1:9.1.0), qemu-user-binfmt (<< 1:9.1.0)
+-Replaces: qemu-user-static (<< 1:9.1.0), qemu-user-binfmt (<< 1:9.1.0)
+-Recommends: qemu-user-binfmt
+-Description: QEMU user mode emulation (static binaries)
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides statically linked user mode emulation binaries.
+- In user mode QEMU can launch Linux processes compiled for one CPU
+- on another CPU.
+- .
+- If qemu-user-binfmt package is also installed, it will register binary
+- format handlers from this qemu-user package with the kernel automatically
+- so it will be possible to run foreign binaries directly.  Without
+- qemu-user-binfmt, it is possible to register certain binfmt(s) by using:
+-     cat /usr/share/qemu/binfmt.d/qemu-ARCH.conf \
+-       > /proc/sys/fs/binfmt_misc/register
+-
+-# remove this package in favour of qemu-user-binfmt in the future
+-Package: qemu-user-static
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends},
+- qemu-user (>= ${binary:Version}), qemu-user-binfmt (>= ${binary:Version})
+-Section: oldlibs
+-Description: QEMU user mode emulation (compat/transitional package)
+- In the past, this package provided statically-built qemu user-mode emulation
+- binaries. Now this functionality is provided by qemu-user package, and this
+- package just to help migration to qemu-user.
+- .
+- This package provides old/compatibility symlinks from qemu-user-static binaries
+- pointing to corresponding qemu-user binaries, and old qemu-debootstrap script.
+- Neither of these should be used in practice.
+- .
+- Please remove this package once you ensure nothing is using the old interfaces.
+-
+-Package: qemu-user-binfmt
+-Architecture: amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
+-Multi-Arch: foreign
+-Build-Profiles: <!pkg.qemu.omit-user>
+-Depends: ${misc:Depends}, qemu-user (= ${binary:Version})
+-Breaks:   qemu-user-static (<< 1:9.1.0)
+-Replaces: qemu-user-static (<< 1:9.1.0)
+-# Recommend systemd for binfmt-misc registration
+-Recommends: systemd
+-# When qemu-user-static is removed, this package should provide it,
+-# since the old user-static provided automatic binfmt registration
+-#Provides: qemu-user-static
+-Description: QEMU user mode binfmt registration for qemu-user
+- QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+- CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+- S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+- translation it achieves reasonable speed while being easy to port on new host
+- CPUs.
+- .
+- This package provides binfmt support registration for the user-mode emulation
+- binaries from qemu-user.  This package does not contain additional binaries,
+- just (sym)links to binfmt registration data in /usr/lib/binfmt.d/ so it is
+- picked up automatically by, eg, systemd.  Actual files are provided by
+- qemu-user package.
+-
+ Package: qemu-utils
+ Architecture: alpha amd64 arm arm64 armel armhf hppa i386 loong64 m68k mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sh4 sparc sparc64 x32
+ Multi-Arch: foreign
+--- a/debian/control.mk	2026-12-15 14:55:04.703957038 +0000
++++ b/debian/control.mk	2026-12-15 14:55:04.814957038 +0000
+@@ -73,7 +73,8 @@
+ # For each of ${system-archlist-*}, optional:
+ #  system-alias-$qcpu   - aliases for this qemu architecture
+ 
+-system-packages := arm mips ppc riscv s390x sparc x86 misc
++# Yohane: x86 only for now (cross compilers for the other targets' firmware come later)
++system-packages := x86
+ 
+ system-archlist-arm := aarch64 arm
+ system-alias-aarch64 := arm64
+--- a/debian/rules	2026-12-15 14:55:04.719957038 +0000
++++ b/debian/rules	2026-12-15 14:55:04.814957038 +0000
+@@ -159,6 +159,7 @@
+ 		--$(if $(filter qemu-guest-agent,${BUILD_PACKAGES}),enable,disable)-guest-agent \
+ 		--disable-user --disable-linux-user \
+ 		--enable-tools \
++		$(if ${enable-system},--target-list=i386-softmmu$(comma)x86_64-softmmu) \
+ 		--disable-xen \
+ 		--enable-modules \
+ 		$(if ${enable-system},--enable-module-upgrades) \
+@@ -733,6 +734,8 @@
+ 	build-indep pre-install-indep install-indep binary-indep
+ $(addprefix build-  , ${sysdata-components}): | b
+ $(addprefix install-, ${sysdata-components}): | ${sysdataidir}
++# Yohane: only the firmware that needs no cross compiler but x86's (x86 only for now)
++sysdata-components := $(filter x86-optionrom qboot misc html,${sysdata-components})
+ build-indep: $(addprefix build-, ${sysdata-components})
+ pre-install-indep:
+ 	dh_testroot
