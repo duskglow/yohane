@@ -15,3 +15,6 @@ package, so the build failed at install-deps.
 
 **Restore** when libniji (or Yohane) provides precompiled locales, or the tests' locale setup generates the few
 locales they need with libniji's `localedef`.
+
+**Test result (2026-12-15, oknc).** 17 of 18 tests pass. test_languages fails because its simulated system locale, en_IE.UTF-8,
+isn't installed without locales-all: the daemon reports C in its place. Expected from this trim; not a libniji bug.
