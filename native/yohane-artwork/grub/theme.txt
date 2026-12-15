@@ -1,0 +1,53 @@
+# Yohane Linux GRUB theme.
+# The background is 1920x1080 art with a translucent panel on the left (x 205-1070, y 390-890 at 1920x1080).
+# Everything is placed in percentages, and the background is stretched, so the menu stays inside the panel at any
+# resolution.
+
+title-text: ""
+desktop-image: "background.jpg"
+desktop-image-scale-method: "stretch"
+desktop-color: "#e2566f"
+message-font: "Yohane Rounded Bold 20"
+message-color: "#ffffff"
+
++ boot_menu {
+  left = 12.5%
+  top = 39.5%
+  width = 42.5%
+  height = 34%
+  item_font = "Yohane Rounded Bold 26"
+  item_color = "#ffffff"
+  selected_item_font = "Yohane Rounded Bold 26"
+  selected_item_color = "#5c1e46"
+  item_height = 48
+  item_padding = 22
+  item_spacing = 8
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ label {
+  id = "__timeout__"
+  left = 12.5%
+  top = 76%
+  width = 42.5%
+  height = 28
+  align = "center"
+  font = "Yohane Rounded Bold 20"
+  color = "#ffffff"
+  text = "Booting the selected entry in %d seconds"
+}
+
++ label {
+  left = 12.5%
+  top = 79%
+  width = 42.5%
+  height = 28
+  align = "center"
+  font = "Yohane Rounded Regular 20"
+  color = "#ffecf2"
+  text = "Arrow keys choose, Enter boots, e edits, c opens a command line"
+}

@@ -1,0 +1,45 @@
+Source: yohane-artwork
+Section: misc
+Priority: optional
+Maintainer: Yohane Linux Maintainers <aqours@koiren.ai>
+Build-Depends: debhelper-compat (= 13),
+               fonts-comfortaa,
+               grub-common,
+               python3,
+               python3-pil,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://yohanelinux.com
+Vcs-Browser: https://github.com/duskglow/yohane/tree/main/native/yohane-artwork
+Vcs-Git: https://github.com/duskglow/yohane.git
+
+Package: yohane-artwork
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends},
+Description: Yohane Linux artwork: GRUB theme, wallpaper and mascot
+ The Yohane Linux mascot and stage art: a GRUB theme with the boot menu on the
+ stage panel, the login screen background, and desktop wallpapers.
+ .
+ The artwork is not free software. All rights are reserved by its owner, and
+ it may be redistributed only as part of Yohane Linux. A system derived from
+ Yohane Linux should drop this package.
+
+Package: yohane-desktop-settings
+Architecture: all
+Multi-Arch: foreign
+Depends: fonts-comfortaa,
+         yohane-artwork (= ${source:Version}),
+         ${misc:Depends},
+Enhances: grub-common,
+          lightdm-gtk-greeter,
+          xfdesktop4,
+Description: Yohane Linux desktop look
+ Turns on the Yohane Linux artwork for the desktop image:
+  - the GRUB theme (/etc/default/grub.d/yohane-theme.cfg; update-grub runs on
+    install and removal),
+  - the LightDM GTK greeter background, with the login box on the stage panel,
+  - the Xfce desktop wallpaper, as a system-wide default users can change.
+ .
+ Removing this package goes back to the plain defaults and leaves the artwork
+ installed.

@@ -1,0 +1,6 @@
+yohane-artwork (1) snowhalation; urgency=medium
+
+  * First version: GRUB theme on the stage art, LightDM greeter background,
+    Xfce wallpaper with the mascot, and yohane-desktop-settings to turn them on.
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Tue, 15 Dec 2026 03:00:00 +0000

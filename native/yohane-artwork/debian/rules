@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+# yohane-artwork: the pieces that can be made are made here, from the art and the fonts.
+
+COMFORTAA := /usr/share/fonts/truetype/comfortaa
+THEME := debian/yohane-artwork/usr/share/grub/themes/yohane
+IMAGES := debian/yohane-artwork/usr/share/images/yohane
+WALL := debian/yohane-artwork/usr/share/backgrounds/yohane
+SETTINGS := debian/yohane-desktop-settings
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	python3 -I tools/mkpill.py build
+	grub-mkfont -n "Yohane Rounded" -s 26 -o build/comfortaa-bold-26.pf2 $(COMFORTAA)/Comfortaa-Bold.ttf
+	grub-mkfont -n "Yohane Rounded" -s 20 -o build/comfortaa-bold-20.pf2 $(COMFORTAA)/Comfortaa-Bold.ttf
+	grub-mkfont -n "Yohane Rounded" -s 20 -o build/comfortaa-regular-20.pf2 $(COMFORTAA)/Comfortaa-Regular.ttf
+	python3 -I tools/mkwall.py art/mascot.webp build/yohane-1920x1080.jpg 1920 1080
+	python3 -I tools/mkwall.py art/mascot.webp build/yohane-2560x1440.jpg 2560 1440
+	python3 -I xfce/mkdesktopxml.py /usr/share/backgrounds/yohane/yohane-1920x1080.jpg > build/xfce4-desktop.xml
+
+override_dh_auto_clean:
+	rm -rf build
+
+override_dh_auto_install:
+	install -D -m 644 grub/theme.txt $(THEME)/theme.txt
+	install -D -m 644 art/stage.jpg $(THEME)/background.jpg
+	install -m 644 build/select_w.png build/select_c.png build/select_e.png build/*.pf2 $(THEME)/
+	install -D -m 644 art/stage.jpg $(IMAGES)/login-background.jpg
+	install -D -m 644 art/mascot.webp $(IMAGES)/mascot.webp
+	install -D -m 644 build/yohane-1920x1080.jpg $(WALL)/yohane-1920x1080.jpg
+	install -m 644 build/yohane-2560x1440.jpg $(WALL)/
+	install -D -m 644 grub/yohane-theme.cfg $(SETTINGS)/etc/default/grub.d/yohane-theme.cfg
+	install -D -m 644 lightdm/50_yohane.conf $(SETTINGS)/usr/share/lightdm/lightdm-gtk-greeter.conf.d/50_yohane.conf
+	install -D -m 644 build/xfce4-desktop.xml $(SETTINGS)/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
