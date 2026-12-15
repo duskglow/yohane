@@ -8,9 +8,10 @@ yohane-linux-tools source, in place. Only debian/control and debian/changelog ch
 - gcc-multilib leaves Build-Depends: perf uses it only for the optional 32-bit perf-read-vdso32 helper and skips that
   helper without a 32-bit compiler; Yohane's gcc is built without biarch.
 
-debian/control.md5sum covers the templates and debian/bin/gencontrol.py, not debian/control, so Debian's rules
+debian/control.md5sum covers the templates, debian/bin/gencontrol.py and debian/build/version-info (the changelog's
+Source, Version and Distribution), not debian/control; its version-info line is updated to ours, so Debian's rules
 don't regenerate control. Everything else (Debian's patches, rules, rules.real, rules.d) is Debian's, unchanged."""
-import re, sys, time
+import hashlib, re, sys, time
 
 src, version = sys.argv[1], sys.argv[2]
 KEEP = ["linux-perf", "bpftool", "linux-cpupower", "libcpupower1", "libcpupower-dev", "usbip", "rtla"]
@@ -45,4 +46,17 @@ entry = (f"yohane-linux-tools ({version}) snowhalation; urgency=medium\n\n"
          "    gcc-multilib (no 32-bit perf-read-vdso32 helper).\n\n"
          f" -- Yohane Linux Maintainers <aqours@koiren.ai>  {date}\n\n")
 open(c, "w").write(entry + old)
+
+# debian/control.md5sum also covers debian/build/version-info (Source, Version and Distribution from the
+# changelog); record ours, or Debian's rules regenerate debian/control from the templates (and stop on purpose).
+vi = f"Source: yohane-linux-tools\nVersion: {version}\nDistribution: snowhalation\n".encode()
+m = f"{src}/debian/control.md5sum"
+lines = open(m).read().split("\n")
+n = 0
+for i, l in enumerate(lines):
+    if l.endswith("  debian/build/version-info"):
+        lines[i] = hashlib.md5(vi).hexdigest() + "  debian/build/version-info"
+        n += 1
+assert n == 1, ("version-info", n)
+open(m, "w").write("\n".join(lines))
 print("ok", debver, "->", version, "packages:", " ".join(KEEP))
