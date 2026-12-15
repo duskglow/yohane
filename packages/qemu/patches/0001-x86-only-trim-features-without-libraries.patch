@@ -8,8 +8,8 @@ Description: x86 only; no Xen, SPICE, user mode, network storage and other featu
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control-in	2026-12-15 14:55:04.703957038 +0000
-+++ b/debian/control-in	2026-12-15 14:55:04.792957037 +0000
+--- a/debian/control-in	2026-12-15 15:01:30.825956636 +0000
++++ b/debian/control-in	2026-12-15 15:01:30.915956636 +0000
 @@ -25,13 +25,13 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
@@ -485,8 +485,8 @@ Forwarded: not-needed
  Package: qemu-utils
  Architecture: :utils-arch:
  Multi-Arch: foreign
---- a/debian/control	2026-12-15 14:55:04.703957038 +0000
-+++ b/debian/control	2026-12-15 14:55:04.810957037 +0000
+--- a/debian/control	2026-12-15 15:01:30.824956637 +0000
++++ b/debian/control	2026-12-15 15:01:30.930956637 +0000
 @@ -24,13 +24,13 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
@@ -958,8 +958,8 @@ Forwarded: not-needed
  Package: qemu-utils
  Architecture: alpha amd64 arm arm64 armel armhf hppa i386 loong64 m68k mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sh4 sparc sparc64 x32
  Multi-Arch: foreign
---- a/debian/control.mk	2026-12-15 14:55:04.703957038 +0000
-+++ b/debian/control.mk	2026-12-15 14:55:04.814957038 +0000
+--- a/debian/control.mk	2026-12-15 15:01:30.825956636 +0000
++++ b/debian/control.mk	2026-12-15 15:01:30.934956636 +0000
 @@ -73,7 +73,8 @@
  # For each of ${system-archlist-*}, optional:
  #  system-alias-$qcpu   - aliases for this qemu architecture
@@ -970,8 +970,8 @@ Forwarded: not-needed
  
  system-archlist-arm := aarch64 arm
  system-alias-aarch64 := arm64
---- a/debian/rules	2026-12-15 14:55:04.719957038 +0000
-+++ b/debian/rules	2026-12-15 14:55:04.814957038 +0000
+--- a/debian/rules	2026-12-15 15:01:30.841956637 +0000
++++ b/debian/rules	2026-12-15 15:01:30.934956636 +0000
 @@ -159,6 +159,7 @@
  		--$(if $(filter qemu-guest-agent,${BUILD_PACKAGES}),enable,disable)-guest-agent \
  		--disable-user --disable-linux-user \
@@ -989,3 +989,36 @@ Forwarded: not-needed
  build-indep: $(addprefix build-, ${sysdata-components})
  pre-install-indep:
  	dh_testroot
+--- a/debian/patches/series	2026-12-15 15:01:30.830956637 +0000
++++ b/debian/patches/series	2026-12-15 15:01:30.994956636 +0000
+@@ -15,3 +15,4 @@
+ slof-ensure-ld-is-called-with-C-locale.patch
+ qemu-img-options.patch
+ disable-pycotap.patch
++yohane-i386-roms-without-libgcc.patch
+--- /dev/null
++++ b/debian/patches/yohane-i386-roms-without-libgcc.patch
+@@ -0,0 +1,23 @@
++Description: build the x86 option ROMs without a 32-bit libgcc
++ The ROMs are freestanding (-ffreestanding -nostdlib -m16) and never link
++ libgcc, but configure's compiler probe links a test object with -lgcc.
++ Yohane builds gcc without biarch, so there is no 32-bit libgcc, and the
++ native compiler with -m32 failed the probe. Skip that link test for i386.
++Author: Yohane Linux Maintainers <aqours@koiren.ai>
++Forwarded: not-needed
++
++--- a/configure	2026-12-15 15:01:30.989956637 +0000
+++++ b/configure	2026-12-15 15:01:30.989956637 +0000
++@@ -1588,8 +1588,11 @@
++     write_c_skeleton
++     case $1 in
++       *-softmmu)
+++        # Yohane: the i386 option ROMs are freestanding and never link libgcc; Yohane's gcc has no 32-bit
+++        # libgcc (no biarch), so the native compiler with -m32 is enough for them.
++         if do_compiler "$target_cc" $target_cflags -o $TMPO -c $TMPC &&
++-          do_compiler "$target_cc" $target_cflags -r -nostdlib -o "${TMPDIR1}/${TMPB}2.o" "$TMPO" -lgcc; then
+++          { test "$target_arch" = i386 ||
+++          do_compiler "$target_cc" $target_cflags -r -nostdlib -o "${TMPDIR1}/${TMPB}2.o" "$TMPO" -lgcc; }; then
++           got_cross_cc=yes
++           break
++         fi

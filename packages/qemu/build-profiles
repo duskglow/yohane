@@ -1,1 +1,1 @@
-pkg.qemu.use-upstream-vdso
+pkg.qemu.use-upstream-vdso nocheck

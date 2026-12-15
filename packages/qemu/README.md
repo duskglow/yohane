@@ -32,6 +32,14 @@ It's also built without the features whose libraries Yohane doesn't build yet:
 the packages above are dropped. `drop-build-deps` drops their libraries. `build-profiles` sets Debian's own
 `pkg.qemu.use-upstream-vdso`, so the user-mode vdso cross compilers aren't needed (there's no user mode anyway).
 
+0001 also adds `debian/patches/yohane-i386-roms-without-libgcc.patch` (to qemu's `configure`): the x86 option ROMs
+are freestanding (`-ffreestanding -nostdlib -m16`) and never link libgcc, but configure's compiler probe links a test
+object with `-lgcc`. Yohane's gcc has no 32-bit libgcc (no biarch), so the native compiler with `-m32` failed the
+probe and the ROMs were skipped ("config.mak: No such file or directory"). The patch skips that link test for i386.
+
+`build-profiles` also sets `nocheck`, for now: qemu's test suite needs `qemu-system-data` installed, which only
+exists once this build's own indep half is in. Drop `nocheck` (and bump `revision`) once it is.
+
 `qemu-system-data` is Yohane's own build (the indep stage), not imported: Debian's would need Debian's unpatched
 qemu source in the release next to ours.
 
