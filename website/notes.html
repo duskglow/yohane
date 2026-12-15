@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,42 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
       <a href="#alpha3.1">Alpha 3.1 &middot; desktop essentials, Yohane look</a>
       <a href="#alpha3">Alpha 3 &middot; desktop installer</a>
       <a href="#archive-2026-12-14">Archive update &middot; Xfce desktop</a>
       <a href="#archive-2026-12-13d">Archive update &middot; test suites back</a>
-      <a href="#archive-2026-12-13c">Archive update &middot; graphics, GTK 4</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="alpha3.11" class="release">
+    <h2>Alpha 3.11: the boot menu theme on every machine</h2>
+    <p class="when">15 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3.11/">images/alpha3.11/</a></p>
+    <p class="lead">A very small fix to <a href="#alpha3.1">alpha 3.1</a>. Yohane's themed boot menu only showed on
+      machines with a serial port. Most PCs and virtual machines, including a default Proxmox VM, don't have one,
+      and got GRUB's plain text menu instead, both on the desktop ISO and on the installed system. The login screen
+      and the desktop weren't affected.</p>
+    <h3>What changed</h3>
+    <ul>
+      <li>GRUB sent its menu to the screen and to the serial console with one command, and GRUB applies that command
+        all or nothing: with no serial port, the whole command failed and the screen stayed on the plain menu. Now
+        the screen always gets the themed menu, and the serial console is added only when there is a serial
+        port.</li>
+      <li>The desktop installer ISO is rebuilt with the fix. The server ISO and disk image are alpha 3.1's, unchanged
+        (they have no themed menu).</li>
+      <li>A system installed from alpha 3.1 gets the fix with <code>sudo apt update &amp;&amp; sudo apt
+        full-upgrade</code> (<code>yohane-desktop-settings</code> 5), which also rewrites the boot menu.</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Our earlier tests always gave the virtual machine a serial port, so they never saw this. The desktop ISO went
+      through alpha 3.1's full install test again, and now the ISO and the installed system are also booted with no
+      serial port, as a check in every desktop test from here on. The theme showed both times.</p>
+  </section>
+
   <section id="alpha3.1" class="release">
     <h2>Alpha 3.1: desktop essentials and the Yohane look</h2>
     <p class="when">15 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
@@ -226,53 +251,6 @@ apt full-upgrade</code></pre>
     </ul>
   </section>
 
-  <section id="archive-2026-12-13c" class="release">
-    <h2>Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</h2>
-    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Yohane has the base a desktop is built on: OpenGL and Vulkan drivers, the X server and GTK 4. There
-      isn't a desktop yet, but graphical programs can run. This update also brings a new libniji snapshot with
-      significant speed-ups, and scipy. Upgrade to get it:</p>
-<pre><code>apt update
-apt full-upgrade</code></pre>
-    <h3>New</h3>
-    <ul>
-      <li><strong>Graphics drivers (mesa 25.0).</strong> OpenGL, OpenGL ES, EGL and Vulkan for Intel, AMD and
-        NVIDIA (nouveau) hardware and for virtual machines, plus software rendering (llvmpipe and lavapipe) where
-        there's no GPU. VA-API video decoding comes with <code>mesa-va-drivers</code> and libva.
-        <code>libglx0</code> and <code>libegl1</code> can be installed now.</li>
-      <li><strong>The X server.</strong> Xorg, Xvfb (a virtual X server for tests and headless use) and Xwayland, with
-        libepoxy and the X utilities.</li>
-      <li><strong>GTK 4</strong>, with GStreamer and its base plugins, colord, SANE scanner support and the
-        codecs they use (Ogg, Vorbis, Opus, Theora). GTK 2 can be installed now too, and graphviz is back with its
-        GTK output.</li>
-      <li><strong>scipy</strong>, held back since the printing update, is in the archive: libniji fixed the bug that
-        broke its error messages (<a href="https://github.com/duskglow/libniji/issues/34">libniji#34</a>).</li>
-      <li><strong>libniji snapshot 2026-12-13.1</strong>, with significant speed-ups and more to come. Long-double
-        maths functions such as <code>powl</code> and <code>sinhl</code> are 50 to 70 times faster; parsing numbers
-        with <code>strtod</code> is up to 14 times faster; <code>scanf</code> and <code>printf</code> are faster;
-        large programs such as vim start with about a third of the work; and programs give unused memory back to the
-        system. It also fixes the header issues that held mesa
-        (<a href="https://github.com/duskglow/libniji/issues/33">libniji#33</a>,
-        <a href="https://github.com/duskglow/libniji/issues/35">libniji#35</a>).</li>
-    </ul>
-    <p>Before shipping, we checked the new libniji more thoroughly than usual, because it changes how memory is
-      allocated. A virtual machine ran our usual set of about 60 checks on the old and the new library, with the same
-      results. 33 packages that lean hard on the C library, from perl and python to git, curl and icu, were rebuilt
-      with their test suites, and all matched their published builds. Then a system upgraded to this update started
-      Xvfb, and GTK 4 drew a window with OpenGL (through EGL and mesa), with Vulkan (lavapipe) and with Cairo.
-      graphviz drew a graph, and scipy reported its errors correctly. No program crashed.</p>
-    <h3>Known issues</h3>
-    <ul>
-      <li>No desktop environment yet: that's next (Xfce). There's no window manager, so the X server is mostly
-        useful headless (Xvfb) for now.</li>
-      <li>Some packages were built without their test suites, because the tests need programs that weren't built
-        yet (Xvfb, the Weston compositor). They'll be rebuilt with their tests.</li>
-      <li>A few optional pieces still wait for their libraries: <code>colord-sensor-argyll</code> (argyll),
-        <code>mesa-opencl-icd</code> (an OpenCL loader), Intel's VA-API drivers in <code>va-driver-all</code>, and
-        the SDL demos and Qt test tools of libvisual and v4l-utils.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -280,6 +258,7 @@ apt full-upgrade</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
         <tr><td class="date">12 December 2026</td><td><a href="notes/archive-2026-12-12b.html">Archive update: printing</a></td></tr>
