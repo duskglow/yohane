@@ -76,7 +76,9 @@ if [ -n "$DESKTOP" ]; then
   extra=",$DESKTOP_PKGS"; what="Yohane Linux 0 desktop (snowhalation)"; testuser=" yohane.user=tester"
   desk=(--hook 'echo "Yohane Linux desktop medium (tools/mkiso --desktop)" > "$1/etc/yohane-desktop"'
         --hook 'chroot "$1" update-rc.d lightdm disable >/dev/null'
-        --hook "cp -r \"\$1/usr/share/grub/themes/yohane\" \"$W/theme\"")
+        --hook "cp -r \"\$1/usr/share/grub/themes/yohane\" \"$W/theme\" && chmod -R a+rwX \"$W/theme\"")
+  # (Hooks run as root in the build namespace, so the copy belongs to a subordinate UID; world-writable, the
+  # EXIT trap can remove it.)
   # The medium's own boot menu uses the Yohane GRUB theme (yohane-artwork, pulled in by yohane-desktop-settings),
   # so its EFI image also needs the graphical menu and image modules.
   MODS="$MODS gfxmenu png jpeg font"
