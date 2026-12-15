@@ -38,8 +38,7 @@ are freestanding (`-ffreestanding -nostdlib -m16`) and never link libgcc, but co
 object with `-lgcc`. Yohane's gcc has no 32-bit libgcc (no biarch), so the native compiler with `-m32` failed the
 probe and the ROMs were skipped ("config.mak: No such file or directory"). The patch skips that link test for i386.
 
-`build-profiles` also sets `nocheck`, for now: qemu's test suite needs `qemu-system-data` installed, which only
-exists once this build's own indep half is in. Drop `nocheck` (and bump `revision`) once it is.
+`build-profiles` set `nocheck` for the first build (+1yohane1): qemu's test suite needs `qemu-system-data` installed, which only existed once that build's own indep half was in. Revision 2 drops `nocheck`; the tests run.
 
 `qemu-system-data` is Yohane's own build (the indep stage), not imported: Debian's would need Debian's unpatched
 qemu source in the release next to ours.

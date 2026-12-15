@@ -1,0 +1,26 @@
+Description: debian/control: build with rustc and cargo, not rustc-web
+ Debian builds Thunderbird with rustc-web, a newer Rust packaged beside the
+ one the rest of the release uses. Yohane's own rustc is already 1.95, newer
+ than the 1.90 Thunderbird needs, so it builds with that.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/control
++++ b/debian/control
+@@ -7,7 +7,7 @@
+ Build-Depends:
+  bash-completion,
+  bzip2,
+- cargo-web (>= 1.90.0),
++ cargo (>= 1.90.0),
+  cbindgen-web (>= 0.29.4),
+  clang,
+  debhelper-compat (= 13),
+@@ -45,7 +45,7 @@
+  nasm,
+  nodejs (>= 12.22.0),
+  python3,
+- rustc-web (>= 1.90.0),
++ rustc (>= 1.90.0),
+  unzip,
+  zip,
+  zlib1g-dev,
