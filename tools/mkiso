@@ -116,7 +116,7 @@ entry() {   # entry TITLE EXTRA-ARGS CONSOLES
     mkdir -p "$W/iso/boot/grub/themes" && cp -r "$W/theme" "$W/iso/boot/grub/themes/yohane"
     printf 'set timeout=5\nserial --unit=0 --speed=115200\n'
     for f in "$W"/theme/*.pf2; do printf 'loadfont /boot/grub/themes/yohane/%s\n' "$(basename "$f")"; done
-    printf 'set gfxmode=auto\nterminal_input console serial\nterminal_output gfxterm serial\n'
+    printf 'set gfxmode=1920x1080,1280x800,1024x768,auto\nterminal_input console serial\nterminal_output gfxterm serial\n'
     printf 'set theme=/boot/grub/themes/yohane/theme.txt\n'
   else
     printf 'set timeout=5\nserial --unit=0 --speed=115200\nterminal_input console serial\nterminal_output console serial\n'

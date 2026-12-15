@@ -1,3 +1,12 @@
+yohane-artwork (3) snowhalation; urgency=medium
+
+  * yohane-theme.cfg: set GRUB_GFXMODE to a list of common modes before
+    auto. GRUB's auto choice fails under OVMF with QEMU's standard VGA
+    (gfxterm: "glyphs too large to fit on screen"), and the themed menu
+    fell back to text. A GRUB_GFXMODE the admin set is kept.
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Tue, 15 Dec 2026 06:30:00 +0000
+
 yohane-artwork (2) snowhalation; urgency=medium
 
   * yohane-theme.cfg: switch GRUB's screen output to gfxterm, which a theme
