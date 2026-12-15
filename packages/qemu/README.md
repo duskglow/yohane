@@ -29,7 +29,8 @@ It's also built without the features whose libraries Yohane doesn't build yet:
 
 0001 does this in `debian/control` and `debian/control-in` (which `control` is generated from): each feature's
 `# --enable-X` comment, which `debian/extract-config-opts` turns into a configure option, becomes `# --disable-X`, and
-the packages above are dropped. `drop-build-deps` drops their libraries. `build-profiles` sets Debian's own
+the packages above are dropped. The `.install` lists lose the modules those features would have made (SDL, JACK and
+PipeWire audio, the virgl GPU devices and `vhost-user-gpu`, braille, USB redirection, smartcard). `drop-build-deps` drops their libraries. `build-profiles` sets Debian's own
 `pkg.qemu.use-upstream-vdso`, so the user-mode vdso cross compilers aren't needed (there's no user mode anyway).
 
 0001 also adds `debian/patches/yohane-i386-roms-without-libgcc.patch` (to qemu's `configure`): the x86 option ROMs
