@@ -217,6 +217,17 @@ menuentry "Yohane Linux 0 (snowhalation)" {
   initrd /initrd.img
 }
 EOF
+# The desktop gets update-grub's menu instead, which loads the Yohane GRUB theme (yohane-desktop-settings). If
+# update-grub fails, the plain menu above stays.
+if [ -n "$DESKTOP" ]; then
+  cp $T/boot/grub/grub.cfg $T/boot/grub/grub.cfg.yohane-install
+  if in_t update-grub; then
+    rm -f $T/boot/grub/grub.cfg.yohane-install
+  else
+    mv $T/boot/grub/grub.cfg.yohane-install $T/boot/grub/grub.cfg
+    echo "yohane-install: update-grub failed; kept the plain boot menu" >> "$LOG"
+  fi
+fi
 espcfg="search --no-floppy --fs-uuid --set=root $UROOT
 set prefix=(\$root)/boot/grub
 configfile /boot/grub/grub.cfg"

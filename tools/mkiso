@@ -28,7 +28,7 @@
 # (a desktop test medium also makes the user "tester", password locked: the test sets one).
 set -euo pipefail
 ARCHIVE=""; KEYRING=""; TESTKEY=""; TESTDISK=""; DESKTOP=""
-DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils"
+DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils,yohane-desktop-settings"
 FINAL="deb https://apt.yohanelinux.com snowhalation main"
 while [ $# -gt 1 ]; do
   case "$1" in
@@ -73,7 +73,11 @@ desk=(); extra=""; what="Yohane Linux 0 (snowhalation)"; testuser=""
 if [ -n "$DESKTOP" ]; then
   extra=",$DESKTOP_PKGS"; what="Yohane Linux 0 desktop (snowhalation)"; testuser=" yohane.user=tester"
   desk=(--hook 'echo "Yohane Linux desktop medium (tools/mkiso --desktop)" > "$1/etc/yohane-desktop"'
-        --hook 'chroot "$1" update-rc.d lightdm disable >/dev/null')
+        --hook 'chroot "$1" update-rc.d lightdm disable >/dev/null'
+        --hook "cp -r \"\$1/usr/share/grub/themes/yohane\" \"$W/theme\"")
+  # The medium's own boot menu uses the Yohane GRUB theme (yohane-artwork, pulled in by yohane-desktop-settings),
+  # so its EFI image also needs the graphical menu and image modules.
+  MODS="$MODS gfxmenu png jpeg font"
 fi
 testhooks=()
 [ -z "$TESTKEY" ] || testhooks=(--hook "mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
@@ -103,7 +107,16 @@ entry() {   # entry TITLE EXTRA-ARGS CONSOLES
   printf 'menuentry "%s" {\n  linux /live/vmlinuz boot=live net.ifnames=0 %s %s\n  initrd /live/initrd.img\n}\n' "$1" "$3" "$2"
 }
 {
-  printf 'set timeout=5\nserial --unit=0 --speed=115200\nterminal_input console serial\nterminal_output console serial\n'
+  if [ -d "$W/theme" ]; then
+    # Desktop medium: the themed menu on the screen (gfxterm), the plain one on the serial console.
+    mkdir -p "$W/iso/boot/grub/themes" && cp -r "$W/theme" "$W/iso/boot/grub/themes/yohane"
+    printf 'set timeout=5\nserial --unit=0 --speed=115200\n'
+    for f in "$W"/theme/*.pf2; do printf 'loadfont /boot/grub/themes/yohane/%s\n' "$(basename "$f")"; done
+    printf 'set gfxmode=auto\nterminal_input console serial\nterminal_output gfxterm serial\n'
+    printf 'set theme=/boot/grub/themes/yohane/theme.txt\n'
+  else
+    printf 'set timeout=5\nserial --unit=0 --speed=115200\nterminal_input console serial\nterminal_output console serial\n'
+  fi
   if [ -n "$TESTDISK" ]; then
     entry "TEST: install to $TESTDISK unattended, then power off" \
       "noeject yohane.install=auto yohane.disk=$TESTDISK yohane.hostname=yohane-test$testuser yohane.after=poweroff" "console=tty0 console=ttyS0,115200"
