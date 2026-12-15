@@ -206,6 +206,9 @@ rm -f $T/etc/ssh/ssh_host_*; in_t ssh-keygen -A
 say "Installing the boot loader..."
 in_t update-initramfs -u -k all || die "update-initramfs failed"
 mkdir -p $T/boot/grub
+# GRUB's own font where update-grub's menu looks for it ($prefix/fonts), as grub-install would put it; without
+# it the gfxterm menu starts with "file /boot/grub/fonts/unicode.pf2 not found".
+[ -f $T/usr/share/grub/unicode.pf2 ] && mkdir -p $T/boot/grub/fonts && cp $T/usr/share/grub/unicode.pf2 $T/boot/grub/fonts/
 cat > $T/boot/grub/grub.cfg <<EOF
 set timeout=3
 serial --unit=0 --speed=115200
