@@ -34,6 +34,10 @@ Yohane's security posture. When a package's policy (systemd's `SystemCallFilter=
 allow-list, a hardening default) conflicts with Yohane's, Yohane changes the package. This is never a reason to
 weaken Yohane.
 
+The one exception is the **kernel**. Its ABI is famously stable, and Yohane does not interfere with it
+without a very good reason. The bar is very high, but it is not closed: a good enough reason can still
+justify it.
+
 **mseal.** libniji seals its trusted locale and loader mappings with `mseal` (TRUST-MSEAL). Under a seccomp filter
 that does not allow the call, it would be killed, so libniji skips sealing in any filtered process. Yohane's policy
 is that services under systemd's filter groups seal on any kernel that supports `mseal`, so the groups services use
@@ -46,7 +50,7 @@ must allow it.
   `systemd-analyze syscall-filter @default | grep -w mseal` or in `seccomp-util.c`. If it has gone, patch it back in.
 - **A systemd-init variant of Yohane (a future Debian- or Ubuntu-based one):** this is where the policy really
   applies, since services there run under `SystemCallFilter=`. An older systemd (Ubuntu 24.04's 255 lacks `mseal`
-  even in `@known`) gets a patch adding it to `@default`, along with a libseccomp that knows the call. Allowing it
+  even in `@known`; a Debian 13 or Ubuntu 25.04+ base already carries 257 or later) gets a patch adding it to `@default`, along with a libseccomp that knows the call. Allowing it
   costs nothing on kernels without `mseal`: the call just returns `ENOSYS`.
 
 Yohane itself boots sysvinit, so on the stock system no service runs under these groups today. The filters a
