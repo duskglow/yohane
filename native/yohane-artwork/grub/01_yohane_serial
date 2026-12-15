@@ -1,0 +1,9 @@
+#! /bin/sh
+# Installed by yohane-desktop-settings. GRUB's menu goes to the graphical screen (gfxterm), where the Yohane theme
+# shows. When /etc/default/grub also asks for the serial console (Yohane's images do), this adds it, but only if the
+# machine has a serial port at boot: GRUB's terminal commands fail as a whole on a missing terminal, so a plain
+# "terminal_output gfxterm serial" left most PCs and virtual machines (no serial port) on the plain text menu.
+# See /etc/default/grub.d/yohane-theme.cfg, which sets YOHANE_GRUB_SERIAL.
+set -e
+[ -n "${YOHANE_GRUB_SERIAL:-}" ] || exit 0
+printf 'if %s; then\n  terminal_input --append serial\n  terminal_output --append serial\nfi\n' "$YOHANE_GRUB_SERIAL"

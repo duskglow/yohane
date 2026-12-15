@@ -32,5 +32,6 @@ override_dh_auto_install:
 	install -D -m 644 build/yohane-1920x1080.jpg $(WALL)/yohane-1920x1080.jpg
 	install -m 644 build/yohane-2560x1440.jpg $(WALL)/
 	install -D -m 644 grub/yohane-theme.cfg $(SETTINGS)/etc/default/grub.d/yohane-theme.cfg
+	install -D -m 755 grub/01_yohane_serial $(SETTINGS)/etc/grub.d/01_yohane_serial
 	install -D -m 644 lightdm/50_yohane.conf $(SETTINGS)/usr/share/lightdm/lightdm-gtk-greeter.conf.d/50_yohane.conf
 	install -D -m 644 build/xfce4-desktop.xml $(SETTINGS)/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml

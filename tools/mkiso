@@ -112,11 +112,14 @@ entry() {   # entry TITLE EXTRA-ARGS CONSOLES
 }
 {
   if [ -d "$W/theme" ]; then
-    # Desktop medium: the themed menu on the screen (gfxterm), the plain one on the serial console.
+    # Desktop medium: the themed menu on the screen (gfxterm), the plain one on the serial console if there is a
+    # serial port. Not "terminal_output gfxterm serial": it fails as a whole without a serial port (most PCs
+    # and VMs), and the screen kept GRUB's plain text menu.
     mkdir -p "$W/iso/boot/grub/themes" && cp -r "$W/theme" "$W/iso/boot/grub/themes/yohane"
-    printf 'set timeout=5\nserial --unit=0 --speed=115200\n'
+    printf 'set timeout=5\n'
     for f in "$W"/theme/*.pf2; do printf 'loadfont /boot/grub/themes/yohane/%s\n' "$(basename "$f")"; done
-    printf 'set gfxmode=1920x1080,1280x800,1024x768,auto\nterminal_input console serial\nterminal_output gfxterm serial\n'
+    printf 'set gfxmode=1920x1080,1280x800,1024x768,auto\nterminal_input console\nterminal_output gfxterm\n'
+    printf 'if serial --unit=0 --speed=115200; then\n  terminal_input --append serial\n  terminal_output --append serial\nfi\n'
     printf 'set theme=/boot/grub/themes/yohane/theme.txt\n'
   else
     printf 'set timeout=5\nserial --unit=0 --speed=115200\nterminal_input console serial\nterminal_output console serial\n'

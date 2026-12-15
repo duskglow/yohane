@@ -1,3 +1,13 @@
+yohane-artwork (5) snowhalation; urgency=medium
+
+  * GRUB: the themed menu on machines without a serial port. GRUB's
+    terminal_output fails as a whole when one terminal is missing, so
+    "gfxterm serial" left most PCs and VMs on the plain text menu. The
+    screen now always gets gfxterm; the new /etc/grub.d/01_yohane_serial
+    adds the serial console only when the port exists at boot.
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Tue, 15 Dec 2026 13:00:00 +0000
+
 yohane-artwork (4) snowhalation; urgency=medium
 
   * GRUB theme: whole-number percentages. GRUB's theme parser rejects
