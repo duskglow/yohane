@@ -1,3 +1,11 @@
+yohane-artwork (4) snowhalation; urgency=medium
+
+  * GRUB theme: whole-number percentages. GRUB's theme parser rejects
+    12.5% ("error: unrecognized number") and dropped the whole theme, so
+    the menu came up as plain text on the graphical screen.
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Tue, 15 Dec 2026 07:45:00 +0000
+
 yohane-artwork (3) snowhalation; urgency=medium
 
   * yohane-theme.cfg: set GRUB_GFXMODE to a list of common modes before

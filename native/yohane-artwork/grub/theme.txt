@@ -1,7 +1,8 @@
 # Yohane Linux GRUB theme.
 # The background is 1920x1080 art with a translucent panel on the left (x 205-1070, y 390-890 at 1920x1080).
 # Everything is placed in percentages, and the background is stretched, so the menu stays inside the panel at any
-# resolution.
+# resolution. Whole percentages only: GRUB's theme parser stops at a decimal point ("unrecognized number") and
+# drops the whole theme.
 
 title-text: ""
 desktop-image: "background.jpg"
@@ -11,9 +12,9 @@ message-font: "Yohane Rounded Bold 20"
 message-color: "#ffffff"
 
 + boot_menu {
-  left = 12.5%
-  top = 39.5%
-  width = 42.5%
+  left = 13%
+  top = 40%
+  width = 42%
   height = 34%
   item_font = "Yohane Rounded Bold 26"
   item_color = "#ffffff"
@@ -31,9 +32,9 @@ message-color: "#ffffff"
 
 + label {
   id = "__timeout__"
-  left = 12.5%
+  left = 13%
   top = 76%
-  width = 42.5%
+  width = 42%
   height = 28
   align = "center"
   font = "Yohane Rounded Bold 20"
@@ -42,9 +43,9 @@ message-color: "#ffffff"
 }
 
 + label {
-  left = 12.5%
+  left = 13%
   top = 79%
-  width = 42.5%
+  width = 42%
   height = 28
   align = "center"
   font = "Yohane Rounded Regular 20"
