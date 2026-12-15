@@ -18,7 +18,9 @@
 # /etc/init.d/yohane-live) and runs the installer; the installed system gets its own root password, ssh host
 # keys and machine id from tools/yohane-install.
 #
-# --desktop makes the desktop medium (decision 44): the same system plus the Xfce desktop, LightDM, X and PulseAudio
+# --desktop makes the desktop medium (decision 44): the same system plus the Xfce desktop, LightDM, X, PulseAudio, the
+# desktop essentials of decision 45 (editor, viewers, archiver, network and power management, polkit agent) and the
+# Yohane look (yohane-desktop-settings)
 # ($DESKTOP_PKGS). /etc/yohane-desktop marks it for yohane-install, which then asks for a user account (LightDM
 # doesn't let root in) and switches LightDM on in the installed system; the live system keeps it off, so the
 # installer has the console.
@@ -28,7 +30,7 @@
 # (a desktop test medium also makes the user "tester", password locked: the test sets one).
 set -euo pipefail
 ARCHIVE=""; KEYRING=""; TESTKEY=""; TESTDISK=""; DESKTOP=""
-DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils,yohane-desktop-settings"
+DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils,yohane-desktop-settings,alsa-utils,pavucontrol,mousepad,ristretto,atril,xarchiver,zip,unzip,galculator,xfce4-screenshooter,xfce4-taskmanager,xfce4-notifyd,xfce4-power-manager,upower,light-locker,xdg-user-dirs,gvfs,gvfs-backends,udisks2,network-manager,network-manager-gnome,mate-polkit"
 FINAL="deb https://apt.yohanelinux.com snowhalation main"
 while [ $# -gt 1 ]; do
   case "$1" in
