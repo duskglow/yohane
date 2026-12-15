@@ -1,0 +1,48 @@
+#!/usr/bin/python3 -I
+"""mksrc.py SRCDIR VERSION: turn an unpacked Debian linux source tree (dpkg-source -x) into Yohane's
+yohane-linux-tools source, in place. Only debian/control and debian/changelog change:
+
+- Source: yohane-linux-tools, maintained by Yohane;
+- only the tools Yohane builds stay: linux-perf, bpftool, linux-cpupower, libcpupower1, libcpupower-dev, usbip and
+  rtla (Debian's rules build a package only if debian/control lists it);
+- gcc-multilib leaves Build-Depends: perf uses it only for the optional 32-bit perf-read-vdso32 helper and skips that
+  helper without a 32-bit compiler; Yohane's gcc is built without biarch.
+
+debian/control.md5sum covers the templates and debian/bin/gencontrol.py, not debian/control, so Debian's rules
+don't regenerate control. Everything else (Debian's patches, rules, rules.real, rules.d) is Debian's, unchanged."""
+import re, sys, time
+
+src, version = sys.argv[1], sys.argv[2]
+KEEP = ["linux-perf", "bpftool", "linux-cpupower", "libcpupower1", "libcpupower-dev", "usbip", "rtla"]
+p = f"{src}/debian/control"
+paras = open(p).read().rstrip("\n").split("\n\n")
+head, out = paras[0], []
+assert head.startswith("Source: linux\n"), head[:40]
+head = head.replace("Source: linux\n", "Source: yohane-linux-tools\n", 1)
+head = re.sub(r"^Maintainer: .*$", "Maintainer: Yohane Linux Maintainers <aqours@koiren.ai>", head, flags=re.M)
+head = re.sub(r"^Uploaders:.*(\n .*)*\n", "", head, flags=re.M)
+head = re.sub(r"^Vcs-[A-Za-z]+:.*\n", "", head, flags=re.M)
+head, n = re.subn(r",\s*gcc-multilib \[[^\]]*\] <!cross>", "", head)
+assert n == 1, ("gcc-multilib", n)
+out.append(head)
+seen = []
+for para in paras[1:]:
+    m = re.search(r"^Package: (\S+)$", para, re.M)
+    if m and m.group(1) in KEEP:
+        out.append(para)
+        seen.append(m.group(1))
+assert sorted(seen) == sorted(KEEP), seen
+open(p, "w").write("\n\n".join(out) + "\n")
+
+c = f"{src}/debian/changelog"
+old = open(c).read()
+debver = re.match(r"linux \(([^)]+)\)", old).group(1)
+date = time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime())
+entry = (f"yohane-linux-tools ({version}) snowhalation; urgency=medium\n\n"
+         f"  * Yohane's tools-only build of Debian's linux {debver}: linux-perf,\n"
+         "    bpftool, linux-cpupower (with libcpupower), usbip and rtla, on libniji.\n"
+         "    The kernel and its headers stay Debian's (imported). Built without\n"
+         "    gcc-multilib (no 32-bit perf-read-vdso32 helper).\n\n"
+         f" -- Yohane Linux Maintainers <aqours@koiren.ai>  {date}\n\n")
+open(c, "w").write(entry + old)
+print("ok", debver, "->", version, "packages:", " ".join(KEEP))
