@@ -988,8 +988,8 @@ Forwarded: not-needed
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
 +Forwarded: not-needed
 +
-+--- a/configure	2026-12-15 15:14:39.346962036 +0000
-++++ b/configure	2026-12-15 15:14:39.346962036 +0000
++--- a/configure	2026-12-15 15:27:18.968979062 +0000
+++++ b/configure	2026-12-15 15:27:18.968979062 +0000
 +@@ -1588,8 +1588,11 @@
 +     write_c_skeleton
 +     case $1 in
@@ -1053,6 +1053,15 @@ Forwarded: not-needed
  		--disable-xen \
  		--enable-modules \
  		$(if ${enable-system},--enable-module-upgrades) \
+@@ -475,7 +476,7 @@
+ 	dh_strip -a
+ # qemu-user contains static binaries only, but they might be built
+ # as static-pie executables and dpkg-shlibdeps complains. Just omit it here.
+-	dh_shlibdeps -a -Nqemu-user
++	dh_shlibdeps -a $(if ${enable-user},-Nqemu-user)
+ binary-arch: install-arch binary-helper
+ binary-arch: a=-a
+ 
 @@ -733,6 +734,8 @@
  	build-indep pre-install-indep install-indep binary-indep
  $(addprefix build-  , ${sysdata-components}): | b
