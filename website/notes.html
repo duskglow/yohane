@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,77 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
       <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
       <a href="#alpha3.1">Alpha 3.1 &middot; desktop essentials, Yohane look</a>
       <a href="#alpha3">Alpha 3 &middot; desktop installer</a>
       <a href="#archive-2026-12-14">Archive update &middot; Xfce desktop</a>
-      <a href="#archive-2026-12-13d">Archive update &middot; test suites back</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="alpha4" class="release">
+    <h2>Alpha 4: a web browser, and Debian's desktop</h2>
+    <p class="when">17 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha4/">images/alpha4/</a></p>
+    <p class="lead">Alpha 4 brings Firefox, and fills out the desktop to match what Debian installs when you choose
+      Xfce. Both Firefox and Thunderbird are built from source against libniji, like everything else. They are by
+      far the largest and most complicated programs in the archive. A system installed from alpha 3.1 gets all of it
+      with <code>apt full-upgrade</code> and the <code>apt install</code> line below.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Firefox ESR 153.9</strong> is the desktop's web browser.</li>
+      <li><strong>Thunderbird 153.9</strong> is in the archive (<code>sudo apt install thunderbird</code>). Debian's
+        Xfce desktop doesn't install a mail client by default, so neither do we.</li>
+      <li><strong>Debian's Xfce desktop, as Debian ships it.</strong> From here on, Yohane's default is to do what
+        Debian does unless we have a reason not to. The desktop installer now installs the same programs as Debian's
+        Xfce task: the Xfce panel plugins and extras (<code>xfce4-goodies</code>), printing (CUPS), network discovery
+        (Avahi and mDNS), the Synaptic package manager, <code>sudo</code>, wireless tools, anacron, all the X.Org
+        video and input drivers, and English spelling, hyphenation and thesaurus data. A few parts of Debian's set
+        are left for later updates: LibreOffice, the Parole video player, Quod Libet, XSane, the Orca screen reader
+        and the printer settings tool. Debian's <code>desktop-base</code> is left out on purpose because Yohane has
+        its own look.</li>
+      <li><strong>Kernel tools.</strong> <code>perf</code> and <code>bpftool</code> for the 6.12 kernel are in the
+        archive (<code>sudo apt install linux-perf bpftool</code>).</li>
+      <li><strong>libniji 2026-12-16.2.</strong> The C library fixes everything Firefox, Thunderbird and Node.js
+        needed: C++ declarations in the headers, DNS header constants, <code>statx</code> with newer kernel headers,
+        and programs that choose their own feature macros. Two fixes came from running Firefox. It keeps each
+        thread's ID where Firefox's sandbox expects to find it. Without that, every page's content process died at
+        start. And thread information can be read inside the sandbox. It also brings the first of libniji's memory
+        fixes, which saves about 2&nbsp;MiB in every process.</li>
+      <li><strong>Also in the archive:</strong> system administration tools (sysstat, iotop-c, iftop, mtr, ncdu,
+        nvme-cli, hdparm, lshw, whois, ntfs-3g, FreeIPMI, iperf3, GNU ddrescue, TestDisk, debsums, inxi and
+        needrestart), and QEMU and Node.js rebuilt.</li>
+      <li>The system calls itself &ldquo;Yohane Linux 0 alpha 4&rdquo;.</li>
+    </ul>
+    <p>On a system installed from alpha 3.1's desktop ISO, this adds the alpha 4 desktop:</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo apt install firefox-esr xfce4-goodies xfce-polkit cups avahi-daemon libnss-mdns anacron eject iw sudo \
+  synaptic fonts-symbola tango-icon-theme hunspell-en-us hyphen-en-us mythes-en-us \
+  xserver-xorg-video-all xserver-xorg-input-all</code></pre>
+    <h3>How we tested it</h3>
+    <p>Alpha 3.1's checks ran again on all three images. The desktop ISO was installed on emulated hardware as before,
+      and on the installed system the Debian Xfce set was there and every panel plugin loaded. Firefox opened and
+      rendered pages, its content processes started under its sandbox, Thunderbird installed from the archive and
+      started, <code>perf</code> and <code>bpftool</code> installed and ran, and nothing crashed. We also measured
+      memory with Firefox and Thunderbird open, side by side with Devuan (glibc) running the same desktop and the
+      same steps.</p>
+    <h3>Before you rely on it</h3>
+    <ul>
+      <li><strong>Memory.</strong> An idle Yohane desktop uses about 10% more memory than the same desktop on Devuan:
+        557&nbsp;MiB against 504&nbsp;MiB in our test, down from nearly twice as much before libniji's first fix.
+        Firefox uses about 14% more. The rest of the gap is in libniji's memory allocator. Closing it is a high
+        priority for libniji (<a href="https://github.com/duskglow/libniji/issues/42">libniji#42</a>), and the fixes
+        will arrive as ordinary updates.</li>
+      <li>We've only tested in virtual machines. If you try a real computer, please
+        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
+      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
+    </ul>
+    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
+  </section>
+
   <section id="alpha3.11" class="release">
     <h2>Alpha 3.11: the boot menu theme on every machine</h2>
     <p class="when">15 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
@@ -225,32 +285,6 @@ apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-gre
     </ul>
   </section>
 
-  <section id="archive-2026-12-13d" class="release">
-    <h2>Archive update: test suites back</h2>
-    <p class="when">13 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Some packages in the graphics update were built without their test suites, because their tests
-      need an X server and Xvfb didn't exist yet. Xvfb is in the archive now, so these packages are rebuilt with their
-      tests, and every build passed them. Nothing new to see, but you get builds that have been tested on Yohane. Upgrade to
-      get them:</p>
-<pre><code>apt update
-apt full-upgrade</code></pre>
-    <h3>Rebuilt with their tests</h3>
-    <ul>
-      <li><strong>Python 3.13</strong>: the tkinter and IDLE tests run with an X server again.</li>
-      <li><strong>GTK 2</strong>, <strong>libxkbcommon</strong> (keyboard layouts), <strong>libglvnd</strong> (the
-        OpenGL dispatch library), <strong>libepoxy</strong> and <strong>at-spi2-core</strong> (accessibility).</li>
-    </ul>
-    <p>Before shipping, a system upgraded to this update started Xvfb and drew a tkinter window, and GTK 4 drew a
-      window with OpenGL through the rebuilt libglvnd and libepoxy. GTK 2's library loaded with all its dependencies.
-      No program crashed.</p>
-    <h3>Still left out</h3>
-    <ul>
-      <li>fontTools waits for a few more Python font libraries its tests use (defcon, fontMath, cffsubr and others).
-        They come with the next batch.</li>
-      <li>GTK 4's tests need the Weston compositor and libgudev's need umockdev: both come later.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -258,6 +292,7 @@ apt full-upgrade</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
