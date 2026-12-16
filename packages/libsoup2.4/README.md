@@ -1,7 +1,7 @@
 Source: libsoup2.4
 Applies-To: 2.74.3-10.1
 Kind: trim
-Status: 0001 + drop-build-deps active (alpha 4 desktop: xfce4-weather-plugin)
+Status: 0001 + drop-build-deps + build-profiles active (alpha 4 desktop: xfce4-weather-plugin)
 
 # libsoup2.4
 
@@ -13,6 +13,10 @@ build dependencies reach Ceph, GlusterFS and the MinGW cross compilers), so `dro
 and 0001 sets `-Dntlm=disabled` (Debian's rules enable every auto feature, so configure would otherwise stop).
 NTLM with a user name and password still works; only the domain single sign-on through `ntlm_auth` is gone.
 
-Restore: drop both once Samba is in Yohane, and bump `revision`.
+Its tests run against Apache with PHP, neither in Yohane, so `build-profiles` sets Debian's `nocheck` and
+`noinsttest`: the build skips the tests and leaves out `libsoup2.4-tests` (the installed tests, which need
+Apache and PHP at run time too). Restore when Apache and PHP are in Yohane.
+
+Restore: drop `drop-build-deps` and 0001 once Samba is in Yohane, and bump `revision`.
 
 Its Architecture: all packages (`libsoup2.4-common`, the docs) are Yohane builds from the indep stage.
