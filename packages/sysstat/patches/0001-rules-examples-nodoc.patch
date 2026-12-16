@@ -1,0 +1,18 @@
+Description: debian/rules: don't fail when nodoc leaves no examples
+ With DEB_BUILD_OPTIONS=nodoc, dh_installexamples installs nothing, and the
+ rename that follows it fails on the missing examples directory. Only run it
+ when the examples are there.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -66,7 +66,7 @@
+ 
+ override_dh_installexamples-arch:
+ 	dh_installexamples -a
+-	cd debian/sysstat/usr/share/doc/sysstat/examples && mv README.md README.irqstat
++	[ ! -d debian/sysstat/usr/share/doc/sysstat/examples ] || (cd debian/sysstat/usr/share/doc/sysstat/examples && mv README.md README.irqstat)
+ 
+ override_dh_installinit-arch:
+ 	dh_installinit --no-start --no-restart-after-upgrade --no-stop-on-upgrade
