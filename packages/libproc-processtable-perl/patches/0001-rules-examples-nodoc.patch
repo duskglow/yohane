@@ -1,0 +1,14 @@
+Description: debian/rules: don't fail when nodoc leaves no examples
+ With DEB_BUILD_OPTIONS=nodoc, dh_installexamples installs nothing, and the
+ shebang fix that follows it fails on the missing examples directory.
+ Only run it when the examples are there.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -20,3 +20,3 @@
+ override_dh_installexamples:
+ 	dh_installexamples
+-	sed -i '1s|^#!/usr/bin/env perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/*
++	[ ! -d $(TMP)/usr/share/doc/$(PACKAGE)/examples ] || sed -i '1s|^#!/usr/bin/env perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/*
