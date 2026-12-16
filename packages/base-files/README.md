@@ -35,3 +35,9 @@ which matches the packages they then have. `VERSION_ID` stays "0".
 The identity strings name alpha 3 (the first release with a desktop image). `revision` is 3, so the source becomes
 `...yohane3`. Systems that upgrade from earlier alphas report alpha 3, which matches the packages they then have.
 `VERSION_ID` stays "0".
+
+## Alpha 4 (2026-12-16): revision 4
+
+The identity strings name alpha 4 (the web browser and Debian's fuller Xfce desktop). `revision` is 4, so the source
+becomes `...yohane4`. Systems that upgrade from earlier alphas report alpha 4, which matches the packages they then
+have. `VERSION_ID` stays "0".
