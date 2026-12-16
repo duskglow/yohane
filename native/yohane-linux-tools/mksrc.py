@@ -1,6 +1,6 @@
 #!/usr/bin/python3 -I
 """mksrc.py SRCDIR VERSION: turn an unpacked Debian linux source tree (dpkg-source -x) into Yohane's
-yohane-linux-tools source, in place. Only debian/control and debian/changelog change:
+yohane-linux-tools source, in place. Only debian/control, debian/changelog and debian/rules.gen change:
 
 - Source: yohane-linux-tools, maintained by Yohane;
 - only the tools Yohane builds stay: linux-perf, bpftool, linux-cpupower, libcpupower1, libcpupower-dev, usbip and
@@ -10,7 +10,12 @@ yohane-linux-tools source, in place. Only debian/control and debian/changelog ch
 
 debian/control.md5sum covers the templates, debian/bin/gencontrol.py and debian/build/version-info (the changelog's
 Source, Version and Distribution), not debian/control; its version-info line is updated to ours, so Debian's rules
-don't regenerate control. Everything else (Debian's patches, rules, rules.real, rules.d) is Debian's, unchanged."""
+don't regenerate control.
+
+debian/rules.gen (generated with control; also kept by the md5sum) loses its installer-test prerequisites: unlike
+every other target there, installer-test is not wrapped in if_package and names the installer udebs to dh, which
+stops on packages control no longer lists. Debian keeps them in control and drops them by profile; Yohane builds no
+udebs. Everything else (Debian's patches, rules, rules.real, rules.d) is Debian's, unchanged."""
 import hashlib, re, sys, time
 
 src, version = sys.argv[1], sys.argv[2]
@@ -59,4 +64,10 @@ for i, l in enumerate(lines):
         n += 1
 assert n == 1, ("version-info", n)
 open(m, "w").write("\n".join(lines))
-print("ok", debver, "->", version, "packages:", " ".join(KEEP))
+g = f"{src}/debian/rules.gen"
+gen, n = re.subn(r" (?:binary-arch|build-arch|setup)_\S+_installer-test(?=[ \n])", "", open(g).read())
+assert n > 0, ("installer-test", n)
+assert not re.search(r"^[^\t#][^:\n]*:[^\n]*_installer-test", gen, re.M), "installer-test still a prerequisite"
+open(g, "w").write(gen)
+
+print("ok", debver, "->", version, "packages:", " ".join(KEEP), f"(rules.gen: {n} installer-test prerequisites dropped)")
