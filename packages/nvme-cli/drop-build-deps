@@ -1,0 +1,3 @@
+isort
+mypy
+python3-autopep8
