@@ -28,10 +28,14 @@ simply absent).
 ## Partly restored (2026-12-17): GTK 3, event sounds and Ruby
 
 GTK 3, libcanberra and Ruby are built, so `vim-gtk3` (gvim) is back, with event sounds and the Ruby interface in every
-variant. `build-profiles` (`pkg.vim.noruby`) is removed, and `drop-build-deps` now holds only `libmotif-dev` (Motif
-isn't built) and `locales-all` (glibc's, test-only). `patches/0001-no-gui-variants.patch` is replaced by
+variant. `build-profiles` (`pkg.vim.noruby`) is removed, and `drop-build-deps` now holds only `locales-all` (glibc's,
+test-only). `patches/0001-no-gui-variants.patch` is replaced by
 `patches/0001-no-motif.patch`, which drops only `vim-motif` and the transitional `vim-athena`. The version is
 `2:9.1.1230-2+deb13u2+1yohane1` (decision 41), which sorts above the `...+deb13u2yohane1` builds that shipped, for the
 indep packages (vim-runtime, vim-common, vim-doc, vim-gui-common) too (checked with `dpkg --compare-versions`).
 
-**Restore the rest** once Motif is built: remove the patch and `libmotif-dev`.
+**Fix (same day):** the first build stopped at vim-gtk3's configure ("could not configure X"): it needs the X
+toolkit headers from `libxt-dev`, which Debian's build gets only as a dependency of `libmotif-dev`. So the patch
+now replaces `libmotif-dev` with `libxt-dev` in the build dependencies (and `libmotif-dev` left `drop-build-deps`).
+
+**Restore the rest** once Motif is built: remove the patch.
