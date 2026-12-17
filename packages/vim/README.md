@@ -39,3 +39,6 @@ toolkit headers from `libxt-dev`, which Debian's build gets only as a dependency
 now replaces `libmotif-dev` with `libxt-dev` in the build dependencies (and `libmotif-dev` left `drop-build-deps`).
 
 **Restore the rest** once Motif is built: remove the patch.
+
+The libxt-dev fix changed the patched source after its indep packages had built, so  is 2:
+ for the stage4 and indep builds alike (one source, one version).
