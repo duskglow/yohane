@@ -1,0 +1,42 @@
+Description: build without the FireWire (FFADO) backend
+ Yohane doesn't build FFADO. Leave --firewire out and drop the jackd2-firewire package.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control	2026-12-17 02:03:12.149612933 +0000
++++ b/debian/control	2026-12-17 02:03:12.150612932 +0000
+@@ -79,24 +79,6 @@
+  .
+  This package contains the shared libraries.
+ 
+-Package: jackd2-firewire
+-Architecture: amd64 i386 powerpc
+-Provides:
+- jackd-firewire
+-Replaces:
+- jackd-firewire
+-Conflicts:
+- jackd-firewire
+-Depends:
+- jackd2 (= ${binary:Version}),
+- ${misc:Depends},
+- ${shlibs:Depends}
+-Description: JACK Audio Connection Kit (FFADO backend)
+- JACK is a low-latency sound server, allowing multiple applications to
+- connect to one audio device, and to share audio between themselves.
+- .
+- This package contains the IEEE1394 (FireWire) backend FFADO.
+-
+ Package: libjack-jackd2-dev
+ Architecture: any
+ Section: libdevel
+--- a/debian/rules	2026-12-17 02:03:12.152612931 +0000
++++ b/debian/rules	2026-12-17 02:03:12.152612931 +0000
+@@ -13,7 +13,6 @@
+ endif
+ 
+ CONFIGURE_OPTIONS = $(if $(filter linux,$(DEB_HOST_ARCH_OS)),--alsa --dbus)
+-CONFIGURE_OPTIONS += $(if $(filter amd64 i386 powerpc,$(DEB_HOST_ARCH)),--firewire)
+ 
+ %:
+ 	dh $@

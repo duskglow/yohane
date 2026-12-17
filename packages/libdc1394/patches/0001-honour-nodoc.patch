@@ -1,0 +1,32 @@
+Description: honour nodoc (no Doxygen manuals)
+ Under nodoc, configure without the Doxygen docs, skip the PDF target, and mark
+ libdc1394-doc <!nodoc>.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control	2026-12-17 02:03:12.157612928 +0000
++++ b/debian/control	2026-12-17 02:03:12.158612928 +0000
+@@ -58,6 +58,7 @@
+ Package: libdc1394-doc
+ Section: doc
+ Architecture: all
++Build-Profiles: <!nodoc>
+ Multi-Arch: foreign
+ Depends: ${misc:Depends}
+ Description: high level programming interface for IEEE 1394 digital cameras - documentation
+--- a/debian/rules	2026-12-17 02:03:12.160612927 +0000
++++ b/debian/rules	2026-12-17 02:03:12.160612927 +0000
+@@ -3,8 +3,13 @@
+ %:
+ 	dh $@
+ 
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ override_dh_auto_configure:
+ 	dh_auto_configure -- --enable-doxygen-pdf --enable-doxygen-html
+ 
+ override_dh_auto_build:
+ 	dh_auto_build -- all doxygen-pdf
++else
++override_dh_auto_configure:
++	dh_auto_configure -- --disable-doxygen-doc
++endif
