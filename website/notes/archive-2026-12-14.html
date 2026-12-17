@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Archive update: the Xfce desktop</title>
+<meta name="description" content="Archived Yohane Linux release notes: Archive update: the Xfce desktop.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-14" class="release">
+    <h2>Archive update: the Xfce desktop</h2>
+    <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Yohane has a desktop. Xfce 4.20 is in the archive: its window manager, panel, desktop, settings and
+      session manager, the Thunar file manager and the Xfce terminal, with the LightDM login screen, the X server with
+      its video drivers, and PulseAudio for sound. Like everything else in Yohane, all of it is built on libniji.
+      To install it on a running system:</p>
+<pre><code>apt update
+apt full-upgrade
+apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-greeter xorg pulseaudio</code></pre>
+    <p><strong>Known issue (added 14 December): the desktop doesn't start on a real screen yet.</strong> The X server
+      can't load any video driver on Yohane, so it stops with "no screens found" and LightDM never shows its login
+      screen. The cause is in libniji: Xorg loads a video driver before the helper modules the driver calls into, which
+      needs the C library to look functions up when they're first called ("lazy binding"), and libniji doesn't do that
+      yet. The fix is under way in libniji (issue #36); it comes with the next libniji snapshot and the alpha 3 images,
+      and an <code>apt full-upgrade</code> then fixes installed systems. Until then the desktop only runs under a
+      virtual X server (Xvfb), as in our test below. We tested on Xvfb only, which loads no video drivers, so we missed
+      this: from now on, desktop tests run the real X server and drivers on emulated hardware.
+      <strong>Fixed later the same day</strong> by libniji 2026-12-14.1, in <a href="../notes.html#alpha3">alpha 3</a>. On a
+      system that already has the desktop, <code>apt full-upgrade</code> brings the fix.</p>
+    <p><img src="../shots/xfce-2026-12-14.png" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="An Xfce desktop on Yohane: the panel at the top, a terminal window with a root prompt, and Thunar showing /usr/share."></p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Xfce 4.20</strong>: xfwm4, the panel and its sound plugin, xfdesktop, the settings manager, the
+        session manager, the application finder, Thunar and xfce4-terminal, with the libraries under them (libxfce4ui,
+        libxfce4util, xfconf, garcon, exo, libwnck, VTE).</li>
+      <li><strong>LightDM</strong> with its GTK greeter.</li>
+      <li><strong>The X server's input and video drivers</strong>: libinput for keyboards, mice and touchpads; amdgpu,
+        ati, nouveau, vmware, vesa and fbdev for video. The core X fonts and utilities (x11-apps, xinit) come with them.</li>
+      <li><strong>PulseAudio 17</strong>, with the ALSA plugins that send other programs' sound to it.</li>
+      <li><strong>Audio libraries</strong>: libsndfile, LAME, mpg123, FLAC, Speex and the WebRTC audio processing
+        library. libsndfile reads and writes MP3.</li>
+    </ul>
+    <p>Before shipping, a system upgraded to this update installed the desktop and started a full Xfce session on a
+      virtual screen (Xvfb). xfwm4 managed the screen, and the panel, desktop and settings daemons ran. A terminal and
+      Thunar opened their windows, and the session stayed up; the screenshot above is from that run. PulseAudio played a
+      test tone, a recording went to MP3 and back through libsndfile and mpg123, and no program crashed.
+      That test had no graphics card or sound card: on real hardware, the video drivers and LightDM's login on a real
+      screen haven't been tried yet. If you try it, we'd like to hear how it goes.</p>
+    <h3>Left out for now</h3>
+    <p>Some optional parts need libraries Yohane doesn't build yet, so they are switched off for now and come back later:</p>
+    <ul>
+      <li>PulseAudio: Bluetooth audio, JACK, LIRC remotes, the equalizer and the virtual surround sink.</li>
+      <li>The ALSA plugins for JACK, FFmpeg (AC-3 output and its resampler) and libsamplerate.</li>
+      <li>mpg123's outputs for JACK, OpenAL, PortAudio and NAS; it plays through ALSA and PulseAudio.</li>
+      <li>LightDM's Qt 5 library and libxfce4ui's Glade designer plugin.</li>
+    </ul>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#archive-2026-12-17">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#alpha4">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="../notes.html#alpha3.11">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="../notes.html#alpha3.1">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="../notes.html#alpha3">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="#archive-2026-12-14">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

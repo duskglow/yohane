@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,69 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
       <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
       <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
       <a href="#alpha3.1">Alpha 3.1 &middot; desktop essentials, Yohane look</a>
       <a href="#alpha3">Alpha 3 &middot; desktop installer</a>
-      <a href="#archive-2026-12-14">Archive update &middot; Xfce desktop</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-17" class="release">
+    <h2>Archive update: sound and video, and libniji 2026-12-17.1</h2>
+    <p class="when">17 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">This update adds Debian's multimedia stack: the libraries and plugins that let the desktop play
+      sound and video. It also brings a new libniji with more sandbox fixes for Firefox and a second memory fix, and
+      it puts back features we had to leave out while Yohane was bootstrapping. Systems installed from alpha 4 get all
+      of it with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>The Parole media player</strong>, Xfce's video and music player and one of the programs
+        <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
+      <a href="#alpha4">alpha 4</a> left for later (<code>sudo apt install parole</code>).</li>
+      <li><strong>FFmpeg 7.1</strong> and <strong>GStreamer 1.26</strong> with its good, bad, ugly and libav plugin
+        sets, and the codec and format libraries behind them, from x264 and x265 to Blu-ray, DVD and module-music
+        support. SDL 2 and 3, OpenAL, FluidSynth, JACK and PortAudio are here too.</li>
+      <li><strong>PipeWire 1.4</strong> is in the archive. PulseAudio is still the desktop's sound server; see below.</li>
+      <li><strong>Bluetooth</strong> (BlueZ) and <strong>wpa_supplicant</strong> are rebuilt for the desktop
+        (without wpa_supplicant's Qt window or BlueZ's Evolution phone book, for now), and the IBus input method framework is new.</li>
+      <li><strong>Features back:</strong> Vim's GTK 3 interface (<code>vim-gtk3</code>), event sounds and Ruby
+        support; GDB's source highlighting; the GTK pinentry for GnuPG; Avahi's discovery browser; and the full
+        OpenSSH and Vala builds. These were left out while the system first rebuilt itself.</li>
+      <li><strong>libniji 2026-12-17.1.</strong> Firefox's sandboxed processes no longer trip over the C library:
+        reading the clock and the time zone stays inside what the sandbox allows, and starting a process no longer
+        tries to open files the sandbox refuses. A program that starts and ends many threads also keeps much less
+        memory afterwards
+        (<a href="https://github.com/duskglow/libniji/issues/42">libniji#42</a>).</li>
+    </ul>
+    <p>A few optional parts are left out until the libraries they need are built: in FFmpeg and GStreamer, network
+      shares (SMB), text recognition, speech recognition and synthesis, OpenCV, the WPE web view, barcode scanning,
+      the codec2 and LDAC codecs, and Qt; in PipeWire, FireWire audio, libcamera, LDAC and ROC streaming. Everything
+      else builds as Debian builds it. Each package's notes in our repository say what's missing and when it comes
+      back.</p>
+    <h3>How we tested it</h3>
+    <p>We built alpha 4's three images again from this archive, with this libniji, and ran alpha 4's full test on them.
+      The desktop installed on emulated hardware, logged in through LightDM, and played sound through PulseAudio.
+      Firefox and Thunderbird ran, and Firefox's sandboxes refused nothing at all. The server disk image and the server
+      installer passed too, and nothing crashed. We also measured memory again side by side with Devuan (glibc)
+      running the same desktop.</p>
+    <h3>Before you rely on it</h3>
+    <ul>
+      <li><strong>PipeWire isn't ready as a sound server yet.</strong> Its session manager, WirePlumber, isn't built,
+        so <code>pipewire-audio</code> can't be installed. Keep PulseAudio, the default, for now.</li>
+      <li>Hardware video decoding drivers (<code>va-driver-all</code>, <code>vdpau-driver-all</code>) aren't
+        installable yet. Software decoding works.</li>
+      <li><strong>We haven't tested playing video yet.</strong> The new libraries and Parole are in the archive and
+        their dependencies check out, but our desktop test doesn't play media files yet. We'll add one.</li>
+      <li><strong>Memory.</strong> An idle desktop now uses 549&nbsp;MiB against Devuan's 502&nbsp;MiB in our test
+        (557 against 504 with alpha 4). After closing Firefox and Thunderbird it's 517 against 495. libniji's
+        allocator work continues (<a href="https://github.com/duskglow/libniji/issues/42">libniji#42</a>).</li>
+    </ul>
+  </section>
+
   <section id="alpha4" class="release">
     <h2>Alpha 4: a web browser, and Debian's desktop</h2>
     <p class="when">17 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
@@ -199,7 +251,7 @@ sudo apt install yohane-desktop-settings alsa-utils pavucontrol mousepad ristret
       <li><strong>The desktop starts on a real screen.</strong> libniji 2026-12-14.1 does &ldquo;lazy
         binding&rdquo;: when a program loads a library that calls functions nothing has provided yet, libniji looks
         each one up the first time it's called instead of refusing to load the library. The X server's video drivers
-        depend on that, so they load now. This fixes the <a href="#archive-2026-12-14">known issue</a> in the Xfce
+        depend on that, so they load now. This fixes the <a href="notes/archive-2026-12-14.html">known issue</a> in the Xfce
         update. A system that already has the desktop gets the fix with <code>apt full-upgrade</code>.</li>
       <li><strong>Everything added to the archive since alpha 2.1</strong> is in the images or a single
         <code>apt install</code> away: Docker and cgroup v2, NFS, Go, Rust and C/C++ for WebAssembly, printing,
@@ -235,56 +287,6 @@ sudo apt install yohane-desktop-settings alsa-utils pavucontrol mousepad ristret
     <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
   </section>
 
-  <section id="archive-2026-12-14" class="release">
-    <h2>Archive update: the Xfce desktop</h2>
-    <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Yohane has a desktop. Xfce 4.20 is in the archive: its window manager, panel, desktop, settings and
-      session manager, the Thunar file manager and the Xfce terminal, with the LightDM login screen, the X server with
-      its video drivers, and PulseAudio for sound. Like everything else in Yohane, all of it is built on libniji.
-      To install it on a running system:</p>
-<pre><code>apt update
-apt full-upgrade
-apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-greeter xorg pulseaudio</code></pre>
-    <p><strong>Known issue (added 14 December): the desktop doesn't start on a real screen yet.</strong> The X server
-      can't load any video driver on Yohane, so it stops with "no screens found" and LightDM never shows its login
-      screen. The cause is in libniji: Xorg loads a video driver before the helper modules the driver calls into, which
-      needs the C library to look functions up when they're first called ("lazy binding"), and libniji doesn't do that
-      yet. The fix is under way in libniji (issue #36); it comes with the next libniji snapshot and the alpha 3 images,
-      and an <code>apt full-upgrade</code> then fixes installed systems. Until then the desktop only runs under a
-      virtual X server (Xvfb), as in our test below. We tested on Xvfb only, which loads no video drivers, so we missed
-      this: from now on, desktop tests run the real X server and drivers on emulated hardware.
-      <strong>Fixed later the same day</strong> by libniji 2026-12-14.1, in <a href="#alpha3">alpha 3</a>. On a
-      system that already has the desktop, <code>apt full-upgrade</code> brings the fix.</p>
-    <p><img src="shots/xfce-2026-12-14.png" width="1280" height="800" style="max-width: 100%; height: auto;"
-      alt="An Xfce desktop on Yohane: the panel at the top, a terminal window with a root prompt, and Thunar showing /usr/share."></p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>Xfce 4.20</strong>: xfwm4, the panel and its sound plugin, xfdesktop, the settings manager, the
-        session manager, the application finder, Thunar and xfce4-terminal, with the libraries under them (libxfce4ui,
-        libxfce4util, xfconf, garcon, exo, libwnck, VTE).</li>
-      <li><strong>LightDM</strong> with its GTK greeter.</li>
-      <li><strong>The X server's input and video drivers</strong>: libinput for keyboards, mice and touchpads; amdgpu,
-        ati, nouveau, vmware, vesa and fbdev for video. The core X fonts and utilities (x11-apps, xinit) come with them.</li>
-      <li><strong>PulseAudio 17</strong>, with the ALSA plugins that send other programs' sound to it.</li>
-      <li><strong>Audio libraries</strong>: libsndfile, LAME, mpg123, FLAC, Speex and the WebRTC audio processing
-        library. libsndfile reads and writes MP3.</li>
-    </ul>
-    <p>Before shipping, a system upgraded to this update installed the desktop and started a full Xfce session on a
-      virtual screen (Xvfb). xfwm4 managed the screen, and the panel, desktop and settings daemons ran. A terminal and
-      Thunar opened their windows, and the session stayed up; the screenshot above is from that run. PulseAudio played a
-      test tone, a recording went to MP3 and back through libsndfile and mpg123, and no program crashed.
-      That test had no graphics card or sound card: on real hardware, the video drivers and LightDM's login on a real
-      screen haven't been tried yet. If you try it, we'd like to hear how it goes.</p>
-    <h3>Left out for now</h3>
-    <p>Some optional parts need libraries Yohane doesn't build yet, so they are switched off for now and come back later:</p>
-    <ul>
-      <li>PulseAudio: Bluetooth audio, JACK, LIRC remotes, the equalizer and the virtual surround sink.</li>
-      <li>The ALSA plugins for JACK, FFmpeg (AC-3 output and its resampler) and libsamplerate.</li>
-      <li>mpg123's outputs for JACK, OpenAL, PortAudio and NAS; it plays through ALSA and PulseAudio.</li>
-      <li>LightDM's Qt 5 library and libxfce4ui's Glade designer plugin.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -292,6 +294,7 @@ apt install xfce4 xfce4-terminal xfce4-pulseaudio-plugin lightdm lightdm-gtk-gre
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">14 December 2026</td><td><a href="notes/archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
