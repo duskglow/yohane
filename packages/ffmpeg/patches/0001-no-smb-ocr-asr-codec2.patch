@@ -1,0 +1,38 @@
+Description: build without libsmbclient, Tesseract, PocketSphinx and codec2
+ Yohane doesn't build their libraries yet.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules	2026-12-17 02:07:31.608466516 +0000
++++ b/debian/rules	2026-12-17 02:07:31.608466516 +0000
+@@ -38,7 +38,6 @@
+ 	--enable-libass \
+ 	--enable-libbs2b \
+ 	--enable-libcdio \
+-	--enable-libcodec2 \
+ 	--enable-libdav1d \
+ 	--enable-libflite \
+ 	--enable-libfontconfig \
+@@ -93,13 +92,8 @@
+ 	--enable-libaribb24 \
+ 	--enable-libopencore_amrnb \
+ 	--enable-libopencore_amrwb \
+-	--enable-libtesseract \
+ 	--enable-libvo_amrwbenc
+ 
+-# Do not enable libsmbclient support on hurd-i386
+-ifeq (,$(filter hurd-i386,$(DEB_HOST_ARCH)))
+-	CONFIG_extra += --enable-libsmbclient
+-endif
+ 
+ # Disable optimizations if requested.
+ ifneq (,$(filter noopt,$(DEB_BUILD_OPTIONS)))
+@@ -190,7 +184,7 @@
+ endif
+ # avoid pocketsphinx on mips (bug#812335), alpha, ia64 and big-endian (bug#968456)
+ ifeq (,$(filter mips% alpha ia64,$(DEB_HOST_ARCH))$(filter big,$(DEB_HOST_ARCH_ENDIAN)))
+-	CONFIG += --enable-pocketsphinx
++	CONFIG += --disable-pocketsphinx
+ else
+ 	CONFIG += --disable-pocketsphinx
+ endif
