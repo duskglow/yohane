@@ -1,7 +1,7 @@
 Source: vim
 Applies-To: excalibur
 Kind: bootstrap
-Status: planned (patch written when the package is first built)
+Status: partly restored 2026-12-17 (GTK 3, sounds, Ruby back; Motif out)
 
 # vim
 
@@ -24,3 +24,14 @@ Found by stage 2, whose build root holds only Yohane's archive (design section 4
 `debian/control`. Stage 1 never applied the drop list; stage 2 did, and the GTK 3 variant's configure failed
 ("could not configure X"). vim, vim-nox and vim-tiny are unchanged; `vim-gui-common` stays (its GUI recommends are
 simply absent).
+
+## Partly restored (2026-12-17): GTK 3, event sounds and Ruby
+
+GTK 3, libcanberra and Ruby are built, so `vim-gtk3` (gvim) is back, with event sounds and the Ruby interface in every
+variant. `build-profiles` (`pkg.vim.noruby`) is removed, and `drop-build-deps` now holds only `libmotif-dev` (Motif
+isn't built) and `locales-all` (glibc's, test-only). `patches/0001-no-gui-variants.patch` is replaced by
+`patches/0001-no-motif.patch`, which drops only `vim-motif` and the transitional `vim-athena`. The version is
+`2:9.1.1230-2+deb13u2+1yohane1` (decision 41), which sorts above the `...+deb13u2yohane1` builds that shipped, for the
+indep packages (vim-runtime, vim-common, vim-doc, vim-gui-common) too (checked with `dpkg --compare-versions`).
+
+**Restore the rest** once Motif is built: remove the patch and `libmotif-dev`.
