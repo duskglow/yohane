@@ -1,0 +1,39 @@
+Description: build without BD-J (the Java menu runtime)
+ Yohane doesn't build a JDK yet; drop the libbluray-bdj package (debian/rules
+ then configures --disable-bdjava-jar).
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control	2026-12-17 03:18:47.330752307 +0000
++++ b/debian/control	2026-12-17 03:18:47.330752307 +0000
+@@ -63,30 +63,6 @@
+  .
+  This package provides the shared library.
+ 
+-Package: libbluray-bdj
+-Multi-Arch: foreign
+-Architecture: all
+-Depends:
+- libbluray2 (>= ${source:Version}),
+- libbluray2 (<< ${source:Version}.1~),
+- default-jre-headless | java2-runtime-headless,
+- ${java:Depends},
+- ${misc:Depends}
+-Description: Blu-ray Disc Java support library (BD-J library)
+- libbluray is an open-source library designed for Blu-Ray Discs playback for
+- media players, like VLC or MPlayer. This research project is developed by an
+- international team of developers from Doom9. libbluray integrates navigation,
+- playlist parsing, menus, and BD-J.
+- .
+- NB: Most commercial Blu-Ray are restricted by AACS or BD+ technologies and this
+- library is not enough to playback those discs.
+- .
+- BD-J support is important because many of the advanced features and extra
+- content in Blu-ray movies uses BD-J. Programs designed to provide support for
+- those features must depend on this.
+- .
+- This package provides the BD-J library.
+-
+ Package: libbluray-bin
+ Architecture: any
+ Section: utils

@@ -1,0 +1,16 @@
+Description: build without imlib2
+ Configure --disable-imlib2.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules	2026-12-17 03:18:47.340752306 +0000
++++ b/debian/rules	2026-12-17 03:18:47.340752306 +0000
+@@ -11,7 +11,7 @@
+ 	--enable-slang \
+ 	--enable-x11 \
+ 	--enable-gl \
+-	--enable-imlib2 \
++	--disable-imlib2 \
+ 	--enable-plugins \
+ 	--enable-cxx \
+ 	--enable-doc \
