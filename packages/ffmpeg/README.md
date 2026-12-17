@@ -23,3 +23,10 @@ build dependencies. Every codec and format otherwise builds as in Debian, includ
 packages are Yohane's builds too (indep stage).
 
 **Restore** each as its library gets built: remove it from the patch and `drop-build-deps`.
+
+## Bootstrap: stage 1 first (2026-12-17, temporary)
+
+chromaprint, ffms2, x264 and libplacebo build-depend on ffmpeg, and ffmpeg on them. Debian's own answer is the
+`pkg.ffmpeg.stage1` profile, which builds ffmpeg without those (and the other libraries marked `<!pkg.ffmpeg.stage1>`).
+So ffmpeg builds once with it (`build-profiles`), then they build, then `pkg.ffmpeg.stage1` is removed and ffmpeg
+rebuilds in full with `revision` 2, so the full build sorts above the stage 1 one.

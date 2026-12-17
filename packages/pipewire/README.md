@@ -23,3 +23,9 @@ hundreds of sources. The version is `1.4.2-1+1yohane1` (decision 41); its Archit
 builds too (indep stage).
 
 **Restore** each one as its chain gets built: remove its line from the patch and `drop-build-deps`.
+
+## No installed tests (2026-12-17)
+
+`build-profiles` holds `noinsttest`: the `pipewire-tests` package, and with it the SDL 2 test tools (`-Dsdl2`), aren't
+built. SDL 2 (sdl2-compat over SDL 3) needs PipeWire itself, so this breaks that cycle; nothing in a normal system
+uses the installed tests.
