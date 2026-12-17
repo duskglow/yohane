@@ -1,0 +1,16 @@
+Description: build-depend on gtk-doc-tools whatever the profile
+ autoreconf runs gtkdocize even under nodoc.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/control	2026-12-17 02:31:00.562797443 +0000
++++ b/debian/control	2026-12-17 02:31:00.562797443 +0000
+@@ -16,7 +16,7 @@
+ # gnome-pkg-tools pulls dh-translations on Ubuntu
+                gnome-pkg-tools,
+                gobject-introspection,
+-               gtk-doc-tools <!nodoc>,
++               gtk-doc-tools,
+                iso-codes,
+                libdbusmenu-glib-dev,
+                libdbusmenu-gtk3-dev,
