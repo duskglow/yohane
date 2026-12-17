@@ -36,3 +36,6 @@ removes `libroc-dev`.
 
 The first build with ROC off stopped in dh_install, because `libpipewire-0.3-modules.install` lists the two ROC
 modules; the patch now removes those two lines too.
+
+The patch changed (ROC) after an indep build had used the earlier version, so  is 2: 
+for the stage4 and indep builds alike (one source, one version).
