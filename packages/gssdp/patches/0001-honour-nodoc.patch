@@ -1,0 +1,30 @@
+Description: honour nodoc (no API docs, no pandoc man pages)
+ debian/rules always configures -Dgtk_doc=true, and the man pages need pandoc.
+ Under nodoc, configure -Dgtk_doc=false -Dmanpages=false instead, so neither
+ gi-docgen's output nor pandoc is needed. Everything else builds as in Debian.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules	2026-12-17 01:56:47.450819341 +0000
++++ b/debian/rules	2026-12-17 01:56:47.450819341 +0000
+@@ -10,13 +10,19 @@
+ 	ENABLE_SNIFFER = -Dsniffer=false -Dmanpages=false
+ endif
+ 
++ifneq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++	DOC_FLAGS = -Dgtk_doc=false -Dmanpages=false
++else
++	DOC_FLAGS = -Dgtk_doc=true
++endif
++
+ %:
+ 	dh $@
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- \
+ 		$(ENABLE_SNIFFER) \
+-		 -Dgtk_doc=true
++		 $(DOC_FLAGS)
+ 
+ # Make the tests non-fatal on kfreebsd-* as multicast requires to explicitly
+ # setup a route
