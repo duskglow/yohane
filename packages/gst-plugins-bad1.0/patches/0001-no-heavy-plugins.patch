@@ -114,7 +114,7 @@ Forwarded: not-needed
  conf_flags += -Daja=disabled -Dqt6d3d11=disabled
  
 +# Yohane: plugins whose libraries aren't built yet (media batch, 2026-12-17)
-+conf_flags += -Dzbar=disabled -Dkate=disabled -Donnx=disabled -Dopenni2=disabled -Dldac=disabled -Dflite=disabled
++conf_flags += -Dzbar=disabled -Donnx=disabled -Dopenni2=disabled -Dldac=disabled -Dflite=disabled
 +
  %:
  	dh $@

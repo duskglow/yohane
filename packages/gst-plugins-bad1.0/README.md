@@ -14,7 +14,7 @@ Yohane doesn't build yet: OpenCV (computer vision, with GDAL and VTK under it), 
 
 `patches/0001-no-heavy-plugins.patch` removes the `gstreamer1.0-opencv`, `gstreamer1.0-wpe` and
 `libgstreamer-opencv1.0-0` packages (debian/rules then disables OpenCV and WPE itself), drops the -dev package's
-dependencies on them, configures `-Dzbar -Dkate -Donnx -Dopenni2 -Dldac` disabled, and drops the matching
+dependencies on them, configures `-Dzbar -Donnx -Dopenni2 -Dldac` disabled, and drops the matching
 `dh_install`/`dh_makeshlibs` lines. `drop-build-deps` removes their build dependencies. All other plugins build as in
 Debian. The version is `1.26.2-3+deb13u4+1yohane1` (decision 41).
 
@@ -22,3 +22,6 @@ Debian. The version is `1.26.2-3+deb13u4+1yohane1` (decision 41).
 
 **Flite too (same day):** the `flite` source's build needs TeX Live; the patch now also configures
 `-Dflite=disabled` and `drop-build-deps` removes `flite-dev`.
+
+GStreamer 1.26 has no Kate plugin any more (meson stopped on `Unknown options: "kate"`), so the patch no longer
+configures `-Dkate`; dropping `libkate-dev` from the build dependencies is all Kate needs.
