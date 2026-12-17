@@ -1,11 +1,12 @@
 Description: build without FFADO, libcamera, LDAC and ROC
- Yohane doesn't build their libraries yet. Disable the four features and drop
- the libspa-0.2-libcamera package.
+ Yohane doesn't build their libraries yet. Disable the four features, drop
+ the libspa-0.2-libcamera package and the ROC modules from
+ libpipewire-0.3-modules.install.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control	2026-12-17 04:36:02.790345108 +0000
-+++ b/debian/control	2026-12-17 04:36:02.791345108 +0000
+--- a/debian/control	2026-12-17 05:01:25.277405190 +0000
++++ b/debian/control	2026-12-17 05:01:25.277405190 +0000
 @@ -414,28 +414,6 @@
   This package contains a plugin to make PipeWire able to connect to a
   JACK server, which will be used for audio playback and recording.
@@ -35,8 +36,8 @@ Forwarded: not-needed
  Package: pipewire-audio-client-libraries
  Section: oldlibs
  Architecture: all
---- a/debian/rules	2026-12-17 04:36:02.793345108 +0000
-+++ b/debian/rules	2026-12-17 04:36:02.794345108 +0000
+--- a/debian/rules	2026-12-17 05:01:25.280405190 +0000
++++ b/debian/rules	2026-12-17 05:01:25.280405190 +0000
 @@ -27,13 +27,13 @@
  ifneq (,$(filter s390x hppa m68k powerpc ppc64 sparc64,$(DEB_HOST_ARCH)))
  BLUEZ5_CODEC_LDAC=disabled
@@ -71,3 +72,14 @@ Forwarded: not-needed
  		-Dsdl2=$(SDL2) \
  		-Dsession-managers= \
  		-Dsnap=$(SNAP) \
+--- a/debian/libpipewire-0.3-modules.install	2026-12-17 05:01:25.282405191 +0000
++++ b/debian/libpipewire-0.3-modules.install	2026-12-17 05:01:25.283405191 +0000
+@@ -23,8 +23,6 @@
+ usr/lib/*/pipewire-0.3/libpipewire-module-pulse-tunnel.so
+ usr/lib/*/pipewire-0.3/libpipewire-module-raop-discover.so
+ usr/lib/*/pipewire-0.3/libpipewire-module-raop-sink.so
+-usr/lib/*/pipewire-0.3/libpipewire-module-roc-sink.so
+-usr/lib/*/pipewire-0.3/libpipewire-module-roc-source.so
+ usr/lib/*/pipewire-0.3/libpipewire-module-rt.so
+ usr/lib/*/pipewire-0.3/libpipewire-module-rtkit.so
+ usr/lib/*/pipewire-0.3/libpipewire-module-rtp-sap.so

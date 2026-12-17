@@ -33,3 +33,6 @@ uses the installed tests.
 **ROC too (same day):** the ROC streaming modules (`-Droc`, network audio between machines) need roc-toolkit,
 whose build needs ragel and through it TeX Live. The patch now also configures `-Droc=disabled`, and `drop-build-deps`
 removes `libroc-dev`.
+
+The first build with ROC off stopped in dh_install, because `libpipewire-0.3-modules.install` lists the two ROC
+modules; the patch now removes those two lines too.
