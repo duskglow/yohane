@@ -1,0 +1,19 @@
+Description: honour nodoc when fixing up the installed examples
+ execute_after_dh_installexamples rewrites the includes of the example C files
+ that dh_installexamples installed. Under nodoc dh_installexamples installs
+ none, so the sed finds no file and the build fails. Skip it under nodoc.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules	2026-12-17 00:27:04.616709654 +0000
++++ b/debian/rules	2026-12-17 00:27:04.620709655 +0000
+@@ -110,7 +110,9 @@
+ ### end dh overrides
+ 
+ execute_after_dh_installexamples:
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	sed -e 's="includes.h"=<stddef.h>=' -e 's="common/wpa_ctrl.h"=<wpa_ctrl.h>=' -i debian/*/usr/share/doc/*/examples/*.c
++endif
+ 
+ %:
+ 	dh $@
