@@ -1,0 +1,9 @@
+libkate-dev
+libldacbt-enc-dev
+libonnxruntime-dev
+libopencv-dev
+libopenni2-dev
+libwpebackend-fdo-1.0-dev
+libwpewebkit-2.0-dev
+libzbar-dev
+opencv-data
