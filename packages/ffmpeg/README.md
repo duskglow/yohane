@@ -30,3 +30,7 @@ chromaprint, ffms2, x264 and libplacebo build-depend on ffmpeg, and ffmpeg on th
 `pkg.ffmpeg.stage1` profile, which builds ffmpeg without those (and the other libraries marked `<!pkg.ffmpeg.stage1>`).
 So ffmpeg builds once with it (`build-profiles`), then they build, then `pkg.ffmpeg.stage1` is removed and ffmpeg
 rebuilds in full with `revision` 2, so the full build sorts above the stage 1 one.
+
+**Flite and frei0r too (same day):** the `flite` speech-synthesis source and the frei0r effect plugins need TeX
+Live and OpenCV to build. The patch now also drops `--enable-libflite` and configures `--disable-frei0r`, and
+`drop-build-deps` removes `flite1-dev`, `frei0r-plugins-dev` and `frei0r-plugins`.

@@ -19,3 +19,6 @@ dependencies on them, configures `-Dzbar -Dkate -Donnx -Dopenni2 -Dldac` disable
 Debian. The version is `1.26.2-3+deb13u4+1yohane1` (decision 41).
 
 **Restore** each as its library gets built: remove it from the patch and `drop-build-deps`.
+
+**Flite too (same day):** the `flite` source's build needs TeX Live; the patch now also configures
+`-Dflite=disabled` and `drop-build-deps` removes `flite-dev`.

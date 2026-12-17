@@ -1,10 +1,10 @@
-Description: build without the OpenCV, WPE, zbar, Kate, ONNX, OpenNI2 and LDAC plugins
+Description: build without the OpenCV, WPE, zbar, Kate, ONNX, OpenNI2, LDAC and Flite plugins
  Yohane doesn't build their libraries yet.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control	2026-12-17 02:06:53.992487743 +0000
-+++ b/debian/control	2026-12-17 02:06:53.993487743 +0000
+--- a/debian/control	2026-12-17 04:36:02.810345108 +0000
++++ b/debian/control	2026-12-17 04:36:02.810345108 +0000
 @@ -173,63 +173,6 @@
   something - be it a good code review, some documentation, a set of tests, a
   real live maintainer, or some actual wide use.
@@ -107,14 +107,14 @@ Forwarded: not-needed
           ${misc:Depends}
  Conflicts: pitivi (<< 0.9999)
  Description: GStreamer development files for libraries from the "bad" set
---- a/debian/rules	2026-12-17 02:06:53.996487741 +0000
-+++ b/debian/rules	2026-12-17 02:06:53.996487741 +0000
+--- a/debian/rules	2026-12-17 04:36:02.815345108 +0000
++++ b/debian/rules	2026-12-17 04:36:02.815345108 +0000
 @@ -89,6 +89,9 @@
  # bookworm backport flags
  conf_flags += -Daja=disabled -Dqt6d3d11=disabled
  
 +# Yohane: plugins whose libraries aren't built yet (media batch, 2026-12-17)
-+conf_flags += -Dzbar=disabled -Dkate=disabled -Donnx=disabled -Dopenni2=disabled -Dldac=disabled
++conf_flags += -Dzbar=disabled -Dkate=disabled -Donnx=disabled -Dopenni2=disabled -Dldac=disabled -Dflite=disabled
 +
  %:
  	dh $@

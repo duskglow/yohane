@@ -2,3 +2,6 @@ libcodec2-dev
 libpocketsphinx-dev
 libsmbclient-dev
 libtesseract-dev
+flite1-dev
+frei0r-plugins-dev
+frei0r-plugins

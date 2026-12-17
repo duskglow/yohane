@@ -1,11 +1,11 @@
-Description: build without FFADO, libcamera and LDAC
- Yohane doesn't build their libraries yet. Disable the three features and drop
+Description: build without FFADO, libcamera, LDAC and ROC
+ Yohane doesn't build their libraries yet. Disable the four features and drop
  the libspa-0.2-libcamera package.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control	2026-12-17 02:05:46.329525926 +0000
-+++ b/debian/control	2026-12-17 02:05:46.330525926 +0000
+--- a/debian/control	2026-12-17 04:36:02.790345108 +0000
++++ b/debian/control	2026-12-17 04:36:02.791345108 +0000
 @@ -414,28 +414,6 @@
   This package contains a plugin to make PipeWire able to connect to a
   JACK server, which will be used for audio playback and recording.
@@ -35,8 +35,8 @@ Forwarded: not-needed
  Package: pipewire-audio-client-libraries
  Section: oldlibs
  Architecture: all
---- a/debian/rules	2026-12-17 02:05:46.333525924 +0000
-+++ b/debian/rules	2026-12-17 02:05:46.333525924 +0000
+--- a/debian/rules	2026-12-17 04:36:02.793345108 +0000
++++ b/debian/rules	2026-12-17 04:36:02.794345108 +0000
 @@ -27,13 +27,13 @@
  ifneq (,$(filter s390x hppa m68k powerpc ppc64 sparc64,$(DEB_HOST_ARCH)))
  BLUEZ5_CODEC_LDAC=disabled
@@ -62,3 +62,12 @@ Forwarded: not-needed
  SNAP=disabled
  endif
  
+@@ -81,7 +81,7 @@
+ 		-Dinstalled_tests=$(INSTTEST) \
+ 		-Dlv2=$(LV2) \
+ 		-Dman=$(MAN) \
+-		-Droc=enabled \
++		-Droc=disabled \
+ 		-Dsdl2=$(SDL2) \
+ 		-Dsession-managers= \
+ 		-Dsnap=$(SNAP) \

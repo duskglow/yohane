@@ -29,3 +29,7 @@ builds too (indep stage).
 `build-profiles` holds `noinsttest`: the `pipewire-tests` package, and with it the SDL 2 test tools (`-Dsdl2`), aren't
 built. SDL 2 (sdl2-compat over SDL 3) needs PipeWire itself, so this breaks that cycle; nothing in a normal system
 uses the installed tests.
+
+**ROC too (same day):** the ROC streaming modules (`-Droc`, network audio between machines) need roc-toolkit,
+whose build needs ragel and through it TeX Live. The patch now also configures `-Droc=disabled`, and `drop-build-deps`
+removes `libroc-dev`.

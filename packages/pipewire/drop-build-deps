@@ -3,3 +3,4 @@ libcamera-dev
 libldacbt-abr-dev
 libldacbt-enc-dev
 libsnapd-glib-dev
+libroc-dev

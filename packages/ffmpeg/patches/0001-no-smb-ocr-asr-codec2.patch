@@ -1,19 +1,21 @@
-Description: build without libsmbclient, Tesseract, PocketSphinx and codec2
+Description: build without libsmbclient, Tesseract, PocketSphinx, codec2, flite and frei0r
  Yohane doesn't build their libraries yet.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/rules	2026-12-17 02:07:31.608466516 +0000
-+++ b/debian/rules	2026-12-17 02:07:31.608466516 +0000
-@@ -38,7 +38,6 @@
+--- a/debian/rules	2026-12-17 04:36:02.800345108 +0000
++++ b/debian/rules	2026-12-17 04:36:02.801345108 +0000
+@@ -38,9 +38,7 @@
  	--enable-libass \
  	--enable-libbs2b \
  	--enable-libcdio \
 -	--enable-libcodec2 \
  	--enable-libdav1d \
- 	--enable-libflite \
+-	--enable-libflite \
  	--enable-libfontconfig \
-@@ -93,13 +92,8 @@
+ 	--enable-libfreetype \
+ 	--enable-libfribidi \
+@@ -93,13 +91,8 @@
  	--enable-libaribb24 \
  	--enable-libopencore_amrnb \
  	--enable-libopencore_amrwb \
@@ -27,7 +29,16 @@ Forwarded: not-needed
  
  # Disable optimizations if requested.
  ifneq (,$(filter noopt,$(DEB_BUILD_OPTIONS)))
-@@ -190,7 +184,7 @@
+@@ -158,7 +151,7 @@
+ else
+ 	CONFIG += \
+ 		--enable-chromaprint \
+-		--enable-frei0r \
++		--disable-frei0r \
+ 		--enable-ladspa \
+ 		--enable-libbluray \
+ 		--enable-libcaca \
+@@ -190,7 +183,7 @@
  endif
  # avoid pocketsphinx on mips (bug#812335), alpha, ia64 and big-endian (bug#968456)
  ifeq (,$(filter mips% alpha ia64,$(DEB_HOST_ARCH))$(filter big,$(DEB_HOST_ARCH_ENDIAN)))

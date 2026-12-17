@@ -11,3 +11,6 @@ Yohane builds jpeg-xl with Debian's own `nojava` profile (`build-profiles`), whi
 JDK it needs. The library and tools build as in Debian. Media batch (ffmpeg's JPEG XL support).
 
 **Restore** once a JDK is built: remove `build-profiles`.
+
+**`nocheck` too (same day):** the test suite needs `libjxl-testdata`, a large data package; `build-profiles` now
+also holds `nocheck`.

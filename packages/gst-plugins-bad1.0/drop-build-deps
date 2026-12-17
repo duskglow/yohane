@@ -7,3 +7,4 @@ libwpebackend-fdo-1.0-dev
 libwpewebkit-2.0-dev
 libzbar-dev
 opencv-data
+flite-dev
