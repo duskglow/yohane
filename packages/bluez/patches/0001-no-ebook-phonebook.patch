@@ -1,0 +1,20 @@
+Description: build without the Evolution phone book
+ debian/rules passes --with-phonebook=ebook on most architectures, which needs
+ libebook1.2-dev (evolution-data-server). Yohane doesn't build that yet, so
+ leave the flag out: bluez falls back to its built-in phone book, as Debian's
+ own build does on i386 and the other architectures it lists.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules	2026-12-17 00:07:29.762356525 +0000
++++ b/debian/rules	2026-12-17 00:07:29.770356526 +0000
+@@ -35,9 +35,6 @@
+ DEB_CFLAGS_MAINT_APPEND += -DFIRMWARE_DIR=/lib/firmware
+ export DEB_CFLAGS_MAINT_APPEND
+ 
+-ifeq (,$(filter $(DEB_HOST_ARCH),i386 alpha m68k ppc64 sh4 x32))
+-  CONFIGURE_FLAGS += --with-phonebook=ebook
+-endif
+ 
+ ifeq ($(shell dpkg-vendor --is Ubuntu && echo yes) $(DEB_HOST_ARCH), yes i386)
+    skip_packages = -Nbluez-cups
