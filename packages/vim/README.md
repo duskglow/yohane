@@ -40,5 +40,5 @@ now replaces `libmotif-dev` with `libxt-dev` in the build dependencies (and `lib
 
 **Restore the rest** once Motif is built: remove the patch.
 
-The libxt-dev fix changed the patched source after its indep packages had built, so  is 2:
- for the stage4 and indep builds alike (one source, one version).
+The libxt-dev fix changed the patched source after its indep packages had built, so `revision` is 2:
+`2:9.1.1230-2+deb13u2+1yohane2` for the stage4 and indep builds alike (one source, one version).
