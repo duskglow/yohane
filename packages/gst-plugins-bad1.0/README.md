@@ -25,3 +25,7 @@ Debian. The version is `1.26.2-3+deb13u4+1yohane1` (decision 41).
 
 GStreamer 1.26 has no Kate plugin any more (meson stopped on `Unknown options: "kate"`), so the patch no longer
 configures `-Dkate`; dropping `libkate-dev` from the build dependencies is all Kate needs.
+
+The next build stopped in dh_install: `gstreamer1.0-plugins-bad.install` still lists the Flite and zbar
+plugins, so the patch now removes those two lines too. (OpenNI2, ONNX and LDAC are installed from
+debian/rules, which the patch already covers.)
