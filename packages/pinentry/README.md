@@ -1,7 +1,7 @@
 Source: pinentry
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: partly restored 2026-12-17 (GTK 2, GNOME 3 and curses back; Qt, KDE and FLTK out)
 
 # pinentry
 
@@ -13,3 +13,13 @@ Status: active
 **How:** the build profile `pkg.pinentry.onlytty`, which Debian's packaging defines, in `build-profiles`.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove `pkg.pinentry.onlytty` from `build-profiles`.
+
+## Partly restored (2026-12-17): the GTK and curses pinentries
+
+`build-profiles` (`pkg.pinentry.onlytty`) is removed, so pinentry-curses (which `onlytty` had switched off too, leaving
+only pinentry-tty), pinentry-gtk2 and pinentry-gnome3 (gcr, libsecret) are built again. Debian's profile can only turn
+every GUI on or off together, so `patches/0001-no-qt-no-fltk.patch` configures the Qt and FLTK pinentries off and
+removes their packages, and `drop-build-deps` drops `qt6-base-dev`, the two KDE frameworks and `libfltk1.3-dev`.
+The version is `1.3.1-2+1yohane1` (decision 41), above the `+0yohane1` bootstrap build.
+
+**Restore the rest** once Qt 6, the KDE frameworks and FLTK are built: remove the patch and `drop-build-deps`.
