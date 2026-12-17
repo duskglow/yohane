@@ -20,3 +20,6 @@ First built in the media batch (gupnp, for GStreamer's network plugins). With `p
 failed: debian/rules always passes `-Dgtk_doc=true`, and the man pages need pandoc. So
 `patches/0001-honour-nodoc.patch` configures `-Dgtk_doc=false -Dmanpages=false` under nodoc. The libraries and
 `gssdp-tools` are unchanged. The version is `1.6.4-1~deb13u1+1yohane1` (decision 41).
+
+The first build of the patch then stopped in dh_install: `gssdp-tools.install` lists `usr/share/man`, which is
+empty under nodoc. The patch now creates that directory before dh_install under nodoc.

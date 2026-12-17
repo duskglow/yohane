@@ -1,12 +1,13 @@
 Description: honour nodoc (no API docs, no pandoc man pages)
  debian/rules always configures -Dgtk_doc=true, and the man pages need pandoc.
  Under nodoc, configure -Dgtk_doc=false -Dmanpages=false instead, so neither
- gi-docgen's output nor pandoc is needed. Everything else builds as in Debian.
+ gi-docgen's output nor pandoc is needed, and give dh_install the (empty)
+ man directory that gssdp-tools.install lists. Everything else builds as in Debian.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/rules	2026-12-17 01:56:47.450819341 +0000
-+++ b/debian/rules	2026-12-17 01:56:47.450819341 +0000
+--- a/debian/rules	2026-12-17 02:01:37.503666343 +0000
++++ b/debian/rules	2026-12-17 02:01:37.503666343 +0000
 @@ -10,13 +10,19 @@
  	ENABLE_SNIFFER = -Dsniffer=false -Dmanpages=false
  endif
@@ -28,3 +29,12 @@ Forwarded: not-needed
  
  # Make the tests non-fatal on kfreebsd-* as multicast requires to explicitly
  # setup a route
+@@ -24,3 +30,8 @@
+ override_dh_auto_test:
+ 	dh_auto_test || true
+ endif
++
++ifneq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++execute_before_dh_install:
++	mkdir -p debian/tmp/usr/share/man
++endif
