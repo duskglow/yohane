@@ -13,3 +13,7 @@ itself. `drop-build-deps` removes `default-jdk`, `ant` and `javahelper`. Blu-ray
 as before. Media batch (ffmpeg, GStreamer). The version is `1:1.3.4-1+1yohane1` (decision 41).
 
 **Restore** once a JDK is built: remove the patch and `drop-build-deps`.
+
+The first build then stopped at "could not find jni.h": debian/rules always exports `JDK_HOME` to the default JDK. With
+`JDK_HOME` unset, configure uses the JNI headers libbluray bundles (`jni/`), so the patch also comments out that
+export. The library keeps its BD-J bridge, which works if a Java runtime and the BD-J jar are ever installed.

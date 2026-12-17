@@ -1,11 +1,13 @@
-Description: build without BD-J (the Java menu runtime)
- Yohane doesn't build a JDK yet; drop the libbluray-bdj package (debian/rules
- then configures --disable-bdjava-jar).
+Description: build without BD-J's Java part (no JDK)
+ Drop the libbluray-bdj package (debian/rules then configures
+ --disable-bdjava-jar), and don't export JDK_HOME: with it unset, configure
+ compiles the library's JNI bridge against the bundled jni/ headers, so the
+ library keeps BD-J support for when a Java runtime is installed.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control	2026-12-17 03:18:47.330752307 +0000
-+++ b/debian/control	2026-12-17 03:18:47.330752307 +0000
+--- a/debian/control	2026-12-17 03:27:48.788662359 +0000
++++ b/debian/control	2026-12-17 03:27:48.788662359 +0000
 @@ -63,30 +63,6 @@
   .
   This package provides the shared library.
@@ -37,3 +39,15 @@ Forwarded: not-needed
  Package: libbluray-bin
  Architecture: any
  Section: utils
+--- a/debian/rules	2026-12-17 03:27:48.791662358 +0000
++++ b/debian/rules	2026-12-17 03:27:48.791662358 +0000
+@@ -10,7 +10,8 @@
+ confflags_nojava = --disable-bdjava-jar
+ 
+ # Use default java implementation
+-export JDK_HOME=/usr/lib/jvm/default-java
++# Yohane: no JDK; with JDK_HOME unset configure uses the bundled JNI headers (jni/)
++#export JDK_HOME=/usr/lib/jvm/default-java
+ ifeq (,$(wildcard $(JDK_HOME)))
+     $(info "warning: No suitable jni.h was found. Package will most probably FTBFS!")
+ endif
