@@ -2,7 +2,7 @@
 """driver: queue and dispatch Yohane builds to the build hosts, and record results.
 
     tools/driver enqueue STAGE LISTFILE     add "source version" lines as queued jobs
-    tools/driver run STAGE                  dispatch until the stage's queue is empty
+    tools/driver run STAGE [--hosts H,...]  dispatch until the stage's queue is empty
     tools/driver status [STAGE]             counts and the failures so far
     tools/driver failures STAGE             failed jobs with their failure stage and log
     tools/driver resig STAGE                recompute failure signatures (after changing the rule)
@@ -188,9 +188,12 @@ def host_available(c, h):
 
     Configured by conf "ledger": {"tool": ".../resource.py", "repo": "...", "as": "<project>"}.
     The owner's maintenance windows override every claim, so a host in maintenance
-    (or no longer ours) gets no new builds; running builds are not touched. The
-    answer is cached for 60 s. If the check itself fails, the host is treated as
-    unavailable, so a broken check can never let builds run through a window."""
+    (or no longer ours) gets no new builds; running builds are not touched. By
+    default ("require_claim": true), a host must be actively claimed by this
+    project ("is yours" or "your share is active"); unclaimed free hosts are
+    not used. The answer is cached for 60 s. If the check itself fails, the
+    host is treated as unavailable, so a broken check can never let builds run
+    through a window."""
     led = c.get("ledger")
     if not led:
         return True
@@ -201,7 +204,12 @@ def host_available(c, h):
     try:
         p = subprocess.run(["python3", "-I", led["tool"], "check", h, "--as", led["as"]],
                            cwd=led["repo"], capture_output=True, text=True, timeout=120)
-        ok, why = p.returncode == 0, (p.stdout + p.stderr).strip().splitlines()[-1:] or ["?"]
+        out = (p.stdout + p.stderr).strip()
+        ok, why = p.returncode == 0, out.splitlines()[-1:] or ["?"]
+        if ok and led.get("require_claim", True):
+            if "is yours" not in out and "your share is active" not in out:
+                ok = False
+                why = [f"unclaimed on ledger (claim before use): {why[0]}"]
     except Exception as e:
         ok, why = False, [f"check failed: {e}"]
     prev = hit[1] if hit else True
@@ -216,10 +224,19 @@ def stop_requested(stage):
     return os.path.exists(os.path.join(d, "STOP")) or os.path.exists(os.path.join(d, "STOP-" + stage))
 
 
-def run(stage):
+def run(stage, only_hosts=None):
     c = conf()
     # A host with "stages": [...] only takes builds of those stages (it may have no root for the others).
     hosts = {h: v for h, v in c["hosts"].items() if stage in v.get("stages", [stage])}
+    sel = only_hosts if only_hosts is not None else [
+        x for x in re.split(r"[,\s]+", os.environ.get("YOHANE_HOSTS", "").strip()) if x
+    ]
+    if sel:
+        unknown = [h for h in sel if h not in c["hosts"]]
+        if unknown:
+            print(f"driver: unknown host(s) in filter: {', '.join(unknown)}", file=sys.stderr)
+            sys.exit(2)
+        hosts = {h: v for h, v in hosts.items() if h in sel}
     lock = threading.Lock()
     stop = threading.Event()
     outstanding = {h: 0 for h in hosts}
@@ -362,6 +379,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["enqueue"] and len(a) == 3: enqueue(a[1], a[2])
     elif a[:1] == ["run"] and len(a) == 2: run(a[1])
+    elif a[:1] == ["run"] and len(a) == 4 and a[2] == "--hosts":
+        run(a[1], [x for x in re.split(r"[,\s]+", a[3].strip()) if x])
     elif a[:1] == ["status"]: status(a[1] if len(a) > 1 else None)
     elif a[:1] == ["failures"] and len(a) == 2: failures(a[1])
     elif a[:1] == ["resig"] and len(a) == 2: resig(a[1])

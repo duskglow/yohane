@@ -1,0 +1,319 @@
+#!/usr/bin/python3 -I
+"""mirrorcheck: diff Yohane's stage4, imported, and relextra suites against Devuan/Debian mirrors.
+
+    tools/mirrorcheck [--mirrors DIR] [--repo DIR] [--packages DIR] [--stage1-db DB] [--json]
+
+Uses dpkg/apt_pkg version comparison (never sort -V), checks post-suffix version ordering
+(+0yohane1 / +1yohane1+0yohane1) so candidates that would downgrade are flagged instead of
+recommended, notes patched sources and indep/relextra counterparts, and flags native
+yohane-linux-tools rebuilds whenever the imported kernel moves.
+
+All paths are taken from flags or environment variables (no site-specific hostnames or paths).
+"""
+import argparse, gzip, json, lzma, os, re, sqlite3, subprocess, sys
+
+try:
+    import apt_pkg
+    apt_pkg.init_system()
+
+    def ver_cmp(a, b):
+        return apt_pkg.version_compare(a, b)
+except ImportError:
+    def ver_cmp(a, b):
+        if a == b:
+            return 0
+        rc = subprocess.run(["dpkg", "--compare-versions", a, "gt", b]).returncode
+        return 1 if rc == 0 else -1
+
+
+def strip_yohane(v):
+    v = re.sub(r"\+0yohane\d+$", "", v)
+    v = re.sub(r"\+1yohane\d+$", "", v)
+    v = re.sub(r"yohane\d+$", "", v)
+    return v
+
+
+def load_sources(paths):
+    best = {}  # pkg -> (ver, suite)
+    for label, path in paths:
+        if not path or not os.path.exists(path):
+            continue
+        opener = lzma.open if path.endswith(".xz") else gzip.open
+        with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+            pkg = None
+            for line in f:
+                if line.startswith("Package: "):
+                    pkg = line.split()[1]
+                elif line.startswith("Version: ") and pkg:
+                    ver = line.split()[1]
+                    if pkg not in best or ver_cmp(ver, best[pkg][0]) > 0:
+                        best[pkg] = (ver, label)
+                    pkg = None
+                elif line == "\n":
+                    pkg = None
+    return best
+
+
+def load_binaries(paths):
+    best = {}  # pkg -> (ver, src, srcver, arch, suite)
+    for label, path in paths:
+        if not path or not os.path.exists(path):
+            continue
+        opener = lzma.open if path.endswith(".xz") else gzip.open
+        with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+            st = {}
+            for line in f:
+                if line == "\n":
+                    if "Package" in st and "Version" in st:
+                        p = st["Package"]
+                        v = st["Version"]
+                        src_raw = st.get("Source", p)
+                        m = re.match(r"^(\S+)(?:\s+\(([^)]+)\))?$", src_raw)
+                        src = m.group(1) if m else p
+                        srcver = m.group(2) if (m and m.group(2)) else v
+                        arch = st.get("Architecture", "")
+                        if p not in best or ver_cmp(v, best[p][0]) > 0:
+                            best[p] = (v, src, srcver, arch, label)
+                    st = {}
+                elif ":" in line and not line[0].isspace():
+                    k, _, v = line.partition(":")
+                    st[k] = v.strip()
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Check Yohane archive packages against Devuan/Debian mirrors.")
+    ap.add_argument("--mirrors", default=os.environ.get("YOHANE_MIRRORS_DIR", "/srv/mirrors"),
+                    help="Local mirror root containing devuan/, debian/, debian-security/")
+    ap.add_argument("--repo", default=os.environ.get("YOHANE_REPO_DIR", ""),
+                    help="Yohane published repo root (contains stage4/, dists/imported/, release/)")
+    ap.add_argument("--packages", default=os.environ.get("YOHANE_PACKAGES", ""),
+                    help="Path to Yohane packages/ directory (for detecting patched sources)")
+    ap.add_argument("--stage1-db", default="",
+                    help="Optional sqlite jobs DB to also check legacy stage1 sources")
+    ap.add_argument("--json", action="store_true", dest="as_json", help="Output JSON summary")
+    args = ap.parse_args()
+
+    if not args.repo:
+        print("mirrorcheck: pass --repo DIR or set YOHANE_REPO_DIR", file=sys.stderr)
+        sys.exit(2)
+
+    mroot = args.mirrors
+    rroot = args.repo
+
+    devuan_src = load_sources([
+        ("excalibur", f"{mroot}/devuan/dists/excalibur/main/source/Sources.xz"),
+        ("excalibur-updates", f"{mroot}/devuan/dists/excalibur-updates/main/source/Sources.xz"),
+        ("excalibur-security", f"{mroot}/devuan/dists/excalibur-security/main/source/Sources.xz"),
+    ])
+    debian_src = load_sources([
+        ("trixie", f"{mroot}/debian/dists/trixie/main/source/Sources.xz"),
+        ("trixie-updates", f"{mroot}/debian/dists/trixie-updates/main/source/Sources.xz"),
+        ("trixie-security", f"{mroot}/debian-security/dists/trixie-security/main/source/Sources.xz"),
+    ])
+    if not devuan_src:
+        print(f"mirrorcheck: no Devuan Sources.xz found under {mroot}/devuan", file=sys.stderr)
+        sys.exit(1)
+
+    upstream_src = load_sources([
+        ("upstream", f"{rroot}/dists/upstream/main/source/Sources.gz"),
+        ("seeds", f"{rroot}/dists/seeds/main/source/Sources.gz"),
+    ])
+
+    stage4_pkgs = load_binaries([("stage4", f"{rroot}/stage4/dists/stage4/main/binary-amd64/Packages.gz")])
+    imported_pkgs = load_binaries([("imported", f"{rroot}/dists/imported/main/binary-amd64/Packages.gz")])
+    relextra_pkgs = load_binaries([("relextra", f"{rroot}/release/dists/relextra/main/binary-amd64/Packages.gz")])
+    bootstrap_pkgs = load_binaries([
+        ("bootstrap", f"{rroot}/dists/bootstrap/main/binary-amd64/Packages.gz"),
+        ("unstable", f"{rroot}/dists/unstable/main/binary-amd64/Packages.gz"),
+    ])
+
+    patched_set = set()
+    if args.packages and os.path.isdir(args.packages):
+        for name in os.listdir(args.packages):
+            pdir = os.path.join(args.packages, name)
+            if os.path.isdir(pdir) and (
+                os.path.isdir(os.path.join(pdir, "patches"))
+                or os.path.exists(os.path.join(pdir, "drop-build-deps"))
+            ):
+                patched_set.add(name)
+
+    # Track stage4 sources -> (highest srcver, highest binary ver)
+    stage4_sources = {}
+    for p, (v, src, srcver, arch, _) in stage4_pkgs.items():
+        cur = stage4_sources.get(src)
+        if not cur or ver_cmp(srcver, cur[0]) > 0:
+            stage4_sources[src] = (srcver, v)
+
+    bootstrap_sources = {src for _, (_, src, _, _, _) in bootstrap_pkgs.items()}
+    relextra_by_src = {}
+    for p, (v, src, srcver, arch, _) in relextra_pkgs.items():
+        relextra_by_src.setdefault(src, []).append((p, v))
+
+    # Native packages (like yohane-linux-tools, yohane-artwork) have no upstream source of the same name
+    s4_updates = []
+    s4_downgrades = []
+    for src in sorted(stage4_sources):
+        if src == "niji" or src in upstream_src:
+            continue
+        ours_srcver, ours_binver = stage4_sources[src]
+        ours_base = strip_yohane(ours_srcver)
+        is_patched = src in patched_set
+
+        cand_ver = cand_suite = None
+        if src in devuan_src:
+            cand_ver, cand_suite = devuan_src[src]
+            # Also check if debian-security/updates is ahead of a non-devuanized package
+            if src in debian_src and "devuan" not in cand_ver:
+                dver, dsuite = debian_src[src]
+                if ver_cmp(dver, cand_ver) > 0:
+                    cand_ver, cand_suite = dver, dsuite
+        elif src in debian_src:
+            cand_ver, cand_suite = debian_src[src]
+        else:
+            continue
+
+        if ver_cmp(cand_ver, ours_base) <= 0:
+            continue
+
+        # Decision 41 post-suffix ordering check: verify built binary actually upgrades shipped binary
+        cand_bin = f"{cand_ver}+1yohane1+0yohane1" if is_patched else f"{cand_ver}+0yohane1"
+        notes = []
+        if is_patched:
+            notes.append("patched")
+            # Patched sources with arch:all packages in imported need an indep rebuild
+            if any(isrc == src and iarch == "all" for _, (_, isrc, _, iarch, _) in imported_pkgs.items()):
+                notes.append("+indep")
+        if src in relextra_by_src:
+            notes.append("+relextra:" + ",".join(p for p, _ in relextra_by_src[src]))
+        elif src in bootstrap_sources and not is_patched:
+            if any(isrc == src and iarch == "all" for _, (_, isrc, _, iarch, _) in imported_pkgs.items()):
+                notes.append("in-bootstrap(check-relextra)")
+
+        entry = {
+            "source": src,
+            "ours": ours_srcver,
+            "ours_bin": ours_binver,
+            "mirror": cand_ver,
+            "candidate_bin": cand_bin,
+            "suite": cand_suite,
+            "notes": notes,
+        }
+        if ver_cmp(cand_bin, ours_binver) > 0:
+            s4_updates.append(entry)
+        else:
+            s4_downgrades.append(entry)
+
+    # Check imported + relextra binaries against Devuan/Debian binary indexes
+    devuan_bin = load_binaries([
+        ("excalibur", f"{mroot}/devuan/dists/excalibur/main/binary-amd64/Packages.xz"),
+        ("excalibur-updates", f"{mroot}/devuan/dists/excalibur-updates/main/binary-amd64/Packages.xz"),
+        ("excalibur-security", f"{mroot}/devuan/dists/excalibur-security/main/binary-amd64/Packages.xz"),
+    ])
+    debian_bin = load_binaries([
+        ("trixie", f"{mroot}/debian/dists/trixie/main/binary-amd64/Packages.xz"),
+        ("trixie-updates", f"{mroot}/debian/dists/trixie-updates/main/binary-amd64/Packages.xz"),
+        ("trixie-security", f"{mroot}/debian-security/dists/trixie-security/main/binary-amd64/Packages.xz"),
+    ])
+
+    # Effective shipped binaries for imported/relextra (relextra overrides imported; stage4 overrides imported)
+    effective_imp = {}
+    for p, val in imported_pkgs.items():
+        if p in stage4_pkgs or p in relextra_pkgs:
+            continue
+        effective_imp[p] = ("imported", val)
+    for p, val in relextra_pkgs.items():
+        effective_imp[p] = ("relextra", val)
+
+    imp_groups = {}
+    kernel_moved = None
+    for p, (origin, (v, src, srcver, arch, _)) in effective_imp.items():
+        if src in patched_set:
+            # Patched sources' arch:all binaries come from indep, not mirror import
+            continue
+        mv = msuite = None
+        if p in devuan_bin:
+            mv, _, _, _, msuite = devuan_bin[p]
+            if p in debian_bin and "devuan" not in mv:
+                dv, _, _, _, dsuite = debian_bin[p]
+                if ver_cmp(dv, mv) > 0:
+                    mv, msuite = dv, dsuite
+        elif p in debian_bin:
+            mv, _, _, _, msuite = debian_bin[p]
+        if mv and ver_cmp(mv, v) > 0:
+            key = (src, origin, msuite, v, mv)
+            imp_groups.setdefault(key, []).append(p)
+            if src in ("linux", "linux-signed-amd64"):
+                kernel_moved = (v, mv)
+
+    imp_updates = []
+    for (src, origin, suite, ov, mv), pkgs in sorted(imp_groups.items()):
+        extra = []
+        if src in stage4_sources:
+            extra.append("with-stage4")
+        if src in ("linux", "linux-signed-amd64"):
+            extra.append("+rebuild native/yohane-linux-tools")
+        imp_updates.append({
+            "source": src,
+            "origin": origin,
+            "ours": ov,
+            "mirror": mv,
+            "suite": suite,
+            "packages": sorted(pkgs),
+            "notes": extra,
+        })
+
+    stage1_diffs = []
+    if args.stage1_db and os.path.exists(args.stage1_db):
+        db = sqlite3.connect(args.stage1_db)
+        for src, v in db.execute("SELECT source, version FROM jobs WHERE stage='stage1' ORDER BY source"):
+            mv = devuan_src.get(src, (None, None))[0]
+            if mv != v:
+                stage1_diffs.append({"source": src, "ours": v, "mirror": mv or "MISSING"})
+        db.close()
+
+    if args.as_json:
+        print(json.dumps({
+            "stage4_total": len(stage4_sources),
+            "stage4_updates": s4_updates,
+            "stage4_downgrades": s4_downgrades,
+            "imported_updates": imp_updates,
+            "kernel_moved": kernel_moved,
+            "stage1_diffs": stage1_diffs,
+        }, indent=2))
+        return
+
+    print(f"mirrorcheck: scanned {len(stage4_sources)} stage4 sources, {len(effective_imp)} imported/relextra binaries")
+    if s4_updates:
+        print(f"\nStage 4 rebuild updates ({len(s4_updates)}):")
+        for e in s4_updates:
+            note = f"  ({', '.join(e['notes'])})" if e["notes"] else ""
+            print(f"  {e['source']:28s} {e['ours']:28s} -> {e['mirror']:28s} [{e['suite']}]{note}")
+    else:
+        print("\nStage 4 rebuild updates: none")
+
+    if s4_downgrades:
+        print(f"\nSkipped (candidate would downgrade shipped binary, {len(s4_downgrades)}):")
+        for e in s4_downgrades:
+            print(f"  {e['source']:28s} shipped={e['ours_bin']}  cand={e['candidate_bin']} [{e['suite']}]")
+
+    if imp_updates:
+        print(f"\nImported / relextra binary updates ({len(imp_updates)} source groups):")
+        for e in imp_updates:
+            sample = ", ".join(e["packages"][:4]) + (f" (+{len(e['packages'])-4} more)" if len(e["packages"]) > 4 else "")
+            note = f"  ({', '.join(e['notes'])})" if e["notes"] else ""
+            print(f"  {e['source']:28s} [{e['origin']}] {e['ours']} -> {e['mirror']} [{e['suite']}]: {sample}{note}")
+    else:
+        print("\nImported / relextra binary updates: none")
+
+    if kernel_moved:
+        print(f"\nKernel moved ({kernel_moved[0]} -> {kernel_moved[1]}): also import versioned linux-image/headers/kbuild and rebuild native/yohane-linux-tools")
+
+    if stage1_diffs:
+        print(f"\nLegacy stage 1 diffs ({len(stage1_diffs)}):")
+        for e in stage1_diffs:
+            print(f"  {e['source']} ours={e['ours']} mirror={e['mirror']}")
+
+
+if __name__ == "__main__":
+    main()
