@@ -1,0 +1,15 @@
+Description: Do not autostart mate-polkit in Xfce sessions
+ Yohane's Xfce desktop ships xfce-polkit as its PolicyKit authentication agent.
+ Add XFCE to NotShowIn so mate-polkit does not race with xfce-polkit when both
+ packages are installed.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/src/polkit-mate-authentication-agent-1.desktop.in.in
++++ b/src/polkit-mate-authentication-agent-1.desktop.in.in
+@@ -5,5 +5,5 @@ Exec=@FULL_LIBEXECDIR@/polkit-mate-authentication-agent-1
+ Terminal=false
+ Type=Application
+ NoDisplay=true
+-NotShowIn=GNOME;KDE;
++NotShowIn=GNOME;KDE;XFCE;
+ X-MATE-AutoRestart=true
