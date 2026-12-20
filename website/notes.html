@@ -45,6 +45,10 @@
       <li><strong>Server and container stack:</strong> <code>apache2</code> (<code>2.4.72-1~deb13u1</code>),
         <code>containerd</code> (<code>1.7.24~ds1-6+deb13u2</code>), <code>dnsmasq</code>
         (<code>2.91-1+deb13u2</code>), and <code>openvpn</code> (<code>2.6.14-1+deb13u4devuan1</code>).</li>
+      <li><strong>Desktop fix:</strong> <code>mate-polkit</code> (<code>1.26.1-4+1yohane1</code>) no longer
+        autostarts in Xfce sessions (<code>NotShowIn=GNOME;KDE;XFCE;</code>), preventing the duplicate
+        PolicyKit authentication agent error when both <code>mate-polkit</code> and <code>xfce-polkit</code>
+        are installed (such as after upgrading from alpha 3.1).</li>
     </ul>
     <h3>How we tested it</h3>
     <p>Built a fresh server disk image from the updated <code>snowhalation</code> archive and booted it in QEMU/KVM on
