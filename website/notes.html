@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,45 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#security-2026-12-20">Security update &middot; kernel 6.12.122, dbus, shadow</a>
       <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
       <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
       <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
       <a href="#alpha3.1">Alpha 3.1 &middot; desktop essentials, Yohane look</a>
-      <a href="#alpha3">Alpha 3 &middot; desktop installer</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="security-2026-12-20" class="release">
+    <h2>Security update: kernel 6.12.122, dbus, shadow and server packages</h2>
+    <p class="when">20 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Upstream Debian trixie and Devuan excalibur security and point updates, rebuilt on libniji (and
+      imported for the kernel). Existing systems get all of them with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>, followed by a reboot for the new kernel and
+      <code>dbus</code>.</p>
+    <h3>What's updated</h3>
+    <ul>
+      <li><strong>Linux kernel 6.12.122-1</strong> (up from 6.12.121-1), with matching headers, kbuild,
+        <code>linux-libc-dev</code>, and rebuilt user-space kernel tools (<code>linux-perf</code>,
+        <code>bpftool</code>, <code>linux-cpupower</code>, <code>usbip</code>, <code>rtla</code>).</li>
+      <li><strong>Core system:</strong> <code>dbus</code> (<code>1.16.6-0+deb13u1devuan1</code>) and
+        <code>shadow</code> / <code>login.defs</code> (<code>1:4.17.5-0+deb13u1</code>).</li>
+      <li><strong>Server and container stack:</strong> <code>apache2</code> (<code>2.4.72-1~deb13u1</code>),
+        <code>containerd</code> (<code>1.7.24~ds1-6+deb13u2</code>), <code>dnsmasq</code>
+        (<code>2.91-1+deb13u2</code>), and <code>openvpn</code> (<code>2.6.14-1+deb13u4devuan1</code>).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Built a fresh server disk image from the updated <code>snowhalation</code> archive and booted it in QEMU/KVM on
+      kernel <code>6.12.122+deb13-amd64</code> with <code>libniji 2026-12-17.1</code>. Verified GRUB regeneration
+      (<code>update-grub</code>), user management (<code>useradd</code>/<code>userdel</code>), installing all updated
+      packages from the archive, serving HTTP with <code>apache2</code>, querying the system bus over
+      <code>dbus</code>, configuration and binary checks for <code>dnsmasq</code>, <code>openvpn</code>,
+      <code>containerd</code>, <code>perf</code> and <code>bpftool</code>, and zero segfaults or traps in
+      <code>dmesg</code>.</p>
+  </section>
+
   <section id="archive-2026-12-17" class="release">
     <h2>Archive update: sound and video, and libniji 2026-12-17.1</h2>
     <p class="when">17 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -233,60 +261,6 @@ sudo apt install yohane-desktop-settings alsa-utils pavucontrol mousepad ristret
     <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
   </section>
 
-  <section id="alpha3" class="release">
-    <h2>Alpha 3: the desktop installer</h2>
-    <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
-      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3/">images/alpha3/</a></p>
-    <p class="lead">Alpha 3 adds a third image: an installer ISO that puts the Xfce desktop on a computer. It brings
-      libniji 2026-12-14.1, which lets the desktop's video drivers load, and everything that came into the archive
-      since alpha 2.1. The <a href="install.html">installation guide</a> covers all three images.</p>
-    <p><img src="shots/alpha3-desktop.png" width="1280" height="800" style="max-width: 100%; height: auto;"
-      alt="The Xfce desktop on Yohane alpha 3, just after logging in: the panel at the top, Home and File System icons, and the launcher dock at the bottom."></p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>The desktop installer ISO.</strong> It runs the same installer as the server ISO, and installs Xfce
-        with the LightDM login screen, the X server and its video drivers, and PulseAudio for sound. It needs a disk
-        of 8&nbsp;GiB or more, and asks for a user account, which logs in on the login screen and can use
-        <code>sudo</code>.</li>
-      <li><strong>The desktop starts on a real screen.</strong> libniji 2026-12-14.1 does &ldquo;lazy
-        binding&rdquo;: when a program loads a library that calls functions nothing has provided yet, libniji looks
-        each one up the first time it's called instead of refusing to load the library. The X server's video drivers
-        depend on that, so they load now. This fixes the <a href="notes/archive-2026-12-14.html">known issue</a> in the Xfce
-        update. A system that already has the desktop gets the fix with <code>apt full-upgrade</code>.</li>
-      <li><strong>Everything added to the archive since alpha 2.1</strong> is in the images or a single
-        <code>apt install</code> away: Docker and cgroup v2, NFS, Go, Rust and C/C++ for WebAssembly, printing,
-        graphics drivers and GTK 4, the packages' own test suites, and the Xfce desktop. The archive updates below
-        and in <a href="#older">older releases</a> have the details.</li>
-      <li>The system calls itself &ldquo;Yohane Linux 0 alpha 3 (snowhalation)&rdquo;.</li>
-    </ul>
-    <h3>How we tested it</h3>
-    <p>Every image was installed or booted in QEMU/KVM under UEFI before release. The server disk image booted, grew
-      to fill its disk and passed all its checks: network, ssh, apt, services, and a boot menu rebuilt by
-      <code>update-grub</code>. The server ISO was driven through each of its installer screens, and the installed
-      system booted and let the new user log in and use <code>sudo</code>.</p>
-    <p>Our first Xfce test used a virtual screen with no hardware, and missed the video driver problem. So for the
-      desktop ISO we used emulated hardware closer to a real computer: QEMU's standard VGA card, an Intel HD Audio
-      sound card, and a USB keyboard and tablet. After the install, the real X server started on the VGA card and
-      loaded its modesetting, fbdev and vesa drivers. LightDM showed its login screen, and the user logged in to a
-      full Xfce session with its own login session and seat. PulseAudio played a test tone through the sound card,
-      and so did a program using ALSA directly, through the plugin that passes ALSA sound to PulseAudio. The keyboard
-      and tablet reached the X server, <code>sudo</code> worked, and no program crashed.</p>
-    <p><img src="shots/alpha3-login.png" width="1280" height="800" style="max-width: 100%; height: auto;"
-      alt="LightDM's login screen on Yohane alpha 3: a user name and password box in the middle of a dark screen, with the host name and clock at the top."></p>
-    <h3>Before you rely on it</h3>
-    <ul>
-      <li>The desktop is basic for now. There's no web browser, text editor, image viewer or office suite yet, so the
-        browser button on the dock has nothing to open. These come in later archive updates. There's no wallpaper or
-        theme yet either.</li>
-      <li>alsa-utils (<code>aplay</code>, <code>alsamixer</code>) isn't in the archive yet. Set the volume with the
-        panel's sound plugin.</li>
-      <li>We've only tested in virtual machines. If you try a real computer, please
-        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
-      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
-    </ul>
-    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -294,6 +268,7 @@ sudo apt install yohane-desktop-settings alsa-utils pavucontrol mousepad ristret
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">14 December 2026</td><td><a href="notes/alpha3.html">Alpha 3: the desktop installer</a></td></tr>
         <tr><td class="date">14 December 2026</td><td><a href="notes/archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
         <tr><td class="date">13 December 2026</td><td><a href="notes/archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>

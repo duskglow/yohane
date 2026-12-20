@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Alpha 3: the desktop installer</title>
+<meta name="description" content="Archived Yohane Linux release notes: Alpha 3: the desktop installer.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="alpha3" class="release">
+    <h2>Alpha 3: the desktop installer</h2>
+    <p class="when">14 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3/">images/alpha3/</a></p>
+    <p class="lead">Alpha 3 adds a third image: an installer ISO that puts the Xfce desktop on a computer. It brings
+      libniji 2026-12-14.1, which lets the desktop's video drivers load, and everything that came into the archive
+      since alpha 2.1. The <a href="../install.html">installation guide</a> covers all three images.</p>
+    <p><img src="../shots/alpha3-desktop.png" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="The Xfce desktop on Yohane alpha 3, just after logging in: the panel at the top, Home and File System icons, and the launcher dock at the bottom."></p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>The desktop installer ISO.</strong> It runs the same installer as the server ISO, and installs Xfce
+        with the LightDM login screen, the X server and its video drivers, and PulseAudio for sound. It needs a disk
+        of 8&nbsp;GiB or more, and asks for a user account, which logs in on the login screen and can use
+        <code>sudo</code>.</li>
+      <li><strong>The desktop starts on a real screen.</strong> libniji 2026-12-14.1 does &ldquo;lazy
+        binding&rdquo;: when a program loads a library that calls functions nothing has provided yet, libniji looks
+        each one up the first time it's called instead of refusing to load the library. The X server's video drivers
+        depend on that, so they load now. This fixes the <a href="../notes/archive-2026-12-14.html">known issue</a> in the Xfce
+        update. A system that already has the desktop gets the fix with <code>apt full-upgrade</code>.</li>
+      <li><strong>Everything added to the archive since alpha 2.1</strong> is in the images or a single
+        <code>apt install</code> away: Docker and cgroup v2, NFS, Go, Rust and C/C++ for WebAssembly, printing,
+        graphics drivers and GTK 4, the packages' own test suites, and the Xfce desktop. The archive updates below
+        and in <a href="#older">older releases</a> have the details.</li>
+      <li>The system calls itself &ldquo;Yohane Linux 0 alpha 3 (snowhalation)&rdquo;.</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Every image was installed or booted in QEMU/KVM under UEFI before release. The server disk image booted, grew
+      to fill its disk and passed all its checks: network, ssh, apt, services, and a boot menu rebuilt by
+      <code>update-grub</code>. The server ISO was driven through each of its installer screens, and the installed
+      system booted and let the new user log in and use <code>sudo</code>.</p>
+    <p>Our first Xfce test used a virtual screen with no hardware, and missed the video driver problem. So for the
+      desktop ISO we used emulated hardware closer to a real computer: QEMU's standard VGA card, an Intel HD Audio
+      sound card, and a USB keyboard and tablet. After the install, the real X server started on the VGA card and
+      loaded its modesetting, fbdev and vesa drivers. LightDM showed its login screen, and the user logged in to a
+      full Xfce session with its own login session and seat. PulseAudio played a test tone through the sound card,
+      and so did a program using ALSA directly, through the plugin that passes ALSA sound to PulseAudio. The keyboard
+      and tablet reached the X server, <code>sudo</code> worked, and no program crashed.</p>
+    <p><img src="../shots/alpha3-login.png" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="LightDM's login screen on Yohane alpha 3: a user name and password box in the middle of a dark screen, with the host name and clock at the top."></p>
+    <h3>Before you rely on it</h3>
+    <ul>
+      <li>The desktop is basic for now. There's no web browser, text editor, image viewer or office suite yet, so the
+        browser button on the dock has nothing to open. These come in later archive updates. There's no wallpaper or
+        theme yet either.</li>
+      <li>alsa-utils (<code>aplay</code>, <code>alsamixer</code>) isn't in the archive yet. Set the volume with the
+        panel's sound plugin.</li>
+      <li>We've only tested in virtual machines. If you try a real computer, please
+        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
+      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
+    </ul>
+    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">20 December 2026</td><td><a href="../notes.html#security-2026-12-20">Security update: kernel 6.12.122, dbus, shadow and server packages</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#archive-2026-12-17">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#alpha4">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="../notes.html#alpha3.11">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="../notes.html#alpha3.1">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="#alpha3">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
