@@ -35,7 +35,7 @@
 set -euo pipefail
 ARCHIVE=""; KEYRING=""; TESTKEY=""; TESTDISK=""; DESKTOP=""
 DESKTOP_PKGS="xfce4,xfce4-terminal,xfce4-pulseaudio-plugin,thunar,lightdm,lightdm-gtk-greeter,xorg,dbus-x11,elogind,libpam-elogind,polkitd,pkexec,pulseaudio,fonts-dejavu-core,adwaita-icon-theme,at-spi2-core,xdg-utils,yohane-desktop-settings,alsa-utils,pavucontrol,mousepad,ristretto,atril,xarchiver,zip,unzip,galculator,xfce4-screenshooter,xfce4-taskmanager,xfce4-notifyd,xfce4-power-manager,upower,light-locker,xdg-user-dirs,gvfs,gvfs-backends,udisks2,network-manager,network-manager-gnome,xfce-polkit,xserver-xorg-video-all,xserver-xorg-input-all,firefox-esr,xfce4-goodies,cups,avahi-daemon,libnss-mdns,anacron,eject,iw,sudo,synaptic,fonts-symbola,tango-icon-theme,hunspell-en-us,hyphen-en-us,mythes-en-us"
-FINAL="deb https://apt.yohanelinux.com snowhalation main"
+FINAL="deb https://apt.yohanelinux.com snowhalation main non-free-firmware"
 while [ $# -gt 1 ]; do
   case "$1" in
     --archive) ARCHIVE=$2; shift 2;;
@@ -91,8 +91,8 @@ testhooks=()
 [ -z "$TESTKEY" ] || testhooks=(--hook "mkdir -p \"\$1/root/.ssh\" && cp \"$W/test.pub\" \"\$1/root/.ssh/authorized_keys\" && chmod 700 \"\$1/root/.ssh\" && chmod 600 \"\$1/root/.ssh/authorized_keys\"")
 
 "$T"/mkimage --no-mirror --release --squashfs --hostname yohane \
-  --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
-  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl$extra" \
+  --source "deb $ARCHIVE snowhalation main non-free-firmware" --keyring-file "$KEYRING" \
+  --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl,live-boot,live-boot-initramfs-tools,whiptail,efibootmgr,e2fsprogs,openssl,firmware-linux,firmware-realtek,firmware-iwlwifi,firmware-atheros,firmware-brcm80211,firmware-mediatek,firmware-sof-signed,wireless-regdb,amd64-microcode,intel-microcode$extra" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
   --hook "printf '%s\\n' '$DEFGRUB' > \"\$1/etc/default/grub\"" \
   --hook 'mkdir -p "$1/boot/grub/x86_64-efi" && cp "$1"/usr/lib/grub/x86_64-efi/*.mod "$1"/usr/lib/grub/x86_64-efi/*.lst "$1/boot/grub/x86_64-efi/"' \

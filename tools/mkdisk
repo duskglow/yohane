@@ -19,11 +19,11 @@
 # filesystem into any free space after it, so the system fills whatever disk it was written to.
 #
 # --final-source replaces the apt sources inside the image after installation (default
-# "deb https://apt.yohanelinux.com snowhalation main"), so an image built from an internal
+# "deb https://apt.yohanelinux.com snowhalation main non-free-firmware"), so an image built from an internal
 # archive points its users at the public one.
 set -euo pipefail
 ARCHIVE=""; KEYRING=""; SIZE=4
-FINAL="deb https://apt.yohanelinux.com snowhalation main"
+FINAL="deb https://apt.yohanelinux.com snowhalation main non-free-firmware"
 while [ $# -gt 1 ]; do
   case "$1" in
     --archive) ARCHIVE=$2; shift 2;;
@@ -88,7 +88,7 @@ MODS="part_gpt part_msdos fat ext2 normal linux search search_label search_fs_uu
 # so dhcpcd's hook could not write /etc/resolv.conf and the system had no DNS. The networking init script
 # runs after the filesystems are mounted read-write.
 "$T"/mkimage --no-mirror --release --hostname yohane \
-  --source "deb $ARCHIVE snowhalation main" --keyring-file "$KEYRING" \
+  --source "deb $ARCHIVE snowhalation main non-free-firmware" --keyring-file "$KEYRING" \
   --include "ifupdown,dhcpcd-base,openssh-server,openssh-client,login,passwd,less,nano,vim-tiny,ca-certificates,grub-efi-amd64-bin,grub2-common,dosfstools,cron,logrotate,man-db,wget,curl,bash-completion,iputils-ping,psmisc,locales,file,xz-utils,zstd,bzip2,tzdata,gnupg,nftables,traceroute,bind9-dnsutils,pciutils,lsof,parted,fdisk,sudo,rsync,rsyslog,tmux,screen,kbd,console-setup,htop,strace,usbutils,libterm-readline-gnu-perl" \
   --hook 'printf "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n" > "$1/etc/network/interfaces"' \
   --hook "printf '%s\\n' '$DEFGRUB' > \"\$1/etc/default/grub\"" \

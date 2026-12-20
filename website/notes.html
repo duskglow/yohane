@@ -49,6 +49,14 @@
         autostarts in Xfce sessions (<code>NotShowIn=GNOME;KDE;XFCE;</code>), preventing the duplicate
         PolicyKit authentication agent error when both <code>mate-polkit</code> and <code>xfce-polkit</code>
         are installed (such as after upgrading from alpha 3.1).</li>
+      <li><strong>Hardware firmware (<code>non-free-firmware</code>):</strong> Added the
+        <code>non-free-firmware</code> component beside <code>main</code> (matching Debian 13 and Devuan Excalibur),
+        with 42 imported firmware and CPU microcode packages (<code>firmware-linux</code>, AMD/Intel/NVIDIA GPU
+        firmware, Realtek/Intel/Atheros/Broadcom/MediaTek networking, SOF audio, <code>amd64-microcode</code>, and
+        <code>intel-microcode</code> with rebuilt <code>iucode-tool</code>), plus <code>firmware-linux-free</code> and
+        <code>wireless-regdb</code> in <code>main</code>. Existing installs can enable it by changing
+        <code>/etc/apt/sources.list</code> to
+        <code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code>.</li>
     </ul>
     <h3>How we tested it</h3>
     <p>Built a fresh server disk image from the updated <code>snowhalation</code> archive and booted it in QEMU/KVM on

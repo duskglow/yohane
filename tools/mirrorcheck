@@ -121,7 +121,10 @@ def main():
     ])
 
     stage4_pkgs = load_binaries([("stage4", f"{rroot}/stage4/dists/stage4/main/binary-amd64/Packages.gz")])
-    imported_pkgs = load_binaries([("imported", f"{rroot}/dists/imported/main/binary-amd64/Packages.gz")])
+    imported_pkgs = load_binaries([
+        ("imported", f"{rroot}/dists/imported/main/binary-amd64/Packages.gz"),
+        ("imported/non-free-firmware", f"{rroot}/dists/imported/non-free-firmware/binary-amd64/Packages.gz"),
+    ])
     relextra_pkgs = load_binaries([("relextra", f"{rroot}/release/dists/relextra/main/binary-amd64/Packages.gz")])
     bootstrap_pkgs = load_binaries([
         ("bootstrap", f"{rroot}/dists/bootstrap/main/binary-amd64/Packages.gz"),
@@ -209,11 +212,17 @@ def main():
         ("excalibur", f"{mroot}/devuan/dists/excalibur/main/binary-amd64/Packages.xz"),
         ("excalibur-updates", f"{mroot}/devuan/dists/excalibur-updates/main/binary-amd64/Packages.xz"),
         ("excalibur-security", f"{mroot}/devuan/dists/excalibur-security/main/binary-amd64/Packages.xz"),
+        ("excalibur/nff", f"{mroot}/devuan/dists/excalibur/non-free-firmware/binary-amd64/Packages.xz"),
+        ("excalibur-updates/nff", f"{mroot}/devuan/dists/excalibur-updates/non-free-firmware/binary-amd64/Packages.xz"),
+        ("excalibur-security/nff", f"{mroot}/devuan/dists/excalibur-security/non-free-firmware/binary-amd64/Packages.xz"),
     ])
     debian_bin = load_binaries([
         ("trixie", f"{mroot}/debian/dists/trixie/main/binary-amd64/Packages.xz"),
         ("trixie-updates", f"{mroot}/debian/dists/trixie-updates/main/binary-amd64/Packages.xz"),
         ("trixie-security", f"{mroot}/debian-security/dists/trixie-security/main/binary-amd64/Packages.xz"),
+        ("trixie/nff", f"{mroot}/debian/dists/trixie/non-free-firmware/binary-amd64/Packages.xz"),
+        ("trixie-updates/nff", f"{mroot}/debian/dists/trixie-updates/non-free-firmware/binary-amd64/Packages.xz"),
+        ("trixie-security/nff", f"{mroot}/debian-security/dists/trixie-security/non-free-firmware/binary-amd64/Packages.xz"),
     ])
 
     # Effective shipped binaries for imported/relextra (relextra overrides imported; stage4 overrides imported)
