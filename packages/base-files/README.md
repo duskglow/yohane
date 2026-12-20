@@ -41,3 +41,8 @@ The identity strings name alpha 3 (the first release with a desktop image). `rev
 The identity strings name alpha 4 (the web browser and Debian's fuller Xfce desktop). `revision` is 4, so the source
 becomes `...yohane4`. Systems that upgrade from earlier alphas report alpha 4, which matches the packages they then
 have. `VERSION_ID` stays "0".
+
+## Alpha 4.1 (2026-12-20): revision 5
+
+The identity strings name alpha 4.1 (bare-metal firmware in `non-free-firmware`, kernel 6.12.122, security updates,
+and the `mate-polkit` Xfce autostart fix). `revision` is 5, so the source becomes `...yohane5`. `VERSION_ID` stays "0".
