@@ -1,0 +1,20 @@
+--- a/src/network/kernel/qdnslookup_unix.cpp
++++ b/src/network/kernel/qdnslookup_unix.cpp
+@@ -130,7 +130,7 @@
+ #endif // !QT_CONFIG(res_setservers)
+ 
+ static int
+-prepareQueryBuffer(res_state state, QueryBuffer &buffer, const char *label, ns_rcode type)
++prepareQueryBuffer(res_state state, QueryBuffer &buffer, const char *label, enum __ns_rcode type)
+ {
+     // Create header and our query
+     int queryLength = res_nmkquery(state, QUERY, label, C_IN, type, nullptr, 0, nullptr,
+@@ -245,7 +245,7 @@
+ 
+     // Prepare the DNS query.
+     QueryBuffer qbuffer;
+-    int queryLength = prepareQueryBuffer(&state, qbuffer, requestName.constData(), ns_rcode(requestType));
++    int queryLength = prepareQueryBuffer(&state, qbuffer, requestName.constData(), static_cast<enum __ns_rcode>(requestType));
+     if (Q_UNLIKELY(queryLength < 0))
+         return reply->makeResolverSystemError();
+ 
