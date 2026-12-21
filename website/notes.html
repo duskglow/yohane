@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,52 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#security-2026-12-21">Security update &middot; libniji 2026-12-21.1</a>
       <a href="#archive-2026-12-21">Archive update &middot; WirePlumber, VA-API, desktop extras</a>
       <a href="#alpha4.1">Alpha 4.1 &middot; bare-metal firmware, kernel 6.12.122</a>
       <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
       <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
-      <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="security-2026-12-21" class="release">
+    <h2>Security update: libniji 2026-12-21.1</h2>
+    <p class="when">21 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Brings <code>libniji 2026-12-21.1</code> (<code>libc6 2.39+niji20261221.1-1+0yohane1</code>), a
+      major security, dynamic loader, concurrency and ABI soundness sweep across 23 landed fixes. Every existing
+      installation should upgrade and reboot so all running services pick up the new C library:</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo reboot</code></pre>
+    <h3>What's fixed</h3>
+    <ul>
+      <li><strong>Fortified <code>printf</code> &amp; shared libraries:</strong> Closed a <code>_FORTIFY_SOURCE</code>
+        <code>%n</code> writable-format bypass via C23 <code>%wf&lt;N&gt;n</code>, and extended read-only format-string
+        checks to loaded shared libraries' <code>.rodata</code> segments.</li>
+      <li><strong>Dynamic loader, TLS &amp; startup hardening:</strong> Fixed lock-free <code>dladdr</code> /
+        <code>dl_iterate_phdr</code> and TLS (<code>__tls_get_addr</code>) races, re-entrant <code>dlopen</code> IFUNC
+        handling, two-pass startup IFUNC relocation, <code>AT_SECURE</code> / <code>dlopen</code> FIFO /
+        <code>DT_VERDEF</code> / <code>DT_VERNEED</code> hardening, static PIE shadow-stack startup, and TLSDESC CET
+        <code>endbr64</code>.</li>
+      <li><strong>Concurrency, <code>fork()</code>, <code>setxid</code> &amp; heap allocator:</strong> Fixed two
+        <code>fork()</code> deadlocks, child stream and resolver/registry lock resets, <code>setxid</code> races,
+        mutex/rwlock/condvar/barrier edge cases, and three heap allocator bugs.</li>
+      <li><strong>C/ABI &amp; parser hardening:</strong> Fixed <code>setcontext</code>/<code>swapcontext</code>
+        signal-frame FPU state, <code>fopencookie</code>/XDR aliasing, <code>memccpy</code> guard-page bounds,
+        <code>syscall()</code>/<code>clone()</code> stack reads, <code>glob</code>/DNS/<code>.mo</code> DoS bounds, and
+        Rust-vs-C header signature mismatches.</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Rebuilt <code>niji</code> from source in stage 4 on the new build root and validated both a live
+      <code>apt full-upgrade</code> + reboot from Alpha 4.1 (exercising fortified <code>printf</code>, multi-threaded
+      <code>fork()</code>/<code>dlopen()</code>, and C++ thread/exception handling) and a fresh desktop installer ISO
+      built on <code>2026-12-21.1</code> (LightDM, Xfce, Firefox under its sandbox with 0 seccomp or broker refusals,
+      Thunderbird, WirePlumber, idle desktop memory at 520&nbsp;MiB, and 0 segfaults or traps in
+      <code>dmesg</code>).</p>
+  </section>
+
   <section id="archive-2026-12-21" class="release">
     <h2>Archive update: WirePlumber, hardware video decode and desktop extras</h2>
     <p class="when">21 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -207,31 +242,6 @@ sudo apt install firefox-esr xfce4-goodies xfce-polkit cups avahi-daemon libnss-
     <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
   </section>
 
-  <section id="alpha3.11" class="release">
-    <h2>Alpha 3.11: the boot menu theme on every machine</h2>
-    <p class="when">15 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
-      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3.11/">images/alpha3.11/</a></p>
-    <p class="lead">A very small fix to <a href="notes/alpha3.1.html">alpha 3.1</a>. Yohane's themed boot menu only showed on
-      machines with a serial port. Most PCs and virtual machines, including a default Proxmox VM, don't have one,
-      and got GRUB's plain text menu instead, both on the desktop ISO and on the installed system. The login screen
-      and the desktop weren't affected.</p>
-    <h3>What changed</h3>
-    <ul>
-      <li>GRUB sent its menu to the screen and to the serial console with one command, and GRUB applies that command
-        all or nothing: with no serial port, the whole command failed and the screen stayed on the plain menu. Now
-        the screen always gets the themed menu, and the serial console is added only when there is a serial
-        port.</li>
-      <li>The desktop installer ISO is rebuilt with the fix. The server ISO and disk image are alpha 3.1's, unchanged
-        (they have no themed menu).</li>
-      <li>A system installed from alpha 3.1 gets the fix with <code>sudo apt update &amp;&amp; sudo apt
-        full-upgrade</code> (<code>yohane-desktop-settings</code> 5), which also rewrites the boot menu.</li>
-    </ul>
-    <h3>How we tested it</h3>
-    <p>Our earlier tests always gave the virtual machine a serial port, so they never saw this. The desktop ISO went
-      through alpha 3.1's full install test again, and now the ISO and the installed system are also booted with no
-      serial port, as a check in every desktop test from here on. The theme showed both times.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -239,6 +249,7 @@ sudo apt install firefox-esr xfce4-goodies xfce-polkit cups avahi-daemon libnss-
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">15 December 2026</td><td><a href="notes/alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
         <tr><td class="date">15 December 2026</td><td><a href="notes/alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
         <tr><td class="date">14 December 2026</td><td><a href="notes/alpha3.html">Alpha 3: the desktop installer</a></td></tr>
         <tr><td class="date">14 December 2026</td><td><a href="notes/archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
