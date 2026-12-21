@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Alpha 3.1: desktop essentials and the Yohane look</title>
+<meta name="description" content="Archived Yohane Linux release notes: Alpha 3.1: desktop essentials and the Yohane look.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="alpha3.1" class="release">
+    <h2>Alpha 3.1: desktop essentials and the Yohane look</h2>
+    <p class="when">15 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha3.1/">images/alpha3.1/</a></p>
+    <p class="lead">Alpha 3.1 rounds out the desktop. It adds the everyday programs a desktop needs, and Yohane's own
+      look: a boot menu, login screen and wallpaper. The images are alpha 3 rebuilt from today's archive. A system
+      installed from alpha 3 gets all of it with <code>apt full-upgrade</code>; the new programs and the look come
+      with <code>apt install</code> (below). The <a href="../install.html">installation guide</a> covers the three
+      images.</p>
+    <p><img src="../shots/alpha3.1-desktop.webp" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="The Xfce desktop on Yohane alpha 3.1: a pink stage wallpaper with Yohane's mascot, a penguin idol in a stage dress holding a microphone, on the right; desktop icons on the left and the launcher dock at the bottom."></p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Desktop essentials.</strong> The desktop installer now sets up a text editor (Mousepad), an image
+        viewer (Ristretto), a document viewer for PDF and more (Atril), an archive manager (Xarchiver, with zip and
+        unzip), a calculator (Galculator), screenshots, a task manager and desktop notifications. It also brings
+        the sound mixer pavucontrol and the ALSA tools (<code>alsamixer</code>, <code>aplay</code>,
+        <code>speaker-test</code>), NetworkManager with its panel applet, power management with upower, a screen
+        locker, removable disks and drives through udisks2 and gvfs, a password prompt for administrator tasks
+        (polkit), and the usual home folders (Desktop, Documents, Downloads&hellip;).</li>
+      <li><strong>The Yohane look.</strong> A boot menu on the snowhalation stage art, a login screen with the
+        mascot, and a matching desktop wallpaper, in a rounded font (Comfortaa). They come in the
+        <code>yohane-desktop-settings</code> package. Remove it to go back to the plain look. The artwork itself
+        is in <code>yohane-artwork</code>: all rights reserved, redistribution allowed with Yohane. It's the one
+        package in <code>main</code> that isn't free software. It's part of the system's identity, so we made it
+        an exception.</li>
+      <li><strong>The themed boot menu, fixed twice over.</strong> GRUB's automatic choice of screen mode fails in
+        many virtual machines (UEFI with QEMU's standard VGA), so Yohane's menu now tries common modes first. And
+        GRUB's theme reader doesn't take fractions like <code>12.5%</code>: it dropped the whole theme and showed a
+        plain menu. The theme now uses whole numbers.</li>
+      <li><strong>libniji 2026-12-15.1.</strong> The C library now reads its library cache, its preload list and time
+        zone files more defensively.</li>
+      <li><strong>Updates in the archive:</strong> unbound 1.26.3, and everything the new programs needed.</li>
+      <li>The system still calls itself &ldquo;Yohane Linux 0 alpha 3&rdquo;. Alpha 3.1 is the same release,
+        rebuilt.</li>
+    </ul>
+    <p><img src="../shots/alpha3.1-grub.webp" width="1280" height="720" style="max-width: 100%; height: auto;"
+      alt="Yohane's boot menu: the menu entries in a translucent panel on the left of the pink stage art, under &ldquo;Yohane Linux!&rdquo;, with the mascot singing on the right."></p>
+    <p>On a system installed from alpha 3's desktop ISO, this adds the programs and the look:</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo apt install yohane-desktop-settings alsa-utils pavucontrol mousepad ristretto atril xarchiver zip unzip \
+  galculator xfce4-screenshooter xfce4-taskmanager xfce4-notifyd xfce4-power-manager upower light-locker \
+  xdg-user-dirs gvfs gvfs-backends udisks2 network-manager network-manager-gnome mate-polkit</code></pre>
+    <p>NetworkManager leaves alone any interface that <code>/etc/network/interfaces</code> already configures, such as
+      the one the installer set up. To let the applet manage it, remove its lines from that file.</p>
+    <h3>How we tested it</h3>
+    <p>As for alpha 3, every image was installed or booted in QEMU/KVM under UEFI. The server disk image and server
+      ISO passed alpha 3's checks again. The desktop ISO was installed on emulated hardware: QEMU's standard VGA card,
+      an Intel HD Audio sound card, and a USB keyboard and tablet. On the installed system, the boot menu came up
+      with its theme, and <code>update-grub</code> kept it. LightDM showed the new login screen, and the user's Xfce
+      session started the password prompt, network applet, power manager and screen locker. NetworkManager,
+      udisks2 and upower answered, and the home folders were there. Sound played through PulseAudio, through
+      <code>speaker-test</code>, and straight to the sound card with <code>aplay</code>. pavucontrol and Mousepad
+      opened on the desktop, and nothing crashed.</p>
+    <p><img src="../shots/alpha3.1-login.webp" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="The Yohane alpha 3.1 login screen: &ldquo;Yohane Linux!&rdquo; in large rounded letters with a tagline, the user name and password box on the left, and the mascot singing on the right."></p>
+    <p><img src="../shots/alpha3.1-apps.webp" width="1280" height="800" style="max-width: 100%; height: auto;"
+      alt="The alpha 3.1 desktop with two programs open: pavucontrol showing the built-in analog sound output, and Mousepad showing the system's os-release file."></p>
+    <h3>Before you rely on it</h3>
+    <ul>
+      <li>There's no web browser yet. Firefox ESR is waiting on a fix in libniji, and comes in a later update.</li>
+      <li>We've only tested in virtual machines. If you try a real computer, please
+        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
+      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
+    </ul>
+    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">21 December 2026</td><td><a href="../notes.html#archive-2026-12-21">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="../notes.html#alpha4.1">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#archive-2026-12-17">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="../notes.html#alpha4">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="../notes.html#alpha3.11">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="#alpha3.1">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
