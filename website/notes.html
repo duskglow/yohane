@@ -17,7 +17,7 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
-      <a href="#security-2026-12-20">Security update &middot; kernel 6.12.122, dbus, shadow</a>
+      <a href="#alpha4.1">Alpha 4.1 &middot; bare-metal firmware, kernel 6.12.122</a>
       <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
       <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
       <a href="#alpha3.11">Alpha 3.11 &middot; boot menu theme fix</a>
@@ -28,44 +28,51 @@
 </header>
 
 <main class="wrap">
-  <section id="security-2026-12-20" class="release">
-    <h2>Security update: kernel 6.12.122, dbus, shadow and server packages</h2>
-    <p class="when">20 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Upstream Debian trixie and Devuan excalibur security and point updates, rebuilt on libniji (and
-      imported for the kernel). Existing systems get all of them with
-      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>, followed by a reboot for the new kernel and
-      <code>dbus</code>.</p>
-    <h3>What's updated</h3>
+  <section id="alpha4.1" class="release">
+    <h2>Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</h2>
+    <p class="when">20 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
+      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha4.1/">images/alpha4.1/</a></p>
+    <p class="lead">Alpha 4.1 adds the <code>non-free-firmware</code> component (matching Debian 13 and Devuan
+      Excalibur) and bakes common bare-metal GPU, networking, audio and CPU microcode firmware directly into the
+      installer ISOs so Yohane installs cleanly on real hardware. It also rolls in the 17 December multimedia update,
+      libniji 2026-12-17.1, Linux kernel 6.12.122, upstream security updates, and the desktop PolicyKit fix. Existing
+      systems get all of it with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+    <h3>What's new</h3>
     <ul>
+      <li><strong>Hardware firmware (<code>non-free-firmware</code>):</strong> Added the
+        <code>non-free-firmware</code> component beside <code>main</code> with 42 imported firmware and CPU microcode
+        packages (<code>firmware-linux</code>, AMD/Intel/NVIDIA GPU firmware, Realtek/Intel/Atheros/Broadcom/MediaTek
+        networking, SOF audio, <code>amd64-microcode</code>, and <code>intel-microcode</code> with rebuilt
+        <code>iucode-tool</code>), plus <code>firmware-linux-free</code> and <code>wireless-regdb</code> in
+        <code>main</code>. Both installer ISOs ship with common bare-metal firmware and microcode preinstalled, and new
+        images configure <code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code> by default.
+        Existing installs can enable firmware by adding <code>non-free-firmware</code> to
+        <code>/etc/apt/sources.list</code>.</li>
       <li><strong>Linux kernel 6.12.122-1</strong> (up from 6.12.121-1), with matching headers, kbuild,
         <code>linux-libc-dev</code>, and rebuilt user-space kernel tools (<code>linux-perf</code>,
         <code>bpftool</code>, <code>linux-cpupower</code>, <code>usbip</code>, <code>rtla</code>).</li>
-      <li><strong>Core system:</strong> <code>dbus</code> (<code>1.16.6-0+deb13u1devuan1</code>) and
-        <code>shadow</code> / <code>login.defs</code> (<code>1:4.17.5-0+deb13u1</code>).</li>
-      <li><strong>Server and container stack:</strong> <code>apache2</code> (<code>2.4.72-1~deb13u1</code>),
-        <code>containerd</code> (<code>1.7.24~ds1-6+deb13u2</code>), <code>dnsmasq</code>
-        (<code>2.91-1+deb13u2</code>), and <code>openvpn</code> (<code>2.6.14-1+deb13u4devuan1</code>).</li>
+      <li><strong>Security and point updates:</strong> <code>dbus</code> (<code>1.16.6-0+deb13u1devuan1</code>),
+        <code>shadow</code> / <code>login.defs</code> (<code>1:4.17.5-0+deb13u1</code>), <code>apache2</code>
+        (<code>2.4.72-1~deb13u1</code>), <code>containerd</code> (<code>1.7.24~ds1-6+deb13u2</code>),
+        <code>dnsmasq</code> (<code>2.91-1+deb13u2</code>), and <code>openvpn</code>
+        (<code>2.6.14-1+deb13u4devuan1</code>).</li>
       <li><strong>Desktop fix:</strong> <code>mate-polkit</code> (<code>1.26.1-4+1yohane1</code>) no longer
-        autostarts in Xfce sessions (<code>NotShowIn=GNOME;KDE;XFCE;</code>), preventing the duplicate
-        PolicyKit authentication agent error when both <code>mate-polkit</code> and <code>xfce-polkit</code>
-        are installed (such as after upgrading from alpha 3.1).</li>
-      <li><strong>Hardware firmware (<code>non-free-firmware</code>):</strong> Added the
-        <code>non-free-firmware</code> component beside <code>main</code> (matching Debian 13 and Devuan Excalibur),
-        with 42 imported firmware and CPU microcode packages (<code>firmware-linux</code>, AMD/Intel/NVIDIA GPU
-        firmware, Realtek/Intel/Atheros/Broadcom/MediaTek networking, SOF audio, <code>amd64-microcode</code>, and
-        <code>intel-microcode</code> with rebuilt <code>iucode-tool</code>), plus <code>firmware-linux-free</code> and
-        <code>wireless-regdb</code> in <code>main</code>. Existing installs can enable it by changing
-        <code>/etc/apt/sources.list</code> to
-        <code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code>.</li>
+        autostarts in Xfce sessions (<code>NotShowIn=GNOME;KDE;XFCE;</code>), preventing the duplicate PolicyKit
+        authentication agent error when both <code>mate-polkit</code> and <code>xfce-polkit</code> are installed
+        (such as after upgrading from alpha 3.1).</li>
+      <li><strong>Refreshed images:</strong> The desktop installer ISO, server installer ISO and server disk image all
+        include the 17 December multimedia stack and <code>libniji 2026-12-17.1</code> out of the box, and the system
+        calls itself &ldquo;Yohane Linux 0 alpha 4.1&rdquo;.</li>
     </ul>
     <h3>How we tested it</h3>
-    <p>Built a fresh server disk image from the updated <code>snowhalation</code> archive and booted it in QEMU/KVM on
-      kernel <code>6.12.122+deb13-amd64</code> with <code>libniji 2026-12-17.1</code>. Verified GRUB regeneration
-      (<code>update-grub</code>), user management (<code>useradd</code>/<code>userdel</code>), installing all updated
-      packages from the archive, serving HTTP with <code>apache2</code>, querying the system bus over
-      <code>dbus</code>, configuration and binary checks for <code>dnsmasq</code>, <code>openvpn</code>,
-      <code>containerd</code>, <code>perf</code> and <code>bpftool</code>, and zero segfaults or traps in
-      <code>dmesg</code>.</p>
+    <p>Scanned the desktop ISO, server ISO and server disk image root filesystems for leaked host paths and verified
+      package versions and <code>sources.list</code>. Ran an unattended QEMU/KVM installation from the desktop ISO,
+      booted the installed system on kernel <code>6.12.122+deb13-amd64</code> with <code>libniji 2026-12-17.1</code>,
+      verified all firmware and microcode packages, logged into Xfce through LightDM, confirmed <code>xfce-polkit</code>
+      runs without a <code>mate-polkit</code> collision, rendered a page in Firefox under its sandbox, and checked
+      <code>update-grub</code> and zero segfaults or traps in <code>dmesg</code>. Booted the server disk image and
+      verified root resize, networking, installing firmware from <code>non-free-firmware</code>, and a clean
+      power-off.</p>
   </section>
 
   <section id="archive-2026-12-17" class="release">
