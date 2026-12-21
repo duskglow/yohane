@@ -1,0 +1,16 @@
+Description: build-depend on doxygen under nodoc too
+ docs/meson.build requires doxygen whenever introspection is enabled, even with
+ -Ddoc=disabled.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+--- a/debian/control
++++ b/debian/control
+@@ -9,7 +9,7 @@ Build-Depends: debhelper-compat (= 13),
+                dh-exec,
+                dh-sequence-gir,
+                dh-sequence-gnome,
+-               doxygen <!nodoc>,
++               doxygen,
+                gir1.2-gio-2.0-dev <!nogir>,
+                gir1.2-gobject-2.0-dev <!nogir>,
+                gobject-introspection <!nogir>,
