@@ -1,0 +1,49 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -121,15 +121,10 @@
+ override_dh_auto_configure:
+ 	dh_auto_configure -- $(confflags)
+ 
+-ifneq (,$(filter nodoc,$(subst $(COMMA), ,$(DEB_BUILD_OPTIONS))))
+-    MANUALS_BASE_USR :=
+-    MANUALS_BASE_SYS :=
+-else
+-    MANUALS_BASE_USR := isql-fb gbak gfix gpre gsec fbstat nbackup \
+-                        fbsvcmgr fbtracemgr fb_lock_print fb_config \
+-			fb_wrapper
+-    MANUALS_BASE_SYS := fbguard firebird
+-endif
++MANUALS_BASE_USR := isql-fb gbak gfix gpre gsec fbstat nbackup \
++                    fbsvcmgr fbtracemgr fb_lock_print fb_config \
++		    fb_wrapper
++MANUALS_BASE_SYS := fbguard firebird
+ MANUALS := $(addprefix debian/man/,$(addsuffix .1.gz,$(MANUALS_BASE_USR))) \
+            $(addprefix debian/man/,$(addsuffix .8.gz,$(MANUALS_BASE_SYS)))
+ 
+@@ -230,8 +225,10 @@
+ override_dh_installdocs-indep:
+ 	dh_installdocs -p firebird$(FB_VER)-common-doc --doc-main-package=firebird$(FB_VER)-common-doc
+ 	dh_installdocs -Xchangelog -Xcopyright -X license/IDPL.txt -p firebird$(FB_VER)-doc
++ifeq (,$(filter nodoc,$(subst $(COMMA), ,$(DEB_BUILD_OPTIONS))))
+ 	recode windows-1252..utf8 "debian/firebird$(FB_VER)-doc/usr/share/doc/firebird$(FB_VER)-doc/doc/ods11-index-structure.html"
+ 	sed -i -e 's/windows-1252/UTF-8/' "debian/firebird$(FB_VER)-doc/usr/share/doc/firebird$(FB_VER)-doc/doc/ods11-index-structure.html"
++endif
+ override_dh_installdocs-arch:
+ 	true
+ override_dh_installexamples:
+@@ -243,6 +240,7 @@
+ override_dh_link-arch:
+ 	dh_link -a -A
+ override_dh_link-indep:
++ifeq (,$(filter nodoc,$(subst $(COMMA), ,$(DEB_BUILD_OPTIONS))))
+ 	mkdir -p debian/firebird$(FB_VER)-examples/usr/share/doc/firebird$(FB_VER)-common-doc
+ 	mv debian/firebird$(FB_VER)-examples/usr/share/doc/firebird$(FB_VER)-examples/* \
+ 	   debian/firebird$(FB_VER)-examples/usr/share/doc/firebird$(FB_VER)-common-doc/
+@@ -252,6 +250,7 @@
+ 	mv debian/firebird$(FB_VER)-doc/usr/share/doc/firebird$(FB_VER)-doc/* \
+ 	   debian/firebird$(FB_VER)-doc/usr/share/doc/firebird$(FB_VER)-common-doc/
+ 	rmdir debian/firebird$(FB_VER)-doc/usr/share/doc/firebird$(FB_VER)-doc
++endif
+ 
+ 	dh_link -i -A
+ override_dh_makeshlibs:
