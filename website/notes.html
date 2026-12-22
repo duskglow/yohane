@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,66 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-22">Archive update &middot; PHP 8.4, Qt 5 &amp; Qt 6, restored packages</a>
       <a href="#security-2026-12-21">Security update &middot; libniji 2026-12-21.1</a>
       <a href="#archive-2026-12-21">Archive update &middot; WirePlumber, VA-API, desktop extras</a>
       <a href="#alpha4.1">Alpha 4.1 &middot; bare-metal firmware, kernel 6.12.122</a>
       <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
-      <a href="#alpha4">Alpha 4 &middot; Firefox, Debian's desktop</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-22" class="release">
+    <h2>Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</h2>
+    <p class="when">22 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Adds the foundational PHP 8.4, Qt 5 and Qt 6 stacks (364 new binaries, bringing
+      <code>snowhalation</code> to 6,543 binaries across 2,994 sources), restores full upstream feature sets on 20
+      previously trimmed packages, and includes the <code>sudo</code> security update
+      (<code>1.9.16p2-3+deb13u8</code>). Existing systems pick them up with <code>sudo apt update &amp;&amp; sudo apt
+      full-upgrade</code>.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>PHP 8.4:</strong> <code>php8.4</code> (<code>8.4.29-1~deb13u1</code>) and <code>php-defaults</code>
+        with all SAPIs (<code>php-cli</code>, <code>php-fpm</code>, <code>php-cgi</code>, <code>php-phpdbg</code>,
+        <code>libphp-embed</code>, <code>libapache2-mod-php</code>) and extensions (MySQL, PostgreSQL, SQLite3, ODBC,
+        Firebird, FreeTDS/Sybase, cURL, GD, Intl, mbstring, XML, Zip, BCMath, DBA, Tidy, SNMP, SOAP, LDAP, GMP,
+        Enchant, OPcache) plus <code>php-dev</code>. <em>Known issue:</em> Apache2 with <code>mod_php8.4</code> hits a
+        <code>dlclose</code>/<code>dlopen</code> bug in <code>libniji</code>'s dynamic loader
+        (<a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>); use <code>php8.4-fpm</code> with
+        <code>mod_proxy_fcgi</code> (<code>a2enmod proxy_fcgi setenvif &amp;&amp; a2enconf php8.4-fpm</code>) in the
+        meantime.</li>
+      <li><strong>Qt 5 &amp; Qt 6 stacks:</strong> Full Qt 5 (<code>qtbase</code>, <code>qtchooser</code>,
+        <code>qtdeclarative</code>, <code>qtsvg</code>, <code>qtx11extras</code>, <code>qttools</code>,
+        <code>qtwayland</code>) and Qt 6 (<code>qt6-base</code>, <code>qt6-shadertools</code>, <code>qt6-svg</code>,
+        <code>qt6-languageserver</code>, <code>qt6-declarative</code>, <code>qt6-tools</code>, <code>qt6-wayland</code>,
+        <code>qt6-5compat</code>), including SQL plugins (SQLite, MySQL, PostgreSQL, ODBC, FreeTDS, Firebird 4.0) and
+        <code>libproxy</code> / LTTng-UST support.</li>
+      <li><strong>20 restored packages:</strong> Rebuilt previously trimmed packages now that PHP, Qt 5/6,
+        <code>libproxy</code>, BlueZ, JACK, FFmpeg and SDL are in the archive — restoring <code>cmake-qt-gui</code>,
+        <code>doxygen-gui</code> (<code>doxywizard</code>), <code>wpagui</code>, <code>qv4l2</code> /
+        <code>qvidcap</code>, <code>gstreamer1.0-qt5</code> / <code>qt6</code>, <code>liblightdm-qt5</code>,
+        <code>libpoppler-qt5</code> / <code>qt6</code> &amp; <code>poppler-glib-demo</code>, <code>libqgpgme</code>
+        (Qt 5 &amp; Qt 6), <code>libde265</code> players, <code>glib-networking</code> (<code>libproxy</code> &amp;
+        <code>glib-pacrunner</code>), <code>libsoup3</code> PHP test deps, <code>alsa-plugins</code> (JACK, FFmpeg,
+        libsamplerate), <code>network-manager</code> (BlueZ DUN), <code>mpg123</code>, <code>libpcap</code>,
+        <code>libtheora</code>, <code>libvisual</code>, <code>libwebp</code>, <code>qrencode</code> and
+        <code>ghostscript</code>.</li>
+      <li><strong>Security update:</strong> <code>sudo 1.9.16p2-3+deb13u8+0yohane1</code> from
+        <code>excalibur-security</code>.</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive consistency (<code>reprepro check</code>, <code>checkpool fast</code>, 35 unsatisfied
+      whole-release dependencies, down from 36) and booted an Alpha 4.1 VM upgraded to <code>snowhalation</code>:
+      tested PHP 8.4 CLI, extensions, PDO SQLite, <code>php8.4-fpm</code> and Apache2 <code>mod_proxy_fcgi</code>
+      serving live PHP; compiled and ran Qt 5 (<code>qmake</code>, Core/Gui/Sql/Svg) and Qt 6 (<code>cmake</code>,
+      Core/Gui/Sql/Svg/Network <code>QDnsLookup</code>) C++ test programs; and installed and checked the restored
+      binaries and plugins. Two upstream <code>libniji</code> issues found during the work were filed
+      (<a href="https://github.com/duskglow/libniji/issues/45">libniji#45</a> and
+      <a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>).</p>
+  </section>
+
   <section id="security-2026-12-21" class="release">
     <h2>Security update: libniji 2026-12-21.1</h2>
     <p class="when">21 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -141,7 +190,7 @@ sudo reboot</code></pre>
     <ul>
       <li><strong>The Parole media player</strong>, Xfce's video and music player and one of the programs
         <a href="#archive-2026-12-17">Archive update &middot; sound and video</a>
-      <a href="#alpha4">alpha 4</a> left for later (<code>sudo apt install parole</code>).</li>
+      <a href="notes/alpha4.html">alpha 4</a> left for later (<code>sudo apt install parole</code>).</li>
       <li><strong>FFmpeg 7.1</strong> and <strong>GStreamer 1.26</strong> with its good, bad, ugly and libav plugin
         sets, and the codec and format libraries behind them, from x264 and x265 to Blu-ray, DVD and module-music
         support. SDL 2 and 3, OpenAL, FluidSynth, JACK and PortAudio are here too.</li>
@@ -182,66 +231,6 @@ sudo reboot</code></pre>
     </ul>
   </section>
 
-  <section id="alpha4" class="release">
-    <h2>Alpha 4: a web browser, and Debian's desktop</h2>
-    <p class="when">17 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
-      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha4/">images/alpha4/</a></p>
-    <p class="lead">Alpha 4 brings Firefox, and fills out the desktop to match what Debian installs when you choose
-      Xfce. Both Firefox and Thunderbird are built from source against libniji, like everything else. They are by
-      far the largest and most complicated programs in the archive. A system installed from alpha 3.1 gets all of it
-      with <code>apt full-upgrade</code> and the <code>apt install</code> line below.</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>Firefox ESR 153.9</strong> is the desktop's web browser.</li>
-      <li><strong>Thunderbird 153.9</strong> is in the archive (<code>sudo apt install thunderbird</code>). Debian's
-        Xfce desktop doesn't install a mail client by default, so neither do we.</li>
-      <li><strong>Debian's Xfce desktop, as Debian ships it.</strong> From here on, Yohane's default is to do what
-        Debian does unless we have a reason not to. The desktop installer now installs the same programs as Debian's
-        Xfce task: the Xfce panel plugins and extras (<code>xfce4-goodies</code>), printing (CUPS), network discovery
-        (Avahi and mDNS), the Synaptic package manager, <code>sudo</code>, wireless tools, anacron, all the X.Org
-        video and input drivers, and English spelling, hyphenation and thesaurus data. A few parts of Debian's set
-        are left for later updates: LibreOffice, the Parole video player, Quod Libet, XSane, the Orca screen reader
-        and the printer settings tool. Debian's <code>desktop-base</code> is left out on purpose because Yohane has
-        its own look.</li>
-      <li><strong>Kernel tools.</strong> <code>perf</code> and <code>bpftool</code> for the 6.12 kernel are in the
-        archive (<code>sudo apt install linux-perf bpftool</code>).</li>
-      <li><strong>libniji 2026-12-16.2.</strong> The C library fixes everything Firefox, Thunderbird and Node.js
-        needed: C++ declarations in the headers, DNS header constants, <code>statx</code> with newer kernel headers,
-        and programs that choose their own feature macros. Two fixes came from running Firefox. It keeps each
-        thread's ID where Firefox's sandbox expects to find it. Without that, every page's content process died at
-        start. And thread information can be read inside the sandbox. It also brings the first of libniji's memory
-        fixes, which saves about 2&nbsp;MiB in every process.</li>
-      <li><strong>Also in the archive:</strong> system administration tools (sysstat, iotop-c, iftop, mtr, ncdu,
-        nvme-cli, hdparm, lshw, whois, ntfs-3g, FreeIPMI, iperf3, GNU ddrescue, TestDisk, debsums, inxi and
-        needrestart), and QEMU and Node.js rebuilt.</li>
-      <li>The system calls itself &ldquo;Yohane Linux 0 alpha 4&rdquo;.</li>
-    </ul>
-    <p>On a system installed from alpha 3.1's desktop ISO, this adds the alpha 4 desktop:</p>
-<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
-sudo apt install firefox-esr xfce4-goodies xfce-polkit cups avahi-daemon libnss-mdns anacron eject iw sudo \
-  synaptic fonts-symbola tango-icon-theme hunspell-en-us hyphen-en-us mythes-en-us \
-  xserver-xorg-video-all xserver-xorg-input-all</code></pre>
-    <h3>How we tested it</h3>
-    <p>Alpha 3.1's checks ran again on all three images. The desktop ISO was installed on emulated hardware as before,
-      and on the installed system the Debian Xfce set was there and every panel plugin loaded. Firefox opened and
-      rendered pages, its content processes started under its sandbox, Thunderbird installed from the archive and
-      started, <code>perf</code> and <code>bpftool</code> installed and ran, and nothing crashed. We also measured
-      memory with Firefox and Thunderbird open, side by side with Devuan (glibc) running the same desktop and the
-      same steps.</p>
-    <h3>Before you rely on it</h3>
-    <ul>
-      <li><strong>Memory.</strong> An idle Yohane desktop uses about 10% more memory than the same desktop on Devuan:
-        557&nbsp;MiB against 504&nbsp;MiB in our test, down from nearly twice as much before libniji's first fix.
-        Firefox uses about 14% more. The rest of the gap is in libniji's memory allocator. Closing it is a high
-        priority for libniji (<a href="https://github.com/duskglow/libniji/issues/42">libniji#42</a>), and the fixes
-        will arrive as ordinary updates.</li>
-      <li>We've only tested in virtual machines. If you try a real computer, please
-        <a href="https://github.com/duskglow/yohane/issues">tell us</a> how it goes.</li>
-      <li>The installer is text-based and uses the whole disk: there's no partitioning, encryption or RAID yet.</li>
-    </ul>
-    <p>Earlier images stay in <a href="https://apt.yohanelinux.com/images/">images/</a>.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -249,6 +238,7 @@ sudo apt install firefox-esr xfce4-goodies xfce-polkit cups avahi-daemon libnss-
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">17 December 2026</td><td><a href="notes/alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
         <tr><td class="date">15 December 2026</td><td><a href="notes/alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
         <tr><td class="date">15 December 2026</td><td><a href="notes/alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
         <tr><td class="date">14 December 2026</td><td><a href="notes/alpha3.html">Alpha 3: the desktop installer</a></td></tr>
