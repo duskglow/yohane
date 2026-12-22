@@ -17,4 +17,4 @@ Version `+1yohane1`. Restore once JACK, FFmpeg and FFTW are built.
 
 ## Restored (2026-12-22)
 
-Removed `drop-build-deps` and `0001-rules-no-jack-libav-samplerate.patch` now that JACK, FFmpeg, and libsamplerate are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).
+Removed `drop-build-deps` and `0001-rules-no-jack-libav-samplerate.patch` now that JACK, FFmpeg, and libsamplerate are in the archive; uses `patches/0001-libjack-jackd2-dev.patch` because Yohane ships `jackd2` (`libjack-jackd2-dev`, unversioned `Provides: libjack-dev`); `revision` 2.

@@ -1,0 +1,11 @@
+--- a/debian/control
++++ b/debian/control
+@@ -10,7 +10,7 @@
+                libavcodec-dev,
+                libavutil-dev,
+                libdbus-1-dev (>= 1.4.12-3~),
+-               libjack-dev (>= 1:0.121.0+svn4538-2~),
++               libjack-jackd2-dev,
+                libpulse-dev (>= 0.99.1-1~),
+                libsamplerate0-dev | libsamplerate-dev,
+                libspeexdsp-dev,
