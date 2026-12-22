@@ -272,11 +272,12 @@ run_sbuild() {
   secs=$((SECONDS - start))
   log=$(ls -t "$work"/*.build 2>/dev/null | grep -v '_amd64.build$' | head -1)
   [ -n "$log" ] || log=$(ls -t "$work"/*.build 2>/dev/null | head -1)
-  failstage=$(grep -a -m1 '^Fail-Stage:' "$log" 2>/dev/null | awk '{print $2}')
+  # Read from the sbuild Summary footer (last match), not earlier build/test output (e.g. CGI "Status: 300 ...").
+  failstage=$(grep -a '^Fail-Stage:' "$log" 2>/dev/null | tail -1 | awk '{print $2}')
   # sbuild's own job time (Package-Time), not wall time, which also counts queue waits.
-  local ptime; ptime=$(grep -a -m1 '^Package-Time:' "$log" 2>/dev/null | awk '{print $2}')
+  local ptime; ptime=$(grep -a '^Package-Time:' "$log" 2>/dev/null | tail -1 | awk '{print $2}')
   [ -n "$ptime" ] && secs=$ptime
-  status=$(grep -a -m1 '^Status:' "$log" 2>/dev/null | awk '{print $2}')
+  status=$(grep -a '^Status:' "$log" 2>/dev/null | tail -1 | awk '{print $2}')
   if [ $rc -eq 124 ] || [ $rc -eq 137 ]; then res=hang
   elif [ "$status" = successful ] && [ $rc -eq 0 ]; then res=ok
   elif [ -n "$log" ]; then res=fail
