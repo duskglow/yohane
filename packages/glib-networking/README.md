@@ -1,7 +1,7 @@
 Source: glib-networking
 Applies-To: 2.80.1-1
 Kind: dependency trim (decision 24)
-Status: 0001, 0002 + drop-build-deps active (batch 7, decision 45)
+Status: restored 2026-12-22 (full build with libproxy)
 
 # glib-networking
 
@@ -12,3 +12,7 @@ desktop's proxy settings through the GNOME proxy resolver. Restore with WebKitGT
 
 Without libproxy there is no `glib-pacrunner`, the only content of `glib-networking-services`; 0002 empties
 its install list. The package stays (empty), because `glib-networking` depends on it by version.
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` and patches now that `libproxy` is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

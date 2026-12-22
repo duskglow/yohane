@@ -1,7 +1,7 @@
 Source: doxygen
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-22 (full build with doxygen-gui)
 
 # doxygen
 
@@ -13,3 +13,7 @@ Status: active
 **How:** the build profile `stage1`, which Debian's packaging defines, in `build-profiles`.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove `stage1` from `build-profiles`.
+
+## Restored (2026-12-22)
+
+Removed `stage1` from `build-profiles` now that Qt 5 is in the archive; set `rebuild` to 2 (`+0yohane2`).

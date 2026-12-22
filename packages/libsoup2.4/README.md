@@ -1,7 +1,7 @@
 Source: libsoup2.4
 Applies-To: 2.74.3-10.1
 Kind: trim
-Status: 0001 + drop-build-deps + build-profiles active (alpha 4 desktop: xfce4-weather-plugin)
+Status: partly restored 2026-12-22 (libsoup2.4-tests back; NTLM/winbind still trimmed until Samba)
 
 # libsoup2.4
 
@@ -20,3 +20,7 @@ Apache and PHP at run time too). Restore when Apache and PHP are in Yohane.
 Restore: drop `drop-build-deps` and 0001 once Samba is in Yohane, and bump `revision`.
 
 Its Architecture: all packages (`libsoup2.4-common`, the docs) are Yohane builds from the indep stage.
+
+## Restored (2026-12-22)
+
+Removed `noinsttest` from `build-profiles` now that Apache and PHP 8.4 are in the archive, restoring `libsoup2.4-tests`; bumped `revision` to 2.

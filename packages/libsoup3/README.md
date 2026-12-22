@@ -1,7 +1,7 @@
 Source: libsoup3
 Applies-To: 3.6.5-3
 Kind: dependency trim (decision 24)
-Status: drop-build-deps active (batch 7, decision 45)
+Status: partly restored 2026-12-22 (PHP/Apache deps back; NTLM/winbind still trimmed until Samba)
 
 # libsoup3
 
@@ -15,3 +15,7 @@ Restore both when samba is built.
 
 The tests need PHP under Apache (`php`, `libapache2-mod-php`), which Yohane doesn't build yet: both are in
 `drop-build-deps`, and `build-profiles` sets `nocheck`. Restore when PHP is built.
+
+## Restored (2026-12-22)
+
+Removed `php` and `libapache2-mod-php` from `drop-build-deps` now that PHP 8.4 is in the archive; bumped `revision` to 2.

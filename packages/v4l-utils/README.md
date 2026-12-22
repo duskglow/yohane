@@ -1,7 +1,7 @@
 Source: v4l-utils
 Applies-To: 1.30.1-1
 Kind: build-fix
-Status: 0001 + drop-build-deps active (Qt GUIs out until Qt 5 is built)
+Status: restored 2026-12-22 (full build with qv4l2 and qvidcap)
 
 # v4l-utils
 
@@ -23,3 +23,7 @@ libraries (`libv4l-0t64`, `libv4lconvert0t64`, `libv4l2rds0t64`, `libdvbv5-0t64`
 
 **Restore** once Qt 5 is built: remove `drop-build-deps` and the patch, and keep the source in the `+1` series with
 `keep-plus1` and `revision` 2 (decision 43).
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` and `0001-rules-no-qt-guis.patch` now that Qt 5 and graphviz are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

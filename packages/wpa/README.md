@@ -1,7 +1,7 @@
 Source: wpa
 Applies-To: excalibur
 Kind: build-profile + build-fix
-Status: active
+Status: restored 2026-12-22 (wpagui back; nodoc build fix kept)
 
 # wpa
 
@@ -20,3 +20,6 @@ Yohane builds with the `nodoc` profile. Then `dh_installexamples` installs no ex
 `patches/0001-honour-nodoc-examples.patch` skips that step under nodoc, as Yohane's cracklib2 patch does for its
 manuals. The version becomes `2:2.10-24+deb13u2+1yohane1` (decision 41). Worth keeping even after the GUI comes back.
 
+## Restored (2026-12-22)
+
+Removed `pkg.wpa.nogui` from `build-profiles` now that Qt 5 is in the archive, restoring `wpagui`; kept `0001-honour-nodoc-examples.patch` and bumped `revision` to 2.

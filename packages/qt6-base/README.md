@@ -16,5 +16,5 @@ typedefs) but omits `typedef enum __ns_rcode ns_rcode;`.
 Network, OpenGL, SQL plugins including MySQL/PgSQL/ODBC/SQLite/Firebird, DBus, PrintSupport, libproxy, LTTng-UST,
 qmake6) builds unmodified.
 
-**Restore** once a `libniji` snapshot adds `typedef enum __ns_rcode ns_rcode;` to `<arpa/nameser.h>`: remove this
+**Restore** once a `libniji` snapshot fixes `duskglow/libniji#45` and adds `typedef enum __ns_rcode ns_rcode;` to `<arpa/nameser.h>`: remove this
 patch and keep the source in the `+1` series with `keep-plus1` and `revision` 2 (decision 43).

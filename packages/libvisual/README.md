@@ -1,7 +1,7 @@
 Source: libvisual
 Applies-To: 0.4.2-2
 Kind: build-fix
-Status: 0001 + drop-build-deps active (lv-tool out until SDL is built)
+Status: restored 2026-12-22 (full build with lv-tool)
 
 # libvisual
 
@@ -21,3 +21,7 @@ package out (`dh -N`). The libraries (`libvisual-0.4-0`, `libvisual-0.4-dev`) do
 
 **Restore** once SDL is built: remove both, and keep the source in the `+1` series with `keep-plus1` and `revision` 2
 (decision 43).
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` and `0001-rules-no-lv-tool.patch` now that SDL 1.2 is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

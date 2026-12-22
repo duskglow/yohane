@@ -1,7 +1,7 @@
 Source: cmake
 Applies-To: excalibur
 Kind: bootstrap-profile
-Status: active
+Status: restored 2026-12-22 (full build with cmake-qt-gui)
 
 # cmake
 
@@ -19,3 +19,7 @@ This keeps large build-dependency chains out of the minimal bootstrap set (they 
 static library imported from Debian, libcppdap-dev (cppdap): cmake's debugger support links libcppdap.a. That code was compiled against glibc, which Yohane's binaries
 must not contain (decision 13). The import tools didn't count static archives as compiled code until 2026-12-07;
 Yohane now builds that library itself, and this rebuild links Yohane's copy.
+
+## Restored (2026-12-22)
+
+Removed `pkg.cmake.nogui` from `build-profiles` now that Qt 6 is in the archive; bumped `rebuild` to 3 (`+0yohane3`).

@@ -1,7 +1,7 @@
 Source: alsa-plugins
 Applies-To: 1.2.12-2
 Kind: dependency trim (decision 24)
-Status: 0001 + drop-build-deps active (JACK, FFmpeg and libsamplerate plugins out)
+Status: restored 2026-12-22 (full build with JACK, FFmpeg, libsamplerate plugins)
 
 # alsa-plugins
 
@@ -14,3 +14,7 @@ PulseAudio on the desktop. Yohane builds it without the plugins whose libraries 
 
 `0001-rules-no-jack-libav-samplerate.patch` sets those options; `drop-build-deps` drops their build dependencies.
 Version `+1yohane1`. Restore once JACK, FFmpeg and FFTW are built.
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` and `0001-rules-no-jack-libav-samplerate.patch` now that JACK, FFmpeg, and libsamplerate are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

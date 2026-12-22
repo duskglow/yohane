@@ -1,7 +1,7 @@
 Source: poppler
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-22 (full build with GTK 3 demo, Qt 5 and Qt 6 bindings)
 
 # poppler
 
@@ -17,3 +17,7 @@ Status: active
 **Patch (2026-11-24):** `patches/0001-no-qt-bindings.patch` switches off `ENABLE_QT5` (hard-coded on in
 `debian/rules`) and drops the four Qt binding packages from `debian/control`. Without it the build would fail at
 configure for lack of Qt. The GLib binding is kept.
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` and `0001-no-qt-bindings.patch` now that GTK 3, Qt 5, and Qt 6 are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

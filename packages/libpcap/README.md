@@ -1,7 +1,7 @@
 Source: libpcap
 Applies-To: 1.10.5-2 (excalibur)
 Kind: dependency trim (decision 24)
-Status: active
+Status: restored 2026-12-22 (full build with Bluetooth capture)
 
 # libpcap
 
@@ -21,3 +21,7 @@ without the headers it simply builds without that module. No patch is needed.
 
 **Restore** if Yohane ships a desktop or anything that needs Bluetooth capture: remove the line from
 `drop-build-deps`, and bluez joins the build closure.
+
+## Restored (2026-12-22)
+
+Removed `drop-build-deps` now that BlueZ is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).
