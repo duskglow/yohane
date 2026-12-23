@@ -1,7 +1,7 @@
 Source: libsoup2.4
 Applies-To: 2.74.3-10.1
 Kind: trim
-Status: 0001 + drop-build-deps + build-profiles active (alpha 4 desktop: xfce4-weather-plugin)
+Status: partly restored 2026-12-23 (NTLM/winbind restored; nocheck,noinsttest kept until php-xmlrpc)
 
 # libsoup2.4
 
@@ -20,3 +20,7 @@ Apache and PHP at run time too). Restore when Apache and PHP are in Yohane.
 Restore: drop `drop-build-deps` and 0001 once Samba is in Yohane, and bump `revision`.
 
 Its Architecture: all packages (`libsoup2.4-common`, the docs) are Yohane builds from the indep stage.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` (`winbind`) and `0001-rules-ntlm-disabled.patch` now that Samba is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

@@ -1,7 +1,7 @@
 Source: libcanberra
 Applies-To: 0.30-18
 Kind: dependency trim (decision 24)
-Status: 0001, 0002 + drop-build-deps active (batch 7, decision 45)
+Status: restored 2026-12-23 (full build with tdb sound cache)
 
 # libcanberra
 
@@ -11,3 +11,7 @@ sound-lookup cache, because libtdb comes from samba, which Yohane doesn't build 
 
 The cache's two exported functions, `ca_cache_lookup_sound` and `ca_cache_store_sound`, go with it; 0002
 removes them from `debian/libcanberra0.symbols`. No header declares them.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` (`libtdb-dev`) and patches now that Samba is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

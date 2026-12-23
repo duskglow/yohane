@@ -1,7 +1,7 @@
 Source: libsoup3
 Applies-To: 3.6.5-3
 Kind: dependency trim (decision 24)
-Status: partly restored 2026-12-22 (PHP/Apache deps back; NTLM/winbind still trimmed until Samba)
+Status: restored 2026-12-23 (full build with NTLM/winbind and PHP/Apache deps; nocheck profile kept)
 
 # libsoup3
 
@@ -19,3 +19,7 @@ The tests need PHP under Apache (`php`, `libapache2-mod-php`), which Yohane does
 ## Restored (2026-12-22)
 
 Removed `php` and `libapache2-mod-php` from `drop-build-deps` now that PHP 8.4 is in the archive; bumped `revision` to 2.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` (`winbind`) and `0001-rules-no-ntlm.patch` now that Samba is in the archive; kept in `+1` series at `revision` 3 (`keep-plus1`, decision 43).
