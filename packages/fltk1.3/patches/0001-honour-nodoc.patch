@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -130,8 +130,10 @@
+ 
+ override_dh_installman-arch:
+ 	dh_installman
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	ln -snfv fltk-config.1 \
+ 	    debian/libfltk1.3-dev/usr/share/man/man1/$(FLTK_CONFIG).1
++endif
+ 
+ override_dh_missing:
+ 	dh_missing -Xusr/include/Fl
