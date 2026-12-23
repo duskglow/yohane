@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -272,7 +272,7 @@
+   export CC = $(DEB_HOST_GNU_TYPE)-gcc-13
+   export CXX = $(DEB_HOST_GNU_TYPE)-g++-13
+   bd_gcc = g++-13 <!cross>,
+-else ifneq (,$(filter $(distrel),trixie oracular plucky))
++else ifneq (,$(filter $(distrel),trixie excalibur snowhalation oracular plucky))
+   export CC = $(DEB_HOST_GNU_TYPE)-gcc-14
+   export CXX = $(DEB_HOST_GNU_TYPE)-g++-14
+   bd_gcc = g++-14 <!cross>,

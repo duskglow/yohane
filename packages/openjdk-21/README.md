@@ -18,3 +18,8 @@ OpenJDK 21 requires an existing JDK 20 or 21 as `BOOTJDK_HOME`. Following decisi
 `libasmtools-java`) is not in the archive yet.
 
 **Restore** once `jtreg8` and its Java test dependencies are in the archive: remove `build-profiles`.
+
+## Build fix: recognise `excalibur`/`snowhalation` for GCC 14 (2026-12-23)
+
+`debian/rules` selects the GCC version by `lsb_release --codename --short`, defaulting to `gcc-16` for unrecognised
+codenames. `patches/0001-distrel-gcc14.patch` adds `excalibur` and `snowhalation` to the `trixie` (`gcc-14`) branch.
