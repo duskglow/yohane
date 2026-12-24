@@ -1,0 +1,17 @@
+Description: skip pandoc HTML changelog conversion under nodoc
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2025-04-24 22:56:03.000000000 +0000
++++ b/debian/rules	2026-12-24 23:43:57.304227541 +0000
+@@ -16,7 +16,9 @@
+ 	# copyright file already included in the package
+ 	rm -f debian/tmp/usr/share/doc/openxr/LICENSE > /dev/null
+ 	cp CHANGELOG.SDK.md debian/tmp/usr/share/doc/openxr/changelog
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	pandoc -f markdown -t html CHANGELOG.SDK.md > debian/tmp/usr/share/doc/openxr/changelog.html
++endif
+ 	dh_install
+ 
+ override_dh_clean:
