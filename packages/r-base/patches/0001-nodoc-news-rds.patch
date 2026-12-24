@@ -1,0 +1,16 @@
+Description: build doc/NEWS*.rds required by make install under nodoc
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2024-06-14 09:47:41.000000000 +0000
++++ b/debian/rules	2026-12-24 23:56:02.662635432 +0000
+@@ -370,6 +370,8 @@
+ ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	R_GZIPCMD="/bin/gzip -n" \
+ 		$(MAKE) docs R_CMD_BUILD_HELP_OPTS="--txt --example"
++else
++	$(MAKE) -C doc NEWS.rds NEWS.2.rds NEWS.3.rds
+ endif
+ 
+         # edd 26 Mar 2013

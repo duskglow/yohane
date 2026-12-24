@@ -13,3 +13,7 @@ Status: active
 **How:** `drop-build-deps` lists `qt6-base-dev`, `qtbase5-dev`; `tools/buildone` removes them from `debian/control` with `tools/trimcontrol`. The binary packages that need them may then fail to build; if so, a patch under `patches/` drops them from `debian/control` too, and this section says which.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps`.
+
+## Restored (2026-12-24)
+
+Both `qtbase5-dev` and `qt6-base-dev` are built; `drop-build-deps` removed so `appstream` builds unmodified.
