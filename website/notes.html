@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,70 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-24">Archive update &middot; libniji 2026-12-24.1, TeX Live, KF6 Core, Server &amp; Virt</a>
       <a href="#archive-2026-12-23">Archive update &middot; libniji 2026-12-23.1, Samba, WebKit2GTK, OpenJDK 21</a>
       <a href="#archive-2026-12-22">Archive update &middot; PHP 8.4, Qt 5 &amp; Qt 6, restored packages</a>
       <a href="#security-2026-12-21">Security update &middot; libniji 2026-12-21.1</a>
       <a href="#archive-2026-12-21">Archive update &middot; WirePlumber, VA-API, desktop extras</a>
-      <a href="#alpha4.1">Alpha 4.1 &middot; bare-metal firmware, kernel 6.12.122</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-24" class="release">
+    <h2>Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</h2>
+    <p class="when">24 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Brings <code>libniji 2026-12-24.1</code> (<code>libc6 2.39+niji20261224.1-1+0yohane1</code>),
+      the <code>sudo</code> security update (<code>1.9.16p2-3+deb13u9</code>), the TeX Live, KDE Frameworks 6 Core,
+      and Server &amp; Virtualization stacks (<code>snowhalation</code> now holds 6,889 binaries across 3,068 sources),
+      and restores full upstream features on 10 previously trimmed packages. Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> and reboot to pick up the new C library.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong><code>libniji 2026-12-24.1</code> &amp; <code>sudo</code> security update:</strong> Rebuilt
+        <code>niji</code> (<code>2.39+niji20261224.1-1</code>: startup heap-churn optimization, unbounded dynamic-loader
+        kept records, truncation-safe <code>.mo</code>/<code>.cat</code>/preload/locale reads) and
+        <code>sudo</code> (<code>1.9.16p2-3+deb13u9</code>).</li>
+      <li><strong>TeX Live:</strong> Unpatched <code>texlive-bin</code> (<code>2024.20240313.70630+ds-6</code>) with
+        prerequisites (<code>cproto</code>, <code>mpfi</code>, <code>potrace</code>, <code>teckit</code>,
+        <code>zziplib</code>, <code>t1utils</code>, <code>sombok</code>, <code>libunicode-linebreak-perl</code>) and
+        the <code>texlive-base</code> / <code>texlive-extra</code> LaTeX, LuaTeX, XeTeX, and font suites.</li>
+      <li><strong>KDE Frameworks 6 Core:</strong> <code>kf6-extra-cmake-modules</code> (<code>6.13.0-1</code>),
+        <code>plasma-wayland-protocols</code> (<code>1.17.0-1</code>), <code>kf6-kcoreaddons</code>,
+        <code>kf6-kconfig</code>, <code>kf6-kguiaddons</code>, <code>kf6-kwindowsystem</code>, and
+        <code>kf6-ki18n</code>.</li>
+      <li><strong>Server &amp; Virtualization Infra:</strong> <code>libvirt</code> (<code>11.3.0-3+deb13u3</code>
+        with QEMU/KVM, LXC, VirtualBox, networking/nwfilter, local/LVM/iSCSI/multipath/SCSI/ZFS storage,
+        <code>sanlock</code>, <code>numad</code>, and <code>augeas</code>; Ceph/GlusterFS/Xen/Wireshark/libiscsi
+        drivers trimmed), <code>lxc</code> (<code>1:6.0.4-4+deb13u4</code>, with temporary
+        <a href="https://github.com/duskglow/libniji/issues/47">libniji#47</a> workaround), unpatched
+        <code>dovecot</code> (<code>1:2.4.1+dfsg1-6+deb13u7</code> with <code>libexttextcat</code> and
+        <code>snowball</code>), <code>ansible</code> (<code>12.0.0+dfsg-0+deb13u1</code> +
+        <code>ansible-core 2.19.11</code>), unpatched <code>mosquitto</code> (<code>2.0.21-1</code> with
+        <code>libwebsockets</code> and <code>dlt-daemon</code>), and unpatched <code>frr</code>
+        (<code>10.3-3+deb13u1</code> with <code>librtr</code> and <code>libyang</code>).</li>
+      <li><strong>10 restored packages:</strong> Full <code>pinentry</code> (both <code>pinentry-qt</code> and
+        <code>pinentry-fltk</code> restored!), <code>atril</code> (DVI, SyncTeX, and WebKit2GTK EPUB restored; only
+        MATE Caja remains trimmed), <code>ffmpeg</code> (<code>libsmbclient</code> SMB protocol in
+        <code>libavformat-extra61</code> and <code>libflite</code> filter restored), unpatched
+        <code>libtomcrypt</code>, <code>flite</code>, <code>hyphen</code> (with <code>hyphen-en-us</code>),
+        <code>cvs</code>, <code>libdbi</code>, <code>libdc1394</code>, and <code>boost1.83</code> (TeX Live restored;
+        only MPI remains trimmed).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check</code>, <code>checkpool fast</code>, 3,068/3,068 sources, zero
+      new unsatisfied runtime dependencies) and booted Alpha 4.1 VMs upgraded to <code>snowhalation</code>: verified
+      <code>libc6 2.39+niji20261224.1-1+0yohane1</code> and <code>sudo 1.9.16p2-3+deb13u9</code>; confirmed
+      <code>apache2</code> + <code>libapache2-mod-php8.4</code> still restarts and serves PHP cleanly; compiled a LaTeX
+      document to PDF with <code>pdflatex</code>; checked <code>pinentry-qt</code>, <code>pinentry-fltk</code>, and all
+      five KF6 runtime libraries; ran <code>lxc-ls</code>, <code>dovecot</code>/<code>doveconf</code>, live local
+      <code>ansible -m ping</code>, <code>mosquitto</code>, <code>frr</code> (<code>zebra</code>/<code>vtysh</code>),
+      <code>libvirtd</code>/<code>virsh</code>, <code>cvs</code>, <code>flite</code>, <code>hyphen-en-us</code>, and
+      <code>ffmpeg</code> <code>flite</code> filter — all passing with zero segfaults or traps in
+      <code>dmesg</code>.</p>
+  </section>
+
   <section id="archive-2026-12-23" class="release">
     <h2>Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</h2>
     <p class="when">23 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -180,53 +233,6 @@ sudo reboot</code></pre>
     </ul>
   </section>
 
-  <section id="alpha4.1" class="release">
-    <h2>Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</h2>
-    <p class="when">20 December 2026 &middot; suite <code>snowhalation</code> &middot; desktop installer ISO, server
-      installer ISO and disk image in <a href="https://apt.yohanelinux.com/images/alpha4.1/">images/alpha4.1/</a></p>
-    <p class="lead">Alpha 4.1 adds the <code>non-free-firmware</code> component (matching Debian 13 and Devuan
-      Excalibur) and bakes common bare-metal GPU, networking, audio and CPU microcode firmware directly into the
-      installer ISOs so Yohane installs cleanly on real hardware. It also rolls in the 17 December multimedia update,
-      libniji 2026-12-17.1, Linux kernel 6.12.122, upstream security updates, and the desktop PolicyKit fix. Existing
-      systems get all of it with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>Hardware firmware (<code>non-free-firmware</code>):</strong> Added the
-        <code>non-free-firmware</code> component beside <code>main</code> with 42 imported firmware and CPU microcode
-        packages (<code>firmware-linux</code>, AMD/Intel/NVIDIA GPU firmware, Realtek/Intel/Atheros/Broadcom/MediaTek
-        networking, SOF audio, <code>amd64-microcode</code>, and <code>intel-microcode</code> with rebuilt
-        <code>iucode-tool</code>), plus <code>firmware-linux-free</code> and <code>wireless-regdb</code> in
-        <code>main</code>. Both installer ISOs ship with common bare-metal firmware and microcode preinstalled, and new
-        images configure <code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code> by default.
-        Existing installs can enable firmware by adding <code>non-free-firmware</code> to
-        <code>/etc/apt/sources.list</code>.</li>
-      <li><strong>Linux kernel 6.12.122-1</strong> (up from 6.12.121-1), with matching headers, kbuild,
-        <code>linux-libc-dev</code>, and rebuilt user-space kernel tools (<code>linux-perf</code>,
-        <code>bpftool</code>, <code>linux-cpupower</code>, <code>usbip</code>, <code>rtla</code>).</li>
-      <li><strong>Security and point updates:</strong> <code>dbus</code> (<code>1.16.6-0+deb13u1devuan1</code>),
-        <code>shadow</code> / <code>login.defs</code> (<code>1:4.17.5-0+deb13u1</code>), <code>apache2</code>
-        (<code>2.4.72-1~deb13u1</code>), <code>containerd</code> (<code>1.7.24~ds1-6+deb13u2</code>),
-        <code>dnsmasq</code> (<code>2.91-1+deb13u2</code>), and <code>openvpn</code>
-        (<code>2.6.14-1+deb13u4devuan1</code>).</li>
-      <li><strong>Desktop fix:</strong> <code>mate-polkit</code> (<code>1.26.1-4+1yohane1</code>) no longer
-        autostarts in Xfce sessions (<code>NotShowIn=GNOME;KDE;XFCE;</code>), preventing the duplicate PolicyKit
-        authentication agent error when both <code>mate-polkit</code> and <code>xfce-polkit</code> are installed
-        (such as after upgrading from alpha 3.1).</li>
-      <li><strong>Refreshed images:</strong> The desktop installer ISO, server installer ISO and server disk image all
-        include the 17 December multimedia stack and <code>libniji 2026-12-17.1</code> out of the box, and the system
-        calls itself &ldquo;Yohane Linux 0 alpha 4.1&rdquo;.</li>
-    </ul>
-    <h3>How we tested it</h3>
-    <p>Scanned the desktop ISO, server ISO and server disk image root filesystems for leaked host paths and verified
-      package versions and <code>sources.list</code>. Ran an unattended QEMU/KVM installation from the desktop ISO,
-      booted the installed system on kernel <code>6.12.122+deb13-amd64</code> with <code>libniji 2026-12-17.1</code>,
-      verified all firmware and microcode packages, logged into Xfce through LightDM, confirmed <code>xfce-polkit</code>
-      runs without a <code>mate-polkit</code> collision, rendered a page in Firefox under its sandbox, and checked
-      <code>update-grub</code> and zero segfaults or traps in <code>dmesg</code>. Booted the server disk image and
-      verified root resize, networking, installing firmware from <code>non-free-firmware</code>, and a clean
-      power-off.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -234,6 +240,7 @@ sudo reboot</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">20 December 2026</td><td><a href="notes/alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
         <tr><td class="date">17 December 2026</td><td><a href="notes/archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
         <tr><td class="date">17 December 2026</td><td><a href="notes/alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
         <tr><td class="date">15 December 2026</td><td><a href="notes/alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
