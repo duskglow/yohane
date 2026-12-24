@@ -1,0 +1,18 @@
+Description: honour nodoc when installing extra-cmake-modules manpages
+ python3-sphinx is marked <!nodoc> in debian/control, so usr/share/man is not
+ generated under nodoc. Drop usr/share/man from debian/extra-cmake-modules.install
+ when nodoc is set.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -13,3 +13,8 @@ override_dh_auto_test:
+ execute_after_dh_fixperms-arch:
+ 	chmod -x $(CURDIR)/debian/extra-cmake-modules/usr/share/ECM/kde-modules/kde-git-commit-hooks/combined.schema.json.in.license
+ 	chmod -x $(CURDIR)/debian/extra-cmake-modules/usr/share/ECM/kde-modules/kde-git-commit-hooks/combined.schema.json.in
++
++ifneq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++execute_before_dh_install:
++	sed -i '/^usr\/share\/man/d' debian/extra-cmake-modules.install
++endif

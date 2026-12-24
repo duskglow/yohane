@@ -1,0 +1,29 @@
+Description: honour nodoc by disabling pandoc manpage generation
+ Avoid requiring pandoc under nodoc by configuring -DWITH_MAN=OFF and omitting
+ manpages from debian/dlt-daemon.install and debian/dlt-tools.install.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -6,14 +6,25 @@
+ %:
+ 	dh $@
+ 
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++DLT_WITH_MAN = ON
++else
++DLT_WITH_MAN = OFF
++endif
+ 
+ override_dh_auto_configure:
+ 	# keep disabled for now? -DDLT_IPC=UNIX_SOCKET -DWITH_SYSTEMD_SOCKET_ACTIVATION=ON
+ 	dh_auto_configure -- -		-DWITH_SYSTEMD=ON -DWITH_SYSTEMD_JOURNAL=ON -DWITH_SYSTEMD_WATCHDOG=ON -DWITH_MAN=ON -DWITH_DLT_ADAPTOR=ON +		-DWITH_SYSTEMD=ON -DWITH_SYSTEMD_JOURNAL=ON -DWITH_SYSTEMD_WATCHDOG=ON -DWITH_MAN=$(DLT_WITH_MAN) -DWITH_DLT_ADAPTOR=ON  		-DWITH_DLT_DBUS=ON -DWITH_DLT_SYSTEM=ON -DWITH_DLT_KPI=ON -DWITH_DLT_FILETRANSFER=ON -DWITH_UDP_CONNECTION=ON  		-DWITH_DLT_UNIT_TESTS=ON -DWITH_EXTENDED_FILTERING=ON -DWITH_DLT_LOGSTORAGE_GZIP=ON -DCMAKE_LIBRARY_PATH=$(DEB_HOST_MULTIARCH)  		-DDLT_USER="_dlt"
++
++ifneq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++execute_before_dh_install:
++	sed -i '/^usr\/share\/man\//d' debian/dlt-daemon.install debian/dlt-tools.install
++endif
+ 
+ override_dh_auto_test:
+ 	dh_auto_test --no-parallel || true

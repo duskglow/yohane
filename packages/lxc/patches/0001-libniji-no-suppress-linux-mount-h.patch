@@ -1,0 +1,20 @@
+Description: do not suppress <linux/mount.h> in config.h
+ libniji's <sys/mount.h> currently defines struct mount_attr via <linux/mount.h>
+ without conflicting with it; suppressing _LINUX_MOUNT_H in config.h leaves
+ struct mount_attr incomplete.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/meson.build
++++ b/meson.build
+@@ -89,10 +89,6 @@ srcconf.set('_GNU_SOURCE', true)
+ srcconf.set('_FILE_OFFSET_BITS', 64)
+ srcconf.set('__STDC_FORMAT_MACROS', true)
+ 
+-## This is a hack to prevent any inclusion ofr linux/mount.h which causes
+-## conflicts with sys/mount.h all over the place
+-srcconf.set('_LINUX_MOUNT_H', true)
+-
+ srcconf.set_quoted('APPARMOR_CACHE_DIR', lxcapparmorcachedir)
+ srcconf.set_quoted('LIBEXECDIR', libexecdir)
+ srcconf.set_quoted('LOGPATH', lxclogpath)
