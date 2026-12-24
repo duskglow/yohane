@@ -1,7 +1,7 @@
 Source: subversion
 Applies-To: 1.14.5-3 (excalibur)
 Kind: dependency trim (decision 24)
-Status: active
+Status: partly restored 2026-12-23 (JavaHL restored; nokde kept)
 
 # subversion
 
@@ -22,3 +22,7 @@ keyring support, which stays.
 them for the closure. Debian's packaging handles both, so no patch is needed.
 
 **Restore** if Yohane ships a desktop or Java: remove the profile from `build-profiles`.
+
+## Restored (2026-12-23)
+
+Removed `pkg.subversion.nojava` from `build-profiles` now that OpenJDK 21 is in the archive; set `rebuild` to 2.

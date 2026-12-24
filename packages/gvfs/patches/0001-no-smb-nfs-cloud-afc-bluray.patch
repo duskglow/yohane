@@ -1,8 +1,6 @@
-Description: no SMB, NFS, online-account, Apple device or Blu-ray backends
- Yohane doesn't build samba, libnfs, GNOME Online Accounts (with its Google
- and OneDrive backends), libimobiledevice or libbluray yet. Local disks
- through udisks2, MTP phones, cameras, audio CDs, SFTP, FTP, WebDAV, the
- trash, archives and network discovery all stay.
+Description: no NFS, online-account or Apple device backends (SMB, Blu-ray, Bluetooth restored)
+ Yohane does not build libnfs, GNOME Online Accounts (Google/OneDrive), or libimobiledevice yet.
+ SMB (Samba), Blu-ray, and Bluetooth backends are enabled.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 --- a/debian/gvfs-backends.install
@@ -18,7 +16,7 @@ Forwarded: not-needed
  usr/libexec/gvfsd-afp
  usr/libexec/gvfsd-afp-browse
  usr/libexec/gvfsd-archive
-@@ -12,28 +9,18 @@
+@@ -12,28 +9,20 @@
  usr/libexec/gvfsd-dav
  usr/libexec/gvfsd-dnssd
  usr/libexec/gvfsd-ftp
@@ -31,8 +29,8 @@ Forwarded: not-needed
 -usr/libexec/gvfsd-onedrive					[!i386]
  usr/libexec/gvfsd-recent
  usr/libexec/gvfsd-sftp
--usr/libexec/gvfsd-smb						[!hurd-any]
--usr/libexec/gvfsd-smb-browse					[!hurd-any]
+ usr/libexec/gvfsd-smb						[!hurd-any]
+ usr/libexec/gvfsd-smb-browse					[!hurd-any]
  usr/libexec/gvfsd-wsdd
 -usr/lib/systemd/user/gvfs-afc-volume-monitor.service		[!hurd-any !i386]
 -usr/lib/systemd/user/gvfs-goa-volume-monitor.service		[!hurd-any !i386]
@@ -47,7 +45,7 @@ Forwarded: not-needed
  usr/share/gvfs/mounts/afp-browse.mount
  usr/share/gvfs/mounts/afp.mount
  usr/share/gvfs/mounts/archive.mount
-@@ -44,20 +31,13 @@
+@@ -44,20 +33,15 @@
  usr/share/gvfs/mounts/ftp.mount
  usr/share/gvfs/mounts/ftpis.mount
  usr/share/gvfs/mounts/ftps.mount
@@ -60,8 +58,8 @@ Forwarded: not-needed
 -usr/share/gvfs/mounts/onedrive.mount				[!i386]
  usr/share/gvfs/mounts/recent.mount
  usr/share/gvfs/mounts/sftp.mount
--usr/share/gvfs/mounts/smb-browse.mount				[!hurd-any]
--usr/share/gvfs/mounts/smb.mount					[!hurd-any]
+ usr/share/gvfs/mounts/smb-browse.mount				[!hurd-any]
+ usr/share/gvfs/mounts/smb.mount					[!hurd-any]
  usr/share/gvfs/mounts/wsdd.mount
 -usr/share/gvfs/remote-volume-monitors/afc.monitor		[!hurd-any !i386]
 -usr/share/gvfs/remote-volume-monitors/goa.monitor		[!i386]
@@ -76,8 +74,8 @@ Forwarded: not-needed
  		$(SYSTEMD_FLAGS) \
 -		$(HURD_FLAGS)
 +		$(HURD_FLAGS) \
-+		-Dsmb=false -Dnfs=false -Dgoa=false -Dgoogle=false -Donedrive=false \
-+		-Dafc=false -Dbluray=false
++		-Dnfs=false -Dgoa=false -Dgoogle=false -Donedrive=false \
++		-Dafc=false
  
  override_dh_link-arch:
  	dh_link -a

@@ -1,7 +1,7 @@
 Source: z3
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-23 (full build with Java bindings)
 
 # z3
 
@@ -13,3 +13,7 @@ Status: active
 **How:** the build profile `nojava`, which Debian's packaging defines, in `build-profiles`.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove `nojava` from `build-profiles`.
+
+## Restored (2026-12-23)
+
+Removed `nojava` from `build-profiles` now that OpenJDK 21 is in the archive; set `rebuild` to 2.

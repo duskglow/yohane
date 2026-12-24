@@ -1,7 +1,7 @@
 Source: mariadb
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-23 (full build with CONNECT JDBC support)
 
 # mariadb
 
@@ -17,3 +17,7 @@ Status: active
 **Patch `0001-no-connect-jdbc.patch`:** removes the arch:all `mariadb-plugin-connect-jdbc` package from `debian/control`.
 Its JDBC interface jar needs a JDK, so without `default-jdk` the indep build failed in dh_install
 (`usr/share/mariadb/JdbcInterface.jar` missing). Stage 1 built arch:any only and never reached it.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` and `0001-no-connect-jdbc.patch` now that OpenJDK 21 is in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

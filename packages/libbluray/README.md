@@ -1,7 +1,7 @@
 Source: libbluray
 Applies-To: 1:1.3.4-1
 Kind: dependency trim
-Status: active
+Status: restored 2026-12-23 (full build with BD-J Java menu support)
 
 # libbluray
 
@@ -17,3 +17,7 @@ as before. Media batch (ffmpeg, GStreamer). The version is `1:1.3.4-1+1yohane1` 
 The first build then stopped at "could not find jni.h": debian/rules always exports `JDK_HOME` to the default JDK. With
 `JDK_HOME` unset, configure uses the JNI headers libbluray bundles (`jni/`), so the patch also comments out that
 export. The library keeps its BD-J bridge, which works if a Java runtime and the BD-J jar are ever installed.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` and `0001-no-bdj.patch` now that OpenJDK 21, `ant`, and `javahelper` are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).

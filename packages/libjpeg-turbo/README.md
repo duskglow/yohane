@@ -1,7 +1,7 @@
 Source: libjpeg-turbo
 Applies-To: excalibur
 Kind: bootstrap
-Status: active
+Status: restored 2026-12-23 (full build with Java bindings)
 
 # libjpeg-turbo
 
@@ -43,3 +43,7 @@ the 31 JNI functions.
 **Patch `0003-no-java-package.patch`:** removes the arch:all `libturbojpeg-java` package from `debian/control`. 0001 stops
 the Java bindings from being built, but the package stayed, and the indep build failed in dh_install
 (`usr/share/java` missing). With it gone, libjpeg-turbo has no arch:all packages.
+
+## Restored (2026-12-23)
+
+Removed `drop-build-deps` and patches now that OpenJDK 21 and `javahelper` are in the archive; kept in `+1` series at `revision` 2 (`keep-plus1`, decision 43).
