@@ -15,3 +15,9 @@ Restore EPUB with WebKitGTK, DVI and SyncTeX with TeX Live.
 Without SyncTeX and EPUB, `libatrildocument` loses its three SyncTeX functions and `libatrilview` the EPUB
 web view (`ev_web_view_*`) and `ev_view_highlight_forward_search`; 0002 removes them from the symbols files.
 Restore together with 0001.
+
+## Partly restored (2026-12-24): DVI, SyncTeX, and EPUB back
+
+With TeX Live (`libkpathsea-dev`, `libsynctex-dev`) and WebKit2GTK (`libwebkit2gtk-4.1-dev`)
+built, DVI, SyncTeX, and EPUB support are restored and `0002-symbols-no-synctex-epub.patch` is
+removed. Only `libcaja-extension-dev` (`--disable-caja`) remains trimmed at `revision` 2.

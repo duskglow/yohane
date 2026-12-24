@@ -17,3 +17,8 @@ pkg-config metadata, manpage, and unit tests build unchanged.
 
 **Restore** once TeX Live is built: remove `drop-build-deps` and the patch, and keep the source in the `+1` series
 with `keep-plus1` and `revision` 2 (decision 43).
+
+## Restored (2026-12-24)
+
+With TeX Live built, `drop-build-deps` and `0001-honour-nodoc.patch` are removed; `keep-plus1`
+and `revision` 2 keep the version above `+1yohane1` (decision 43).

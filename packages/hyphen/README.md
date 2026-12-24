@@ -12,3 +12,9 @@ dictionary data (`hyphen-en-us` is imported from Debian). `libhyphen0` and `libh
 
 **Restore** once TeX Live is built: remove `drop-build-deps` and keep the source in the `+1` series with
 `keep-plus1` and `revision` 2 (decision 43).
+
+## Restored (2026-12-24)
+
+With TeX Live built, `drop-build-deps` and `0001-no-dic-in-arch-build.patch` are removed;
+`keep-plus1`, `revision` 2, and `indep-root: stage4` restore both the library and `hyphen-en-us`
+at `2.8.8-7+1yohane2` (decision 43).

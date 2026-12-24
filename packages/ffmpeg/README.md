@@ -38,3 +38,8 @@ Live and OpenCV to build. The patch now also drops `--enable-libflite` and confi
 **Stage 1 done (same day):** chromaprint, ffms2, x264 and libplacebo built against the stage 1 ffmpeg, so
 `build-profiles` is gone and `revision` is 2: `7:7.1.6-0+deb13u1+1yohane2` is the full build, for the stage4 and
 indep builds alike. (The stage 1 indep build also predates the flite/frei0r change; one source, one version.)
+
+## Partly restored (2026-12-24): libsmbclient and libflite back
+
+With Samba (`libsmbclient-dev`) and flite (`flite1-dev`) built, `--enable-libsmbclient` and
+`--enable-libflite` are restored at `revision` 3 (`7:7.1.6-0+deb13u1+1yohane3`).

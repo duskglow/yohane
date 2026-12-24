@@ -25,3 +25,8 @@ removes them from the library list, drops `using mpi` and `--with-mpi`, passes `
 and removes the mpi-python packaging steps. Nothing Yohane builds uses these packages.
 
 **Restore** together with `mpi-default-dev`: drop the patch.
+
+## Partly restored (2026-12-24): TeX Live restored
+
+With TeX Live built, `texlive-latex-base` is removed from `drop-build-deps`; only
+`mpi-default-dev` and `0001-no-mpi.patch` remain until an MPI implementation is built.

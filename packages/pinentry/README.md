@@ -23,3 +23,9 @@ removes their packages, and `drop-build-deps` drops `qt6-base-dev`, the two KDE 
 The version is `1.3.1-2+1yohane1` (decision 41), above the `+0yohane1` bootstrap build.
 
 **Restore the rest** once Qt 6, the KDE frameworks and FLTK are built: remove the patch and `drop-build-deps`.
+
+## Fully restored (2026-12-24): pinentry-qt and pinentry-fltk back
+
+With Qt 6, KDE Frameworks 6 (`kf6-kguiaddons`, `kf6-kwindowsystem`), and FLTK 1.3 built,
+`drop-build-deps` and `0001-no-qt-no-fltk.patch` are removed. `keep-plus1` and `revision` 2
+keep the package in the `+1` series (`1.3.1-2+1yohane2`, decision 43) with `indep-root: stage4`.

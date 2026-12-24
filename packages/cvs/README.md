@@ -13,3 +13,8 @@ Status: active
 **How:** `drop-build-deps` lists `texlive-base`; `tools/buildone` removes them from `debian/control` with `tools/trimcontrol`. The binary packages that need them may then fail to build; if so, a patch under `patches/` drops them from `debian/control` too, and this section says which.
 
 **Restore** in the full pass, or when a package Yohane ships needs it: remove those names from `drop-build-deps`.
+
+## Restored (2026-12-24)
+
+With TeX Live built, `drop-build-deps` is removed; `cvs` now builds unmodified at
+`2:1.12.13+real-30+0yohane1` (strictly greater than the earlier `2:1.12.13+real-30yohane1+0yohane1`).

@@ -19,3 +19,8 @@ pango, librsvg, graphite2, ...) into batch 2: about 17 new sources.
 and `libdbi-doc` gets `Build-Profiles: <!nodoc>`.
 
 **Restore** in the full pass that builds documentation: drop the patch and `drop-build-deps`.
+
+## Restored (2026-12-24)
+
+With TeX Live (`texlive-formats-extra`) and `docbook-dsssl` available, `drop-build-deps` and
+`0001-nodoc.patch` are removed; `libdbi` builds unmodified at `0.9.0-6.1+0yohane1`.
