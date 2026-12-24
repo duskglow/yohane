@@ -1,12 +1,11 @@
 Description: honour nodoc when installing libyang-dev
- debian/rules already skips building Doxygen HTML docs under nodoc, so skip
- installing doc/html in debian/libyang-dev.install under nodoc as well.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/rules
-+++ b/debian/rules
-@@ -16,3 +16,8 @@ override_dh_auto_configure:
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2025-05-02 02:14:43.000000000 +0000
++++ b/debian/rules	2026-12-24 19:30:30.405735750 +0000
+@@ -15,4 +15,7 @@
  ifeq (,$(findstring nodoc, $(DEB_BUILD_OPTIONS)))
  execute_after_dh_auto_build:
  	$(MAKE) -C obj-*/ doc
