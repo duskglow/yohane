@@ -1,0 +1,17 @@
+Description: add libxml-parser-perl unconditionally for gmmproc under nodoc
+ gmmproc (from libglibmm-2.4-dev) loads XML::Parser via DocsParser.pm during normal builds.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2024-02-14 21:46:50.000000000 +0000
++++ b/debian/control	2026-12-25 18:54:33.976809703 +0000
+@@ -9,7 +9,7 @@
+                graphviz,
+                libatk1.0-dev (>= 2.12),
+                libglibmm-2.4-dev (>= 2.46.2),
+-               libxml-parser-perl <!nodoc>,
++               libxml-parser-perl,
+                meson (>= 0.55.0),
+                mm-common (>= 0.9.8),
+                xsltproc
