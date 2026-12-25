@@ -1,0 +1,25 @@
+Description: skip pandoc manpage generation under nodoc
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -23,11 +23,18 @@
+ 
+ override_dh_auto_build:
+ 	dh_auto_build
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	# build custom manpage for playerctld
+ 	@echo DEB_VERSION_UPSTREAM $(DEB_VERSION_UPSTREAM)
+ 	sed -e "s/__VERSION__/$(DEB_VERSION_UPSTREAM)/g" \
+ 				< debian/playerctld.1.md.in > debian/playerctld.1.md
+ 	pandoc debian/playerctld.1.md -s -f markdown -t man -o debian/playerctld.1
++endif
++
++override_dh_installman:
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
++	dh_installman
++endif
+ 
+ override_dh_auto_test:
+ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
