@@ -20,3 +20,7 @@ this strace prints Bluetooth addresses undecoded. Restore it when BlueZ is built
 static library imported from Debian, libiberty-dev (libiberty): strace's stack-trace demangling links libiberty.a. That code was compiled against glibc, which Yohane's binaries
 must not contain (decision 13). The import tools didn't count static archives as compiled code until 2026-12-07;
 Yohane now builds that library itself, and this rebuild links Yohane's copy.
+
+## Partly restored (2026-12-24): Bluetooth ioctl decoding back
+
+Removed `libbluetooth-dev` from `drop-build-deps`; only `gcc-multilib` remains trimmed (`6.13+ds-1+1yohane1`).

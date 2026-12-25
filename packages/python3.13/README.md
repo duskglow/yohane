@@ -63,3 +63,7 @@ as and below Debian's next `+deb13u6` (checked with `dpkg --compare-versions`).
 tkinter and IDLE tests run with an X server again. `locales-all` stays dropped: it comes from glibc, and libniji
 provides locales its own way. Still patched (the trim), so `revision` 2: `3.13.5-2+deb13u5+1yohane2`, checked with
 `dpkg --compare-versions`.
+
+## Partly restored (2026-12-24): Bluetooth socket support back
+
+Removed `pkg.python3.13.nobluetooth` from `build-profiles` at `revision` 3.

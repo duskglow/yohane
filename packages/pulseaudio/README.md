@@ -20,3 +20,7 @@ rather than after BlueZ, JACK, LIRC, FFTW (with MPI) and Samba:
 
 `0001-rules-yohane-trims.patch` sets those options and leaves the four packages out with `dh -N`;
 `drop-build-deps` drops their build dependencies. Version `+1yohane1`.
+
+## Partly restored (2026-12-24): Bluetooth, SBC, FFTW3, JACK2, and TDB back
+
+Only `liblirc-dev` (`pulseaudio-module-lirc`) remains trimmed at `revision` 2.

@@ -43,3 +43,7 @@ indep builds alike. (The stage 1 indep build also predates the flite/frei0r chan
 
 With Samba (`libsmbclient-dev`) and flite (`flite1-dev`) built, `--enable-libsmbclient` and
 `--enable-libflite` are restored at `revision` 3 (`7:7.1.6-0+deb13u1+1yohane3`).
+
+## Partly restored (2026-12-24): codec2, PocketSphinx, and Tesseract back
+
+Only `frei0r` remains trimmed at `revision` 4 (`7:7.1.6-0+deb13u1+1yohane4`).
