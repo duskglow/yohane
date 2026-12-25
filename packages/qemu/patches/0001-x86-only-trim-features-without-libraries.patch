@@ -1,14 +1,16 @@
 Description: x86 only; no Xen, SPICE, user mode, and other features without libraries
  The system emulators are x86 only for now (qemu-system-x86, and qemu-system-data with the x86
  firmware): the other targets' firmware needs cross compilers Yohane doesn't build yet.
- PipeWire, JACK, SDL2, iSCSI, NFS, and RDMA are restored. Ceph, GlusterFS, libblkio, PMDK,
- SPICE, virglrenderer, libcacard, usbredir, VDE, brlapi, Capstone, and Xen remain trimmed.
+ PipeWire, JACK, SDL2, iSCSI, NFS, and RDMA are restored. Pass --disable-sndio explicitly so
+ libsndio-dev pulled in by libsdl2-dev does not produce an unpackaged audio-sndio.so.
+ Ceph, GlusterFS, libblkio, PMDK, SPICE, virglrenderer, libcacard, usbredir, VDE, brlapi,
+ Capstone, and Xen remain trimmed.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
 diff -ruN a/debian/control b/debian/control
 --- a/debian/control	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/control	2026-12-25 17:56:15.485856396 +0000
++++ b/debian/control	2026-12-25 18:24:29.464289550 +0000
 @@ -24,7 +24,7 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
@@ -463,7 +465,7 @@ diff -ruN a/debian/control b/debian/control
  Multi-Arch: foreign
 diff -ruN a/debian/control-in b/debian/control-in
 --- a/debian/control-in	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/control-in	2026-12-25 17:56:15.486856397 +0000
++++ b/debian/control-in	2026-12-25 18:24:29.464289550 +0000
 @@ -25,7 +25,7 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
@@ -922,7 +924,7 @@ diff -ruN a/debian/control-in b/debian/control-in
  Multi-Arch: foreign
 diff -ruN a/debian/control.mk b/debian/control.mk
 --- a/debian/control.mk	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/control.mk	2026-12-25 17:56:15.482856394 +0000
++++ b/debian/control.mk	2026-12-25 18:24:29.465289551 +0000
 @@ -73,7 +73,8 @@
  # For each of ${system-archlist-*}, optional:
  #  system-alias-$qcpu   - aliases for this qemu architecture
@@ -935,7 +937,7 @@ diff -ruN a/debian/control.mk b/debian/control.mk
  system-alias-aarch64 := arm64
 diff -ruN a/debian/patches/series b/debian/patches/series
 --- a/debian/patches/series	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/patches/series	2026-12-25 17:56:15.482856394 +0000
++++ b/debian/patches/series	2026-12-25 18:24:29.465289551 +0000
 @@ -15,3 +15,4 @@
  slof-ensure-ld-is-called-with-C-locale.patch
  qemu-img-options.patch
@@ -943,7 +945,7 @@ diff -ruN a/debian/patches/series b/debian/patches/series
 +yohane-i386-roms-without-libgcc.patch
 diff -ruN a/debian/patches/yohane-i386-roms-without-libgcc.patch b/debian/patches/yohane-i386-roms-without-libgcc.patch
 --- a/debian/patches/yohane-i386-roms-without-libgcc.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-i386-roms-without-libgcc.patch	2026-12-25 17:56:15.483856395 +0000
++++ b/debian/patches/yohane-i386-roms-without-libgcc.patch	2026-12-25 18:24:29.465289551 +0000
 @@ -0,0 +1,23 @@
 +Description: build the x86 option ROMs without a 32-bit libgcc
 + The ROMs are freestanding (-ffreestanding -nostdlib -m16) and never link
@@ -970,7 +972,7 @@ diff -ruN a/debian/patches/yohane-i386-roms-without-libgcc.patch b/debian/patche
 +         fi
 diff -ruN a/debian/qemu-system-common.install b/debian/qemu-system-common.install
 --- a/debian/qemu-system-common.install	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/qemu-system-common.install	2026-12-25 17:56:15.483856395 +0000
++++ b/debian/qemu-system-common.install	2026-12-25 18:24:29.466289552 +0000
 @@ -15,13 +15,10 @@
  # common modules. Other gui modules are in qemu-system-gui
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-alsa.so
@@ -987,7 +989,7 @@ diff -ruN a/debian/qemu-system-common.install b/debian/qemu-system-common.instal
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-curses.so
 diff -ruN a/debian/qemu-system-gui.install b/debian/qemu-system-gui.install
 --- a/debian/qemu-system-gui.install	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/qemu-system-gui.install	2026-12-25 17:56:15.486856397 +0000
++++ b/debian/qemu-system-gui.install	2026-12-25 18:24:29.466289552 +0000
 @@ -1,6 +1,4 @@
  usr/share/locale/*/LC_MESSAGES/qemu.mo
 -usr/share/qemu/vhost-user/50-qemu-gpu.json
@@ -997,7 +999,7 @@ diff -ruN a/debian/qemu-system-gui.install b/debian/qemu-system-gui.install
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-sdl.so
 diff -ruN a/debian/qemu-system-modules-opengl.install b/debian/qemu-system-modules-opengl.install
 --- a/debian/qemu-system-modules-opengl.install	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/qemu-system-modules-opengl.install	2026-12-25 17:56:15.484856396 +0000
++++ b/debian/qemu-system-modules-opengl.install	2026-12-25 18:24:29.467289553 +0000
 @@ -1,8 +1,5 @@
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-opengl.so
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-egl-headless.so
@@ -1009,16 +1011,18 @@ diff -ruN a/debian/qemu-system-modules-opengl.install b/debian/qemu-system-modul
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-dbus.so
 diff -ruN a/debian/rules b/debian/rules
 --- a/debian/rules	2026-08-29 17:55:40.000000000 +0000
-+++ b/debian/rules	2026-12-25 17:56:15.484856396 +0000
-@@ -159,6 +159,7 @@
++++ b/debian/rules	2026-12-25 18:24:29.468289554 +0000
+@@ -159,7 +159,9 @@
  		--$(if $(filter qemu-guest-agent,${BUILD_PACKAGES}),enable,disable)-guest-agent \
  		--disable-user --disable-linux-user \
  		--enable-tools \
 +		$(if ${enable-system},--target-list=i386-softmmu$(comma)x86_64-softmmu) \
  		--disable-xen \
++		--disable-sndio \
  		--enable-modules \
  		$(if ${enable-system},--enable-module-upgrades) \
-@@ -475,7 +476,7 @@
+ 		$(shell sh debian/extract-config-opts \
+@@ -475,7 +477,7 @@
  	dh_strip -a
  # qemu-user contains static binaries only, but they might be built
  # as static-pie executables and dpkg-shlibdeps complains. Just omit it here.
@@ -1027,7 +1031,7 @@ diff -ruN a/debian/rules b/debian/rules
  binary-arch: install-arch binary-helper
  binary-arch: a=-a
  
-@@ -733,6 +734,8 @@
+@@ -733,6 +735,8 @@
  	build-indep pre-install-indep install-indep binary-indep
  $(addprefix build-  , ${sysdata-components}): | b
  $(addprefix install-, ${sysdata-components}): | ${sysdataidir}
