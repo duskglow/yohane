@@ -20,3 +20,7 @@ drops the six build dependencies and `libvirt-daemon-driver-storage-iscsi-direct
 from `debian/control.in`, and regenerates `debian/control` so `process-templates.py`
 stays in sync. `indep-root` is `stage4` so the seven `Architecture: all` packages
 match `+1yohane1`.
+
+## Partly restored (2026-12-25): Wireshark dissector and libiscsi back
+
+With `wireshark` and `libiscsi` (`rdma-core`) built, `libvirt-wireshark` and `libvirt-daemon-driver-storage-iscsi-direct` are restored at `revision` 2 (`11.3.0-3+deb13u3+1yohane2`); only Ceph, GlusterFS, and Xen remain trimmed.
