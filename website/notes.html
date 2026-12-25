@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,73 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-25">Archive update &middot; libniji 2026-12-24.2, Virt/HA/Wireshark, Erlang/Elixir/R, Sway</a>
       <a href="#archive-2026-12-24">Archive update &middot; libniji 2026-12-24.1, TeX Live, KF6 Core, Server &amp; Virt</a>
       <a href="#archive-2026-12-23">Archive update &middot; libniji 2026-12-23.1, Samba, WebKit2GTK, OpenJDK 21</a>
       <a href="#archive-2026-12-22">Archive update &middot; PHP 8.4, Qt 5 &amp; Qt 6, restored packages</a>
       <a href="#security-2026-12-21">Security update &middot; libniji 2026-12-21.1</a>
-      <a href="#archive-2026-12-21">Archive update &middot; WirePlumber, VA-API, desktop extras</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-25" class="release">
+    <h2>Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</h2>
+    <p class="when">25 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Brings <code>libniji 2026-12-24.2</code> (<code>libc6 2.39+niji20261224.2-1+0yohane1</code>,
+      fixing <a href="https://github.com/duskglow/libniji/issues/47">libniji#47</a> so <code>lxc</code> now builds
+      unpatched, plus AVX2 <code>memset</code> and startup heap improvements), the <code>haproxy</code> security
+      update (<code>3.0.11-1+deb13u6</code>), major virtualization, networking, HA, language, and Wayland stacks
+      (<code>snowhalation</code> now holds 7,271 binaries across 3,147 sources), and restores full features across
+      8 previously trimmed packages. Upgrade with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> and
+      reboot to pick up the new C library.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong><code>libniji 2026-12-24.2</code> &amp; <code>haproxy</code> security update:</strong> Rebuilt
+        <code>niji</code> (<code>2.39+niji20261224.2-1</code>: fixes <code>&lt;sys/mount.h&gt;</code>
+        <code>struct mount_attr</code> fallback for <code>lxc</code>, AVX2 <code>memset</code> windows, gen-0 heap
+        metadata packing, and <code>long double</code> math fast tiers) and <code>haproxy</code>
+        (<code>3.0.11-1+deb13u6</code>).</li>
+      <li><strong>Virtualization, Networking, Storage &amp; HA:</strong> <code>wireshark</code> / <code>tshark</code>
+        (<code>4.4.19-0+deb13u1</code>, with <code>qt6-multimedia</code>, <code>qt6-quick3d</code>,
+        <code>libsmi</code>, <code>bcg729</code>, <code>assimp</code>, <code>draco</code>, <code>openxr</code>),
+        <code>libvirt-python</code>, <code>libvirt-glib</code>, <code>libosinfo</code>, <code>gtk-vnc</code>,
+        <code>virt-manager</code>, <code>mdevctl</code>, <code>multipath-tools</code>/<code>kpartx</code> +
+        <code>sg3-utils</code>, <code>ccid</code>, <code>bird2</code>, <code>strongswan</code>
+        (<code>6.0.1-6+deb13u9</code>), <code>varnish</code> (<code>7.7.0-3+deb13u2</code>), <code>rdma-core</code>,
+        <code>libiscsi</code>, and HA clustering (<code>libqb</code>, <code>kronosnet</code>, <code>corosync</code>,
+        <code>openhpi</code>, <code>openipmi</code>, <code>cluster-glue</code>, <code>pacemaker</code>,
+        <code>dlm</code>).</li>
+      <li><strong>Erlang 27, Elixir 1.18, RabbitMQ 4.0, GNU R 4.5 &amp; Wayland Core:</strong> Unpatched
+        <code>erlang</code> (<code>1:27.3.4.1+dfsg-1+deb13u4</code>), <code>elixir-lang</code>
+        (<code>1.18.3.dfsg-1</code>), <code>rabbitmq-server</code> (<code>4.0.5-6+deb13u2</code>),
+        <code>r-base</code> (<code>4.5.0-3</code>, with OpenJDK 21 JNI), <code>sddm</code>, <code>xwayland</code>
+        (<code>2:24.1.6-1</code>), <code>wlroots</code> (<code>0.18.2-3</code>), <code>sway</code>
+        (<code>1.10.1-2</code>), and <code>swaybg</code>.</li>
+      <li><strong>8 restored packages:</strong> Unpatched <code>lxc</code> (<code>+1yohane2</code>,
+        <code>libniji#47</code> fixed), unpatched <code>lvm2</code> (<code>+1yohane1</code>, <code>lvm2-lockd</code>
+        with DLM and sanlock restored), unpatched <code>appstream</code> (Qt 5 and Qt 6 restored),
+        <code>libvirt</code> (<code>+1yohane2</code>, <code>libvirt-wireshark</code> and
+        <code>libvirt-daemon-driver-storage-iscsi-direct</code> restored; only Ceph/GlusterFS/Xen remain trimmed),
+        <code>ffmpeg</code> (<code>+1yohane4</code>, <code>codec2</code>, <code>tesseract</code> OCR, and
+        <code>pocketsphinx</code> ASR restored; only <code>frei0r</code> remains trimmed), <code>pulseaudio</code>
+        (<code>+1yohane2</code>, Bluetooth, SBC, FFTW3, JACK2, and TDB restored; only LIRC remains trimmed),
+        <code>python3.13</code> (<code>+1yohane3</code>, Bluetooth socket support restored), and <code>strace</code>
+        (Bluetooth ioctl decoding restored).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check</code>, <code>checkpool fast</code>, 3,147/3,147 sources) and
+      booted Alpha 4.1 VMs upgraded to <code>snowhalation</code>: confirmed
+      <code>libc6 2.39+niji20261224.2-1+0yohane1</code>, unpatched <code>lxc</code> (<code>+1yohane2</code>),
+      <code>haproxy 3.0.11-1+deb13u6</code>, <code>python3-libvirt</code>, <code>mdevctl</code>, and
+      <code>python3.13</code> <code>AF_BLUETOOTH</code>; executed live Erlang, Elixir, and GNU R evaluations alongside
+      <code>rabbitmq-server</code>, <code>sway</code>, <code>Xwayland</code>, and <code>sddm</code>; and verified
+      <code>appstreamcli</code>, <code>tesseract</code>, <code>strace</code>, and <code>ffmpeg</code>
+      (<code>libavcodec-extra61</code> + <code>libavfilter-extra10</code> with <code>codec2</code>, <code>ocr</code>,
+      and <code>asr</code>) — all clean with zero segfaults or traps in <code>dmesg</code>.</p>
+  </section>
+
   <section id="archive-2026-12-24" class="release">
     <h2>Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</h2>
     <p class="when">24 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -213,26 +269,6 @@ sudo reboot</code></pre>
       <code>dmesg</code>).</p>
   </section>
 
-  <section id="archive-2026-12-21" class="release">
-    <h2>Archive update: WirePlumber, hardware video decode and desktop extras</h2>
-    <p class="when">21 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Adds WirePlumber so PipeWire is ready as a sound server, Intel and VDPAU hardware video decoding
-      drivers, and several desktop and utility packages from Debian's Xfce set. Existing systems pick them up with
-      <code>sudo apt update</code> and <code>sudo apt install</code>.</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>PipeWire audio ready:</strong> <code>wireplumber</code> (<code>0.5.8-2+1yohane1</code>) is now in the
-        archive, making <code>pipewire-audio</code> installable as a drop-in replacement for PulseAudio.</li>
-      <li><strong>Hardware video decoding:</strong> <code>intel-media-va-driver</code> (with <code>intel-gmmlib</code>)
-        and <code>libvdpau-va-gl1</code>, closing the VDPAU and modern Intel VA-API gaps noted in the 17 December
-        update.</li>
-      <li><strong>Desktop &amp; utilities:</strong> <code>gnome-keyring</code> (credential storage for NetworkManager
-        and desktop apps), <code>quodlibet</code> / <code>exfalso</code> (music player), <code>xsane</code> (scanning),
-        <code>cups-pk-helper</code>, <code>exfatprogs</code>, <code>bubblewrap</code>, <code>btop</code>,
-        <code>retry</code>, and <code>autopkgtest</code>.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -240,6 +276,7 @@ sudo reboot</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">21 December 2026</td><td><a href="notes/archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
         <tr><td class="date">20 December 2026</td><td><a href="notes/alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
         <tr><td class="date">17 December 2026</td><td><a href="notes/archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
         <tr><td class="date">17 December 2026</td><td><a href="notes/alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
