@@ -1,0 +1,23 @@
+Description: temporarily omit visibility(hidden) wrapper around <nlohmann/json.hpp>
+ Workaround for duskglow/libniji#48 (<assert.h> re-declares __assert_fail
+ inside #pragma GCC visibility push(hidden)).
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a2/tiny_gltf.h b2/tiny_gltf.h
+--- a/tiny_gltf.h	2026-12-25 00:07:25.417028430 +0000
++++ b/tiny_gltf.h	2026-12-25 00:07:25.421028432 +0000
+@@ -1722,13 +1722,7 @@
+ 
+ #ifndef TINYGLTF_NO_INCLUDE_JSON
+ #ifndef TINYGLTF_USE_RAPIDJSON
+-#ifdef __GNUC__
+-#pragma GCC visibility push(hidden)
+-#endif
+ #include <nlohmann/json.hpp>
+-#ifdef __GNUC__
+-#pragma GCC visibility pop
+-#endif
+ #else
+ #ifndef TINYGLTF_NO_INCLUDE_RAPIDJSON
+ #include "document.h"
