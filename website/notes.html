@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","security-2026-12-08"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,81 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-25b">Archive update &middot; Creative &amp; Media Apps, R Recommended, KF6 Tier 2, 9 Restored Packages</a>
       <a href="#archive-2026-12-25">Archive update &middot; libniji 2026-12-24.2, Virt/HA/Wireshark, Erlang/Elixir/R, Sway</a>
       <a href="#archive-2026-12-24">Archive update &middot; libniji 2026-12-24.1, TeX Live, KF6 Core, Server &amp; Virt</a>
       <a href="#archive-2026-12-23">Archive update &middot; libniji 2026-12-23.1, Samba, WebKit2GTK, OpenJDK 21</a>
       <a href="#archive-2026-12-22">Archive update &middot; PHP 8.4, Qt 5 &amp; Qt 6, restored packages</a>
-      <a href="#security-2026-12-21">Security update &middot; libniji 2026-12-21.1</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-25b" class="release">
+    <h2>Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</h2>
+    <p class="when">25 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Adds the full Creative &amp; Media desktop stack (GIMP 3.0.4, Inkscape 1.4, Audacity 3.7.3,
+      ImageMagick 7.1.1, Waybar 0.12.0, MATE Caja 1.26.4), all 15 recommended GNU R CRAN packages, the full
+      KDE Frameworks 6 Tier 2 library stack, rootless container and network primitives, and restores full features
+      across 9 previously trimmed packages (6 of them now 100% unpatched). <code>snowhalation</code> now holds
+      7,603 binaries across 3,268 sources (+332 binaries / +121 sources). Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Creative &amp; Media Desktop Apps:</strong> <code>gimp</code> (<code>3.0.4-3+deb13u11</code>, with
+        <code>babl</code>, <code>gegl</code>, <code>gexiv2</code>, <code>exiv2</code>, <code>appstream-glib</code>,
+        <code>libspiro</code>, <code>libmypaint</code>, <code>lensfun</code>, <code>maxflow</code>, <code>cfitsio</code>,
+        <code>libraw</code>, <code>libwmf</code>), <code>inkscape</code> (<code>1.4-6</code>, with <code>lib2geom</code>,
+        <code>ragel</code>, <code>gtkmm3.0</code>, <code>pangomm</code>, <code>atkmm1.6</code>, <code>glibmm2.4</code>,
+        <code>cairomm</code>, <code>libsigc++-2.0</code>, <code>librevenge</code>, <code>libcdr</code>,
+        <code>libvisio</code>, <code>libwpd</code>, <code>libwpg</code>, <code>gtkspell3</code>), <code>audacity</code>
+        (<code>3.7.3+dfsg-1</code>, with <code>portmidi</code>, <code>portsmf</code>, <code>libsbsms</code>,
+        <code>suil</code>), <code>imagemagick</code> (<code>8:7.1.1.43+dfsg1-1+deb13u15</code>, with <code>liblqr</code>,
+        <code>libheif</code>, <code>imlib2</code>), <code>waybar</code> (<code>0.12.0-1</code>, with
+        <code>playerctl</code>, <code>libmpdclient</code>, <code>howardhinnant-date</code>), and MATE
+        <code>caja</code> (<code>1.26.4-1</code>, with <code>mate-desktop</code>).</li>
+      <li><strong>GNU R Recommended Suite (all 15 CRAN packages):</strong> <code>r-cran-boot</code>,
+        <code>r-cran-class</code>, <code>r-cran-cluster</code>, <code>r-cran-codetools</code>,
+        <code>r-cran-foreign</code>, <code>r-cran-kernsmooth</code>, <code>r-cran-lattice</code>,
+        <code>r-cran-mass</code>, <code>r-cran-matrix</code>, <code>r-cran-mgcv</code>, <code>r-cran-nlme</code>,
+        <code>r-cran-nnet</code>, <code>r-cran-rpart</code>, <code>r-cran-spatial</code>, and
+        <code>r-cran-survival</code> (with <code>dh-r</code> and Perl XS deps), making <code>r-base</code> and
+        <code>r-recommended</code> install cleanly with zero missing dependencies.</li>
+      <li><strong>KDE Frameworks 6 Tier 2 &amp; Container/Network Primitives:</strong> All 21 KF6 Tier 2 libraries
+        (<code>kf6-kwidgetsaddons</code>, <code>kf6-kcodecs</code>, <code>kf6-karchive</code>,
+        <code>kf6-kdbusaddons</code>, <code>kf6-kcrash</code>, <code>kf6-sonnet</code>,
+        <code>kf6-kcolorscheme</code>, <code>kf6-breeze-icons</code>, <code>kf6-knotifications</code>,
+        <code>kf6-kglobalaccel</code>, <code>kf6-kitemviews</code>, <code>polkit-qt-1</code>,
+        <code>kf6-kauth</code>, <code>kf6-kcompletion</code>, <code>kf6-kconfigwidgets</code>,
+        <code>kf6-kdoctools</code>, <code>kf6-kjobwidgets</code>, <code>kf6-kiconthemes</code>,
+        <code>kf6-kservice</code>, <code>kf6-kbookmarks</code>, <code>kf6-kxmlgui</code>) plus rootless container
+        and packet-inspection primitives (<code>conmon</code>, <code>slirp4netns</code>, <code>fuse-overlayfs</code>,
+        <code>libnet</code>, <code>libnetfilter-log</code>, <code>libhtp</code>).</li>
+      <li><strong>9 restored packages (6 now 100% unpatched):</strong> Unpatched <code>atril</code>
+        (<code>+1yohane3</code>, Caja extension restored alongside DVI, SyncTeX, and EPUB), unpatched
+        <code>groff</code> (<code>+1yohane2</code>, <code>netpbm</code>, <code>psutils</code>, and TeX Live restored),
+        unpatched <code>rsyslog</code> (<code>+1yohane2</code>, Kafka, RELP, <code>liblognorm</code>/<code>mmnormalize</code>,
+        and CZMQ plugins all restored), unpatched <code>libheif</code> (FFmpeg and Kvazaar codec plugins restored via
+        <code>kvazaar</code>/<code>hm</code>/<code>libcrypto++</code>), unpatched <code>libgd2</code> (HEIF and AVIF
+        restored), unpatched <code>libcaca</code> (<code>+1yohane2</code>, <code>imlib2</code> restored),
+        <code>tiff</code> (<code>+1yohane2</code>, OpenGL viewer <code>libtiff-opengl</code>/<code>tiffgt</code>
+        restored), <code>gvfs</code> (<code>+1yohane3</code>, NFS backend via <code>libnfs</code> restored), and
+        <code>qemu</code> (<code>+1yohane3</code>, PipeWire, JACK, SDL2, iSCSI, RDMA, and NFS backends restored).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check snowhalation</code>, <code>checkpool fast</code>, 3,268/3,268
+      sources, zero missing dependencies across all new packages and all 15 <code>r-cran-*</code> entries cleared from
+      <code>rtdeps</code>) and booted a fresh KVM VM upgraded to <code>snowhalation</code>: loaded all 15 recommended
+      CRAN packages in <code>Rscript</code> (running <code>lm</code>, <code>mgcv::gam</code>, <code>rpart</code>, and
+      <code>survival::survfit</code>); verified GIMP 3.0.4, Inkscape 1.4, Waybar 0.12.0, ImageMagick 7.1.1 (live PNG,
+      WebP, and AVIF encode/decode via <code>libheif</code>), Audacity, Caja, and the Atril Caja extension; verified
+      <code>conmon</code>, <code>slirp4netns</code>, <code>fuse-overlayfs</code>, KF6 Tier 2 shared libraries, and all
+      9 restored package modules (<code>gvfsd-nfs</code>, QEMU PipeWire/JACK/SDL/iSCSI/NFS, rsyslog
+      Kafka/RELP/CZMQ/mmnormalize, <code>libheif</code> FFmpeg/Kvazaar, <code>tiffgt</code>, <code>groff</code>,
+      <code>cacaview</code> <code>libImlib2</code>, and <code>libgd3</code> HEIF/AVIF), with <code>dmesg</code> clean.</p>
+  </section>
+
   <section id="archive-2026-12-25" class="release">
     <h2>Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</h2>
     <p class="when">25 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -234,41 +298,6 @@
       <a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>).</p>
   </section>
 
-  <section id="security-2026-12-21" class="release">
-    <h2>Security update: libniji 2026-12-21.1</h2>
-    <p class="when">21 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Brings <code>libniji 2026-12-21.1</code> (<code>libc6 2.39+niji20261221.1-1+0yohane1</code>), a
-      major security, dynamic loader, concurrency and ABI soundness sweep across 23 landed fixes. Every existing
-      installation should upgrade and reboot so all running services pick up the new C library:</p>
-<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
-sudo reboot</code></pre>
-    <h3>What's fixed</h3>
-    <ul>
-      <li><strong>Fortified <code>printf</code> &amp; shared libraries:</strong> Closed a <code>_FORTIFY_SOURCE</code>
-        <code>%n</code> writable-format bypass via C23 <code>%wf&lt;N&gt;n</code>, and extended read-only format-string
-        checks to loaded shared libraries' <code>.rodata</code> segments.</li>
-      <li><strong>Dynamic loader, TLS &amp; startup hardening:</strong> Fixed lock-free <code>dladdr</code> /
-        <code>dl_iterate_phdr</code> and TLS (<code>__tls_get_addr</code>) races, re-entrant <code>dlopen</code> IFUNC
-        handling, two-pass startup IFUNC relocation, <code>AT_SECURE</code> / <code>dlopen</code> FIFO /
-        <code>DT_VERDEF</code> / <code>DT_VERNEED</code> hardening, static PIE shadow-stack startup, and TLSDESC CET
-        <code>endbr64</code>.</li>
-      <li><strong>Concurrency, <code>fork()</code>, <code>setxid</code> &amp; heap allocator:</strong> Fixed two
-        <code>fork()</code> deadlocks, child stream and resolver/registry lock resets, <code>setxid</code> races,
-        mutex/rwlock/condvar/barrier edge cases, and three heap allocator bugs.</li>
-      <li><strong>C/ABI &amp; parser hardening:</strong> Fixed <code>setcontext</code>/<code>swapcontext</code>
-        signal-frame FPU state, <code>fopencookie</code>/XDR aliasing, <code>memccpy</code> guard-page bounds,
-        <code>syscall()</code>/<code>clone()</code> stack reads, <code>glob</code>/DNS/<code>.mo</code> DoS bounds, and
-        Rust-vs-C header signature mismatches.</li>
-    </ul>
-    <h3>How we tested it</h3>
-    <p>Rebuilt <code>niji</code> from source in stage 4 on the new build root and validated both a live
-      <code>apt full-upgrade</code> + reboot from Alpha 4.1 (exercising fortified <code>printf</code>, multi-threaded
-      <code>fork()</code>/<code>dlopen()</code>, and C++ thread/exception handling) and a fresh desktop installer ISO
-      built on <code>2026-12-21.1</code> (LightDM, Xfce, Firefox under its sandbox with 0 seccomp or broker refusals,
-      Thunderbird, WirePlumber, idle desktop memory at 520&nbsp;MiB, and 0 segfaults or traps in
-      <code>dmesg</code>).</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -276,6 +305,7 @@ sudo reboot</code></pre>
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">21 December 2026</td><td><a href="notes/security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
         <tr><td class="date">21 December 2026</td><td><a href="notes/archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
         <tr><td class="date">20 December 2026</td><td><a href="notes/alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
         <tr><td class="date">17 December 2026</td><td><a href="notes/archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
