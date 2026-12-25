@@ -1,0 +1,17 @@
+Description: keep ghostscript unconditional under nodoc
+ fig2dev's configure checks for gs at build time and disables PDF output if missing.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2025-04-10 20:37:55.000000000 +0000
++++ b/debian/control	2026-12-25 19:43:44.191244407 +0000
+@@ -4,7 +4,7 @@
+ Priority: optional
+ Build-Depends: debhelper-compat (= 13),
+                gawk,
+-               ghostscript <!nodoc>,
++               ghostscript,
+                libpng-dev,
+                netpbm <!nocheck>,
+                texlive-font-utils <!nodoc>,

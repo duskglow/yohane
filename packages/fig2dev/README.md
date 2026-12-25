@@ -5,6 +5,8 @@ Status: active
 
 # fig2dev
 
-Rebuilt in stage4 with `ghostscript` support (needed by `ragel` PDF diagram generation).
-`revision: 2` (`1:3.2.9a-4+0yohane2`) sorts above the earlier pre-ghostscript `+0yohane1` build.
-`nocheck` skips 3 upstream testsuite failures (20, 82, 83) in the chroot environment.
+`debian/control` marks `ghostscript <!nodoc>`, which causes `configure` to compile `fig2dev`
+without Ghostscript/PDF output support under `nodoc` (breaking `ragel`'s `fig2dev -L pdf`).
+`0001-ghostscript-unconditional.patch` keeps `ghostscript` unconditional, and `revision: 2`
+(`1:3.2.9a-4+1yohane2`) sorts above `+1yohane1`. `nocheck` skips 3 upstream testsuite failures
+(20, 82, 83) in the chroot environment.
