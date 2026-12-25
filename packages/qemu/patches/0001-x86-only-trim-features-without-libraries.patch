@@ -1,16 +1,15 @@
-Description: x86 only; no Xen, SPICE, user mode, network storage and other features without libraries
+Description: x86 only; no Xen, SPICE, user mode, and other features without libraries
  The system emulators are x86 only for now (qemu-system-x86, and qemu-system-data with the x86
  firmware): the other targets' firmware needs cross compilers Yohane doesn't build yet.
- Yohane doesn't build these features' libraries yet (Ceph, GlusterFS, iSCSI, NFS, libblkio, PMDK, RDMA,
- SPICE, virglrenderer, SDL, libcacard, usbredir, VDE, brlapi, Capstone, PipeWire, JACK, Xen). Their
- configure comments become --disable, and qemu-system-xen, qemu-system-modules-spice, qemu-user,
- qemu-user-static and qemu-user-binfmt are dropped. See packages/qemu/README.md.
+ PipeWire, JACK, SDL2, iSCSI, NFS, and RDMA are restored. Ceph, GlusterFS, libblkio, PMDK,
+ SPICE, virglrenderer, libcacard, usbredir, VDE, brlapi, Capstone, and Xen remain trimmed.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
---- a/debian/control
-+++ b/debian/control
-@@ -24,13 +24,13 @@
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/control	2026-12-25 17:56:15.485856396 +0000
+@@ -24,7 +24,7 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
  # libcapstone is in universe in ubuntu
@@ -19,13 +18,6 @@ Forwarded: not-needed
   libcapstone-dev,
  # --enable-linux-aio	linux-any
   libaio-dev            [linux-any],
- # libsndio is in universe in ubuntu
- # --disable-sndio
--# --audio-drv-list=pipewire,pa,alsa,jack,oss,sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
-+# --audio-drv-list=pa,alsa,oss	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
-  libjack-dev    [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
-  libpulse-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
-  libasound2-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
 @@ -39,9 +39,9 @@
  # --enable-attr
  # --enable-bpf	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
@@ -38,12 +30,7 @@ Forwarded: not-needed
   libbrlapi-dev         [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
  # --enable-virtfs	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
  # needed for virtfs
-@@ -58,53 +58,53 @@
- # --enable-gtk --enable-vte	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
-  libgtk-3-dev    [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
-  libvte-2.91-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
--# --enable-libiscsi
-+# --disable-libiscsi
+@@ -62,7 +62,7 @@
   libiscsi-dev,
  # --enable-curses	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libncurses-dev        [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
@@ -52,10 +39,7 @@ Forwarded: not-needed
   libvirglrenderer-dev          [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
  # --enable-opengl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libepoxy-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
-  libdrm-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
-  libgbm-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
--# --enable-libnfs
-+# --disable-libnfs
+@@ -72,14 +72,14 @@
   libnfs-dev,
  # --enable-numa	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libnuma-dev   [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
@@ -73,20 +57,16 @@ Forwarded: not-needed
   libglusterfs-dev	[amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64],
  # --enable-vnc-sasl	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libsasl2-dev		[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
--# --enable-sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
-+# --disable-sdl	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
-  libsdl2-dev [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
- # --enable-seccomp	amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+@@ -89,7 +89,7 @@
   libseccomp-dev        [amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x],
  # --enable-slirp	 amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libslirp-dev		[amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
 -# --enable-spice	 amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64
 +# --disable-spice	 amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64
   libspice-server-dev	[amd64 i386 arm64 armel armhf loong64 mips64el mipsel ppc64el riscv64],
--# --enable-rdma		linux-any
-+# --disable-rdma		linux-any
+ # --enable-rdma		linux-any
   librdmacm-dev [linux-any], libibverbs-dev [linux-any], libibumad-dev [linux-any],
- # --enable-linux-io-uring	linux-any
+@@ -97,14 +97,14 @@
   liburing-dev                  [linux-any],
  # --enable-libusb	amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64
   libusb-1.0-0-dev      [amd64 arm arm64 armel armhf i386 loong64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sparc sparc64],
@@ -481,9 +461,10 @@ Forwarded: not-needed
  Package: qemu-utils
  Architecture: alpha amd64 arm arm64 armel armhf hppa i386 loong64 m68k mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el riscv64 s390x sh4 sparc sparc64 x32
  Multi-Arch: foreign
---- a/debian/control-in
-+++ b/debian/control-in
-@@ -25,13 +25,13 @@
+diff -ruN a/debian/control-in b/debian/control-in
+--- a/debian/control-in	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/control-in	2026-12-25 17:56:15.486856397 +0000
+@@ -25,7 +25,7 @@
  # iasl (from acpica-tools) is used only in a single test these days, not for building
  # acpica-tools,
  # libcapstone is in universe in ubuntu
@@ -492,13 +473,6 @@ Forwarded: not-needed
  :debian: libcapstone-dev,
  # --enable-linux-aio	linux-any
   libaio-dev            [linux-any],
- # libsndio is in universe in ubuntu
- # --disable-sndio
--# --audio-drv-list=pipewire,pa,alsa,jack,oss,sdl	:system-arch-linux:
-+# --audio-drv-list=pa,alsa,oss	:system-arch-linux:
-  libjack-dev    [:system-arch-linux:],
-  libpulse-dev   [:system-arch:],
-  libasound2-dev [:system-arch-linux:],
 @@ -40,9 +40,9 @@
  # --enable-attr
  # --enable-bpf	 :system-arch-linux:
@@ -511,12 +485,7 @@ Forwarded: not-needed
   libbrlapi-dev         [:system-arch:],
  # --enable-virtfs	:system-arch-linux:
  # needed for virtfs
-@@ -59,53 +59,53 @@
- # --enable-gtk --enable-vte	:system-arch:
-  libgtk-3-dev    [:system-arch:],
-  libvte-2.91-dev [:system-arch:],
--# --enable-libiscsi
-+# --disable-libiscsi
+@@ -63,7 +63,7 @@
   libiscsi-dev,
  # --enable-curses	:system-arch:
   libncurses-dev        [:system-arch:],
@@ -525,10 +494,7 @@ Forwarded: not-needed
   libvirglrenderer-dev          [:system-arch-linux:],
  # --enable-opengl	:system-arch-linux:
   libepoxy-dev [:system-arch-linux:],
-  libdrm-dev   [:system-arch-linux:],
-  libgbm-dev   [:system-arch-linux:],
--# --enable-libnfs
-+# --disable-libnfs
+@@ -73,14 +73,14 @@
   libnfs-dev,
  # --enable-numa	:system-arch-linux:
   libnuma-dev   [:system-arch-linux:],
@@ -546,20 +512,16 @@ Forwarded: not-needed
   libglusterfs-dev	[:system-arch-linux-64:],
  # --enable-vnc-sasl	 :system-arch:
   libsasl2-dev		[:system-arch:],
--# --enable-sdl	:system-arch:
-+# --disable-sdl	:system-arch:
-  libsdl2-dev [:system-arch:],
- # --enable-seccomp	amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x
+@@ -90,7 +90,7 @@
   libseccomp-dev        [amd64 arm64 armel armhf i386 loong64 mips64el mipsel ppc64 ppc64el powerpc riscv64 s390x],
  # --enable-slirp	 :system-arch:
   libslirp-dev		[:system-arch:],
 -# --enable-spice	 :spice-arch:
 +# --disable-spice	 :spice-arch:
   libspice-server-dev	[:spice-arch:],
--# --enable-rdma		linux-any
-+# --disable-rdma		linux-any
+ # --enable-rdma		linux-any
   librdmacm-dev [linux-any], libibverbs-dev [linux-any], libibumad-dev [linux-any],
- # --enable-linux-io-uring	linux-any
+@@ -98,14 +98,14 @@
   liburing-dev                  [linux-any],
  # --enable-libusb	:system-arch-linux:
   libusb-1.0-0-dev      [:system-arch-linux:],
@@ -958,8 +920,9 @@ Forwarded: not-needed
  Package: qemu-utils
  Architecture: :utils-arch:
  Multi-Arch: foreign
---- a/debian/control.mk
-+++ b/debian/control.mk
+diff -ruN a/debian/control.mk b/debian/control.mk
+--- a/debian/control.mk	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/control.mk	2026-12-25 17:56:15.482856394 +0000
 @@ -73,7 +73,8 @@
  # For each of ${system-archlist-*}, optional:
  #  system-alias-$qcpu   - aliases for this qemu architecture
@@ -970,15 +933,17 @@ Forwarded: not-needed
  
  system-archlist-arm := aarch64 arm
  system-alias-aarch64 := arm64
---- a/debian/patches/series
-+++ b/debian/patches/series
+diff -ruN a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/patches/series	2026-12-25 17:56:15.482856394 +0000
 @@ -15,3 +15,4 @@
  slof-ensure-ld-is-called-with-C-locale.patch
  qemu-img-options.patch
  disable-pycotap.patch
 +yohane-i386-roms-without-libgcc.patch
---- a/debian/patches/yohane-i386-roms-without-libgcc.patch
-+++ b/debian/patches/yohane-i386-roms-without-libgcc.patch
+diff -ruN a/debian/patches/yohane-i386-roms-without-libgcc.patch b/debian/patches/yohane-i386-roms-without-libgcc.patch
+--- a/debian/patches/yohane-i386-roms-without-libgcc.patch	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/yohane-i386-roms-without-libgcc.patch	2026-12-25 17:56:15.483856395 +0000
 @@ -0,0 +1,23 @@
 +Description: build the x86 option ROMs without a 32-bit libgcc
 + The ROMs are freestanding (-ffreestanding -nostdlib -m16) and never link
@@ -1003,8 +968,9 @@ Forwarded: not-needed
 +           got_cross_cc=yes
 +           break
 +         fi
---- a/debian/qemu-system-common.install
-+++ b/debian/qemu-system-common.install
+diff -ruN a/debian/qemu-system-common.install b/debian/qemu-system-common.install
+--- a/debian/qemu-system-common.install	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/qemu-system-common.install	2026-12-25 17:56:15.483856395 +0000
 @@ -15,13 +15,10 @@
  # common modules. Other gui modules are in qemu-system-gui
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-alsa.so
@@ -1019,21 +985,19 @@ Forwarded: not-needed
 -usr/lib/${DEB_HOST_MULTIARCH}/qemu/hw-usb-smartcard.so
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/hw-s390x-virtio-gpu-ccw.so
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-curses.so
---- a/debian/qemu-system-gui.install
-+++ b/debian/qemu-system-gui.install
-@@ -1,10 +1,4 @@
+diff -ruN a/debian/qemu-system-gui.install b/debian/qemu-system-gui.install
+--- a/debian/qemu-system-gui.install	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/qemu-system-gui.install	2026-12-25 17:56:15.486856397 +0000
+@@ -1,6 +1,4 @@
  usr/share/locale/*/LC_MESSAGES/qemu.mo
 -usr/share/qemu/vhost-user/50-qemu-gpu.json
 -usr/lib/qemu/vhost-user-gpu
  # modules
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-gtk.so
--usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-sdl.so
--usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-sdl.so
--usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-jack.so
- usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-pa.so
--usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-pipewire.so
---- a/debian/qemu-system-modules-opengl.install
-+++ b/debian/qemu-system-modules-opengl.install
+ usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-sdl.so
+diff -ruN a/debian/qemu-system-modules-opengl.install b/debian/qemu-system-modules-opengl.install
+--- a/debian/qemu-system-modules-opengl.install	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/qemu-system-modules-opengl.install	2026-12-25 17:56:15.484856396 +0000
 @@ -1,8 +1,5 @@
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-opengl.so
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-egl-headless.so
@@ -1043,8 +1007,9 @@ Forwarded: not-needed
  # ui-dbus requires ui-opengl
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/audio-dbus.so
  usr/lib/${DEB_HOST_MULTIARCH}/qemu/ui-dbus.so
---- a/debian/rules
-+++ b/debian/rules
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2026-08-29 17:55:40.000000000 +0000
++++ b/debian/rules	2026-12-25 17:56:15.484856396 +0000
 @@ -159,6 +159,7 @@
  		--$(if $(filter qemu-guest-agent,${BUILD_PACKAGES}),enable,disable)-guest-agent \
  		--disable-user --disable-linux-user \
