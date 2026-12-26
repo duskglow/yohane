@@ -1,0 +1,16 @@
+Description: keep gtk-doc-tools during stage1 so dh_autoreconf finds gtk-doc.make
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2025-04-08 13:34:39.000000000 +0000
++++ b/debian/control	2026-12-26 14:11:22.580853333 +0000
+@@ -9,7 +9,7 @@
+ Build-Depends: debhelper-compat (= 13),
+                autotools-dev <!stage1>,
+                dpkg-dev (>= 1.17.14),
+-               gtk-doc-tools <!stage1>,
++               gtk-doc-tools,
+                intltool,
+                libdbus-glib-1-dev <!stage1>,
+                libexif-dev <!stage1>,

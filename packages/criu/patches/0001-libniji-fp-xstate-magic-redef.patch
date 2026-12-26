@@ -1,0 +1,6 @@
+Description: undef FP_XSTATE_MAGIC1/2 before redefining in compel fpu.h
+ Temporary workaround for libniji <signal.h> defining FP_XSTATE_MAGIC1/2 with
+ decimal literals while criu compel/asm/fpu.h defines them in hex under -Werror.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
