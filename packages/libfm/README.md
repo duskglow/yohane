@@ -1,8 +1,9 @@
 Source: libfm
 Applies-To: 1.4.0-2
 Kind: bootstrap
-Status: active (temporary stage1 bootstrap to break libfm <-> menu-cache cycle)
+Status: restored 2026-12-26 (full unpatched build after menu-cache broke stage1 cycle)
 
 # libfm
 
-Temporary `stage1` build to provide `libfm-extra-dev` for `menu-cache`, then rebuilt full.
+Rebuilt full and unpatched now that `menu-cache` is in Yohane's archive. `keep-plus1` and
+`revision: 2` (`1.4.0-2+1yohane2`) remain only to sort above the temporary stage1 `+1yohane1` build.

@@ -1,11 +1,12 @@
 Source: criu
 Applies-To: 4.1.1-1
 Kind: libniji-workaround
-Status: active (temporary workaround for https://github.com/duskglow/libniji/issues/49)
+Status: active (temporary workarounds for libniji#49 and libniji#50)
 
 # criu
 
-`compel/arch/x86/include/uapi/compel/asm/fpu.h` defines `FP_XSTATE_MAGIC1` and `FP_XSTATE_MAGIC2`
-as hex literals under `-Werror`, colliding with decimal definitions exposed by libniji's `<signal.h>`
-(filed as `duskglow/libniji#49`). `0001-libniji-fp-xstate-magic-redef.patch` adds `#undef` guards
-before the redefinitions. Remove once `#49` is fixed in a libniji snapshot.
+Temporary quilt workarounds for two clean-room `libniji` header bugs:
+- `duskglow/libniji#49`: `<signal.h>` defines `FP_XSTATE_MAGIC1/2` in decimal, colliding with hex redefinitions under `-Werror`.
+- `duskglow/libniji#50`: `<sys/ptrace.h>` defines `PTRACE_GET_RSEQ_CONFIGURATION` without `struct __ptrace_rseq_configuration`.
+
+Remove once `#49` and `#50` are fixed in a `libniji` snapshot.
