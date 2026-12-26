@@ -4,14 +4,38 @@ Forwarded: not-needed
 
 diff -ruN a/debian/patches/series b/debian/patches/series
 --- a/debian/patches/series	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/series	2026-12-26 16:39:34.596793350 +0000
-@@ -0,0 +1,3 @@
++++ b/debian/patches/series	2026-12-26 17:03:11.640397419 +0000
+@@ -0,0 +1,4 @@
 +yohane-libniji-fp-xstate-magic.patch
 +yohane-libniji-ptrace-rseq-struct.patch
 +yohane-libniji-msgbuf.patch
++yohane-libniji-f-seal.patch
+diff -ruN a/debian/patches/yohane-libniji-f-seal.patch b/debian/patches/yohane-libniji-f-seal.patch
+--- a/debian/patches/yohane-libniji-f-seal.patch	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/yohane-libniji-f-seal.patch	2026-12-26 17:03:11.640397419 +0000
+@@ -0,0 +1,19 @@
++Description: undef F_SEAL_* before hex redefinitions in criu/memfd.c (libniji#49)
++Author: Yohane Linux Maintainers <aqours@koiren.ai>
++Forwarded: not-needed
++
++diff -ruN qa/criu/memfd.c qb/criu/memfd.c
++--- a/criu/memfd.c	2026-12-26 17:03:11.637397418 +0000
+++++ b/criu/memfd.c	2026-12-26 17:03:11.637397418 +0000
++@@ -26,6 +26,11 @@
++ #define MEMFD_PREFIX	 "/memfd:"
++ #define MEMFD_PREFIX_LEN (sizeof(MEMFD_PREFIX) - 1)
++ 
+++#undef F_SEAL_SEAL
+++#undef F_SEAL_SHRINK
+++#undef F_SEAL_GROW
+++#undef F_SEAL_WRITE
+++#undef F_SEAL_FUTURE_WRITE
++ #define F_SEAL_SEAL   0x0001 /* prevent further seals from being set */
++ #define F_SEAL_SHRINK 0x0002 /* prevent file from shrinking */
++ #define F_SEAL_GROW   0x0004 /* prevent file from growing */
 diff -ruN a/debian/patches/yohane-libniji-fp-xstate-magic.patch b/debian/patches/yohane-libniji-fp-xstate-magic.patch
 --- a/debian/patches/yohane-libniji-fp-xstate-magic.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-libniji-fp-xstate-magic.patch	2026-12-26 16:39:34.595793350 +0000
++++ b/debian/patches/yohane-libniji-fp-xstate-magic.patch	2026-12-26 17:03:11.343397248 +0000
 @@ -0,0 +1,16 @@
 +Description: undef FP_XSTATE_MAGIC1/2 before redefining (temporary workaround for libniji#49)
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
@@ -31,7 +55,7 @@ diff -ruN a/debian/patches/yohane-libniji-fp-xstate-magic.patch b/debian/patches
 + #ifndef FP_XSTATE_MAGIC2_SIZE
 diff -ruN a/debian/patches/yohane-libniji-msgbuf.patch b/debian/patches/yohane-libniji-msgbuf.patch
 --- a/debian/patches/yohane-libniji-msgbuf.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-libniji-msgbuf.patch	2026-12-26 16:39:34.596793350 +0000
++++ b/debian/patches/yohane-libniji-msgbuf.patch	2026-12-26 17:03:11.344397249 +0000
 @@ -0,0 +1,20 @@
 +Description: define struct msgbuf in criu/ipc_ns.c (temporary workaround for libniji#51)
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
@@ -55,7 +79,7 @@ diff -ruN a/debian/patches/yohane-libniji-msgbuf.patch b/debian/patches/yohane-l
 + #include <sched.h>
 diff -ruN a/debian/patches/yohane-libniji-ptrace-rseq-struct.patch b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch
 --- a/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	2026-12-26 16:39:34.596793350 +0000
++++ b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	2026-12-26 17:03:11.344397249 +0000
 @@ -0,0 +1,29 @@
 +Description: define PTRACE_PEEKSIGINFO_SHARED and struct __ptrace_rseq_configuration (libniji#50)
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
