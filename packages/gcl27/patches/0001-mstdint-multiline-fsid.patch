@@ -1,0 +1,24 @@
+Handle multi-line `typedef struct { ... } __fsid_t;` when filtering fsid out of h/mstdint.h
+so gcl_sf.lsp does not see an unmatched opening brace.
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -404,7 +404,7 @@
+ CLEANFILES+=h/cmpinclude.h h/mstdint.h h/cmpincludea.h h/mcompdefs.h
+ 
+ h/mstdint.h:
+-	echo "#include <stdint.h>" | $(CC) -E -I./h/ - | $(AWK) '/fsid/ {next} {print}' >$@
++	echo "#include <stdint.h>" | $(CC) -E -I./h/ - | $(AWK) '/^typedef struct \{$$/{s=$$0; next} s!=""{s=s "\n" $$0; if(/;$$/){if(s !~ /fsid/) print s; s=""} next} /fsid/ {next} {print}' >$@
+ 
+ h/mcompdefs.h: h/compdefs.h h/new_decl.h
+ 	$(AWK) 'BEGIN {print "#include \"include.h\"";print "#include \"page.h\"";print "---"} {a=$$1;gsub("\\.\\.\\.","",a);print "\"#define " $$1 "\" " a}' $< |\
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -4726,7 +4726,7 @@
+ 	echo "#include \"$<\"" | $(CC) $(AM_CPPFLAGS) $(AM_CFLAGS) -E -I./h/ - | $(AWK) '/^# |^$$|^#pragma/ {next}{print}' >$@
+ 
+ h/mstdint.h:
+-	echo "#include <stdint.h>" | $(CC) -E -I./h/ - | $(AWK) '/fsid/ {next} {print}' >$@
++	echo "#include <stdint.h>" | $(CC) -E -I./h/ - | $(AWK) '/^typedef struct \{$$/{s=$$0; next} s!=""{s=s "\n" $$0; if(/;$$/){if(s !~ /fsid/) print s; s=""} next} /fsid/ {next} {print}' >$@
+ 
+ h/mcompdefs.h: h/compdefs.h h/new_decl.h
+ 	$(AWK) 'BEGIN {print "#include \"include.h\"";print "#include \"page.h\"";print "---"} {a=$$1;gsub("\\.\\.\\.","",a);print "\"#define " $$1 "\" " a}' $< |\

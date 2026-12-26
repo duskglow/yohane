@@ -1,0 +1,26 @@
+Guard example file rewrites when building with the nodoc profile (dh_installexamples is a no-op).
+--- a/debian/rules
++++ b/debian/rules
+@@ -163,12 +163,16 @@
+ 	dh_installexamples
+ 	# The example scripts contains a wrong path to the libspice0 library after
+ 	# we have installed them into the package.
+-	for file in `find debian/tclspice/usr/share/doc/tclspice/examples -type f \( -name "*.sh" -o -name "*.tcl" \)`; do \
+-	    sed -i 's/^load .*/load \/usr\/lib\/$(DEB_HOST_MULTIARCH)\/libspice.so.0/g' $$file ;\
+-	    sed -i 's/^spice::codemodel ..\/..\/..\/src\/xspice\/icm\/spice2poly\/spice2poly.cm/spice::codemodel \/usr\/lib\/$(DEB_HOST_MULTIARCH)\/ngspice\/spice2poly.cm/g' $$file ;\
+-	done
+-	mv debian/ngspice/usr/share/doc/ngspice/examples/optran/models/Models-for-Debian.txt debian/ngspice/usr/share/doc/ngspice/
+-	find debian/ngspice/usr/share/doc/ngspice/examples -type f -exec chmod -x {} \;
++	if [ -d debian/tclspice/usr/share/doc/tclspice/examples ]; then \
++	    for file in `find debian/tclspice/usr/share/doc/tclspice/examples -type f \( -name "*.sh" -o -name "*.tcl" \)`; do \
++	        sed -i 's/^load .*/load \/usr\/lib\/$(DEB_HOST_MULTIARCH)\/libspice.so.0/g' $$file ;\
++	        sed -i 's/^spice::codemodel ..\/..\/..\/src\/xspice\/icm\/spice2poly\/spice2poly.cm/spice::codemodel \/usr\/lib\/$(DEB_HOST_MULTIARCH)\/ngspice\/spice2poly.cm/g' $$file ;\
++	    done; \
++	fi
++	if [ -f debian/ngspice/usr/share/doc/ngspice/examples/optran/models/Models-for-Debian.txt ]; then \
++	    mv debian/ngspice/usr/share/doc/ngspice/examples/optran/models/Models-for-Debian.txt debian/ngspice/usr/share/doc/ngspice/; \
++	    find debian/ngspice/usr/share/doc/ngspice/examples -type f -exec chmod -x {} \; ; \
++	fi
+ 
+ override_dh_auto_test:
+ 

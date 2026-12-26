@@ -1,0 +1,14 @@
+Guard NEWS.html / MANUAL.html renames when building with the nodoc profile.
+--- a/debian/rules
++++ b/debian/rules
+@@ -21,8 +21,8 @@
+ 
+ override_dh_installdocs:
+ 	dh_installdocs
+-	cd debian/ccache/usr/share/doc/ccache && mv NEWS.html changelog.html
+-	cd debian/ccache/usr/share/doc/ccache && mv MANUAL.html manual.html
++	[ ! -f debian/ccache/usr/share/doc/ccache/NEWS.html ] || mv debian/ccache/usr/share/doc/ccache/NEWS.html debian/ccache/usr/share/doc/ccache/changelog.html
++	[ ! -f debian/ccache/usr/share/doc/ccache/MANUAL.html ] || mv debian/ccache/usr/share/doc/ccache/MANUAL.html debian/ccache/usr/share/doc/ccache/manual.html
+ 
+ override_dh_installchangelogs:
+ 	dh_installchangelogs doc/NEWS.adoc

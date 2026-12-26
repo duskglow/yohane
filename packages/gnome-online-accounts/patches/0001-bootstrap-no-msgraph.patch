@@ -1,0 +1,24 @@
+Temporary bootstrap patch to break the gnome-online-accounts <-> msgraph build cycle.
+Drop after msgraph builds and rebuild gnome-online-accounts full unpatched.
+--- a/debian/control
++++ b/debian/control
+@@ -17,7 +17,6 @@
+                libjson-glib-dev,
+                libkeyutils-dev (>= 1.6.2) [linux-any],
+                libkrb5-dev,
+-               libmsgraph-dev,
+                librest-dev (>= 0.9),
+                libsecret-1-dev,
+                libsoup-3.0-dev (>= 2.42),
+--- a/debian/rules
++++ b/debian/rules
+@@ -18,7 +18,8 @@
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- \
+-		$(BUILD_DOCS)
++		$(BUILD_DOCS) \
++		-Dms_graph=false
+ 
+ override_dh_gnome_clean:
+ 
