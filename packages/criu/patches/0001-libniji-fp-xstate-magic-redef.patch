@@ -1,6 +1,29 @@
-Description: undef FP_XSTATE_MAGIC1/2 before redefining in compel fpu.h
- Temporary workaround for libniji <signal.h> defining FP_XSTATE_MAGIC1/2 with
- decimal literals while criu compel/asm/fpu.h defines them in hex under -Werror.
+Description: add quilt patch for FP_XSTATE_MAGIC1/2 redefinition (libniji#49)
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
+diff -ruN a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/series	2026-12-26 15:05:11.190430534 +0000
+@@ -0,0 +1 @@
++yohane-libniji-fp-xstate-magic.patch
+diff -ruN a/debian/patches/yohane-libniji-fp-xstate-magic.patch b/debian/patches/yohane-libniji-fp-xstate-magic.patch
+--- a/debian/patches/yohane-libniji-fp-xstate-magic.patch	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/yohane-libniji-fp-xstate-magic.patch	2026-12-26 15:05:11.190430534 +0000
+@@ -0,0 +1,16 @@
++Description: undef FP_XSTATE_MAGIC1/2 before redefining (temporary workaround for libniji#49)
++Author: Yohane Linux Maintainers <aqours@koiren.ai>
++Forwarded: not-needed
++
++diff -ruN qa/compel/arch/x86/src/lib/include/uapi/asm/fpu.h qb/compel/arch/x86/src/lib/include/uapi/asm/fpu.h
++--- a/compel/arch/x86/src/lib/include/uapi/asm/fpu.h	2026-12-26 15:05:11.186430530 +0000
+++++ b/compel/arch/x86/src/lib/include/uapi/asm/fpu.h	2026-12-26 15:05:11.186430530 +0000
++@@ -10,6 +10,8 @@
++ #define FP_MIN_ALIGN_BYTES 64
++ #define FXSAVE_ALIGN_BYTES 16
++ 
+++#undef FP_XSTATE_MAGIC1
+++#undef FP_XSTATE_MAGIC2
++ #define FP_XSTATE_MAGIC1 0x46505853U
++ #define FP_XSTATE_MAGIC2 0x46505845U
++ #ifndef FP_XSTATE_MAGIC2_SIZE
