@@ -1,10 +1,10 @@
 Source: upower
 Applies-To: 1.90.9-1
 Kind: dependency trim (decision 24)
-Status: 0001 + drop-build-deps active (batch 7, decision 45)
+Status: restored 2026-12-26 (100% unpatched; libimobiledevice restored)
 
 # upower
 
-UPower reports batteries and power supplies (xfce4-power-manager uses it). Yohane builds it without
-libimobiledevice (battery levels of connected iPhones and iPads): `-Didevice=disabled` (0001),
-`libimobiledevice-dev` in `drop-build-deps`. Restore with libimobiledevice.
+`libimobiledevice` (`libimobiledevice-dev`) is now in Yohane's archive. `upower` builds 100%
+unpatched with Apple iOS device battery reporting restored. `keep-plus1` and `revision: 2`
+(`1.90.9-1+1yohane2`) remain only for upgrade ordering above `+1yohane1+0yohane1`.

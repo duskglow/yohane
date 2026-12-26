@@ -1,24 +1,20 @@
-Description: no online-account or Apple device backends (SMB, Blu-ray, Bluetooth, NFS restored)
- Yohane does not build GNOME Online Accounts (Google/OneDrive) or libimobiledevice yet.
- SMB (Samba), Blu-ray, Bluetooth, and NFS (libnfs) backends are enabled.
+Description: no online-account backends (SMB, Blu-ray, Bluetooth, NFS, and Apple AFC restored)
+ Yohane does not build GNOME Online Accounts (Google/OneDrive) yet.
+ SMB, Blu-ray, Bluetooth, NFS (libnfs), and Apple AFC (libimobiledevice) are all enabled.
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
 diff -ruN a/debian/gvfs-backends.install b/debian/gvfs-backends.install
 --- a/debian/gvfs-backends.install	2026-03-29 02:20:01.000000000 +0000
-+++ b/debian/gvfs-backends.install	2026-12-25 17:56:15.367856296 +0000
-@@ -1,10 +1,7 @@
++++ b/debian/gvfs-backends.install	2026-12-26 01:31:15.502381766 +0000
+@@ -1,6 +1,5 @@
  #!/usr/bin/dh-exec
--usr/libexec/gvfs-afc-volume-monitor				[!hurd-any !i386]
+ usr/libexec/gvfs-afc-volume-monitor				[!hurd-any !i386]
 -usr/libexec/gvfs-goa-volume-monitor				[!i386]
  usr/libexec/gvfs-gphoto2-volume-monitor				[!hurd-any]
  usr/libexec/gvfs-mtp-volume-monitor				[!hurd-any]
  usr/libexec/gvfsd-admin						[!hurd-any]
--usr/libexec/gvfsd-afc						[!hurd-any !i386]
- usr/libexec/gvfsd-afp
- usr/libexec/gvfsd-afp-browse
- usr/libexec/gvfsd-archive
-@@ -12,28 +9,21 @@
+@@ -12,25 +11,21 @@
  usr/libexec/gvfsd-dav
  usr/libexec/gvfsd-dnssd
  usr/libexec/gvfsd-ftp
@@ -34,20 +30,17 @@ diff -ruN a/debian/gvfs-backends.install b/debian/gvfs-backends.install
  usr/libexec/gvfsd-smb						[!hurd-any]
  usr/libexec/gvfsd-smb-browse					[!hurd-any]
  usr/libexec/gvfsd-wsdd
--usr/lib/systemd/user/gvfs-afc-volume-monitor.service		[!hurd-any !i386]
+ usr/lib/systemd/user/gvfs-afc-volume-monitor.service		[!hurd-any !i386]
 -usr/lib/systemd/user/gvfs-goa-volume-monitor.service		[!hurd-any !i386]
  usr/lib/systemd/user/gvfs-gphoto2-volume-monitor.service	[!hurd-any]
  usr/lib/systemd/user/gvfs-mtp-volume-monitor.service		[!hurd-any]
--usr/share/dbus-1/services/org.gtk.vfs.AfcVolumeMonitor.service	[!hurd-any !i386]
+ usr/share/dbus-1/services/org.gtk.vfs.AfcVolumeMonitor.service	[!hurd-any !i386]
  usr/share/dbus-1/services/org.gtk.vfs.GPhoto2VolumeMonitor.service [!hurd-any]
 -usr/share/dbus-1/services/org.gtk.vfs.GoaVolumeMonitor.service	[!i386]
  usr/share/dbus-1/services/org.gtk.vfs.MTPVolumeMonitor.service	[!hurd-any]
  usr/share/gvfs/mounts/admin.mount				[!hurd-any]
--usr/share/gvfs/mounts/afc.mount					[!hurd-any !i386]
- usr/share/gvfs/mounts/afp-browse.mount
- usr/share/gvfs/mounts/afp.mount
- usr/share/gvfs/mounts/archive.mount
-@@ -44,20 +34,16 @@
+ usr/share/gvfs/mounts/afc.mount					[!hurd-any !i386]
+@@ -44,20 +39,17 @@
  usr/share/gvfs/mounts/ftp.mount
  usr/share/gvfs/mounts/ftpis.mount
  usr/share/gvfs/mounts/ftps.mount
@@ -63,22 +56,21 @@ diff -ruN a/debian/gvfs-backends.install b/debian/gvfs-backends.install
  usr/share/gvfs/mounts/smb-browse.mount				[!hurd-any]
  usr/share/gvfs/mounts/smb.mount					[!hurd-any]
  usr/share/gvfs/mounts/wsdd.mount
--usr/share/gvfs/remote-volume-monitors/afc.monitor		[!hurd-any !i386]
+ usr/share/gvfs/remote-volume-monitors/afc.monitor		[!hurd-any !i386]
 -usr/share/gvfs/remote-volume-monitors/goa.monitor		[!i386]
  usr/share/gvfs/remote-volume-monitors/gphoto2.monitor		[!hurd-any]
  usr/share/gvfs/remote-volume-monitors/mtp.monitor		[!hurd-any]
  usr/share/polkit-1/actions/org.gtk.vfs.file-operations.policy	[!hurd-any]
 diff -ruN a/debian/rules b/debian/rules
 --- a/debian/rules	2026-03-29 02:20:01.000000000 +0000
-+++ b/debian/rules	2026-12-25 17:56:15.367856296 +0000
-@@ -45,7 +45,9 @@
++++ b/debian/rules	2026-12-26 01:31:15.503381766 +0000
+@@ -45,7 +45,8 @@
  		$(BLURAY_BACKEND) \
  		$(GOA_BACKEND) \
  		$(SYSTEMD_FLAGS) \
 -		$(HURD_FLAGS)
 +		$(HURD_FLAGS) \
-+		-Dgoa=false -Dgoogle=false -Donedrive=false \
-+		-Dafc=false
++		-Dgoa=false -Dgoogle=false -Donedrive=false
  
  override_dh_link-arch:
  	dh_link -a
