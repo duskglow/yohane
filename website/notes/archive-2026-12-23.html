@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</title>
+<meta name="description" content="Archived Yohane Linux release notes: Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-23" class="release">
+    <h2>Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</h2>
+    <p class="when">23 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Brings <code>libniji 2026-12-23.1</code> (<code>libc6 2.39+niji20261223.1-1+0yohane1</code>,
+      fixing Apache <code>mod_php8.4</code> and adding full lazy PLT binding), adds the Samba 4.22, WebKit2GTK,
+      wxWidgets 3.2, FLTK 1.3 and self-hosted OpenJDK 21 stacks (<code>snowhalation</code> now holds 6,664 binaries
+      across 3,016 sources), and restores full upstream features on 16 previously trimmed packages. Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> and reboot to pick up the new C library.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong><code>libniji 2026-12-23.1</code>:</strong> Fixes the dynamic-loader <code>dlclose</code>/<code>dlopen</code>
+        use-after-unmap bug (<a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>, so Apache2 with
+        <code>libapache2-mod-php8.4</code> now starts and serves PHP cleanly) and adds the missing
+        <code>&lt;arpa/nameser.h&gt;</code> typedefs
+        (<a href="https://github.com/duskglow/libniji/issues/45">libniji#45</a>, letting <code>qt6-base</code> drop its
+        temporary workaround and build unpatched). Also enables full lazy PLT binding, removes dynamic-loader quadratic
+        scaling bottlenecks, hardens copy-relocation alignment, and fixes <code>struct tm</code> padding writes.</li>
+      <li><strong>Samba 4.22:</strong> <code>samba</code> (<code>2:4.22.11+dfsg-0+deb13u3</code>) with SMB/CIFS file
+        server and client (<code>smbclient</code>), AD DC, <code>winbind</code>, CTDB, and bundled <code>talloc</code>,
+        <code>tevent</code>, <code>tdb</code> and <code>ldb</code> libraries (Ceph/GlusterFS VFS plugins and MinGW
+        <code>winexe</code> remain trimmed).</li>
+      <li><strong>WebKit2GTK, wxWidgets 3.2 &amp; FLTK 1.3:</strong> Unpatched <code>webkit2gtk</code>
+        (<code>2.54.5-1~deb13u1</code>, both GTK 3 <code>4.1</code> and GTK 4 <code>6.0</code> plus JavaScriptCore
+        <code>jsc</code>), <code>wxwidgets3.2</code> (<code>3.2.8+dfsg-2</code> with WebView), and <code>fltk1.3</code>
+        (<code>1.3.11-2</code>), along with prerequisites (<code>xdg-dbus-proxy</code>, <code>flite</code>,
+        <code>hyphen</code>, <code>libmanette</code>, <code>hidapi</code>, <code>unifdef</code>).</li>
+      <li><strong>Self-hosted OpenJDK 21:</strong> <code>openjdk-21</code> (<code>21.0.13.1+2-1~deb13u1</code>,
+        HotSpot and Zero VMs, bootstrapped via a verified seed and then self-hosted on <code>libniji</code>),
+        <code>java-common</code> (<code>default-jdk</code>/<code>default-jre</code>), <code>fastjar</code>,
+        <code>ant</code>, <code>ca-certificates-java</code>, <code>javahelper</code>, and <code>binfmt-support</code>.</li>
+      <li><strong>16 restored packages:</strong> Unpatched <code>qt6-base</code> (<code>+1yohane2</code>);
+        <code>gvfs</code> (SMB, Blu-ray and Bluetooth backends restored for Thunar), <code>libcanberra</code> and
+        <code>squid</code> (<code>tdb</code>), <code>libsoup2.4</code> and <code>libsoup3</code> (NTLM/<code>winbind</code>),
+        <code>libproxy</code> (JavaScriptCoreGTK PAC runner); and 9 Java-enabled packages (<code>gettext</code>,
+        <code>jpeg-xl</code>, <code>libbluray</code> with BD-J, <code>libjpeg-turbo</code>, <code>mariadb</code> with
+        CONNECT JDBC, <code>qdbm</code>, <code>subversion</code> JavaHL, <code>ust</code>, and <code>z3</code>).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check</code>, <code>checkpool fast</code>, 3,016/3,016 sources) and
+      booted Alpha 4.1 VMs upgraded to <code>snowhalation</code>: confirmed <code>libniji#45</code> (C/C++
+      <code>ns_rcode</code> + unpatched <code>qt6-base</code>) and <code>libniji#46</code> (<code>apache2</code> +
+      <code>libapache2-mod-php8.4</code> restarted twice serving live PHP); ran live <code>smbd</code> +
+      <code>smbclient</code> + <code>gvfsd-smb</code>; evaluated JS with <code>jsc</code>, compiled/linked against
+      <code>webkit2gtk-4.1</code>, checked <code>wx-config</code>/<code>fltk-config</code>/<code>proxy</code>; and
+      compiled and ran a Java 21 Virtual Threads + SHA-256 program on HotSpot alongside Zero VM and <code>ant</code> —
+      all passing with zero segfaults or traps in <code>dmesg</code>.</p>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">26 December 2026</td><td><a href="../notes.html#archive-2026-12-26b">Archive update: libniji 2026-12-26.1, Flatpak &amp; XDG Portals, Podman/Suricata/Kea, Complete MATE 1.26 &amp; LXQt 2.1 Desktops</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="../notes.html#archive-2026-12-26">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="../notes.html#archive-2026-12-25b">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="../notes.html#archive-2026-12-25">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="../notes.html#archive-2026-12-24">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="#archive-2026-12-23">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
