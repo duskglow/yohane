@@ -1,0 +1,16 @@
+Description: keep gtk-doc-tools (xsltproc) unconditional under nodoc for man/meson.build
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2024-08-10 13:41:59.000000000 +0000
++++ b/debian/control	2026-12-26 15:51:00.503106099 +0000
+@@ -17,7 +17,7 @@
+                meson (>= 0.49.0),
+                python-gi-dev (>= 3.8.0),
+                python3-dev,
+-               gtk-doc-tools (>= 1.13) <!nodoc>,
++               gtk-doc-tools (>= 1.13),
+                xauth <!nocheck>,
+                xvfb <!nocheck>,
+                libgirepository1.0-dev (>= 0.10.1)

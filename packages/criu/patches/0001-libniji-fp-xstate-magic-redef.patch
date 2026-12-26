@@ -1,16 +1,16 @@
-Description: temporary quilt workarounds for libniji#49 (FP_XSTATE_MAGIC1/2) and libniji#50 (struct __ptrace_rseq_configuration)
+Description: temporary quilt workarounds for libniji#49 and libniji#50
 Author: Yohane Linux Maintainers <aqours@koiren.ai>
 Forwarded: not-needed
 
 diff -ruN a/debian/patches/series b/debian/patches/series
 --- a/debian/patches/series	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/series	2026-12-26 15:29:06.515434362 +0000
++++ b/debian/patches/series	2026-12-26 15:51:00.539106128 +0000
 @@ -0,0 +1,2 @@
 +yohane-libniji-fp-xstate-magic.patch
 +yohane-libniji-ptrace-rseq-struct.patch
 diff -ruN a/debian/patches/yohane-libniji-fp-xstate-magic.patch b/debian/patches/yohane-libniji-fp-xstate-magic.patch
 --- a/debian/patches/yohane-libniji-fp-xstate-magic.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-libniji-fp-xstate-magic.patch	2026-12-26 15:29:06.258434455 +0000
++++ b/debian/patches/yohane-libniji-fp-xstate-magic.patch	2026-12-26 15:51:00.539106128 +0000
 @@ -0,0 +1,16 @@
 +Description: undef FP_XSTATE_MAGIC1/2 before redefining (temporary workaround for libniji#49)
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
@@ -30,24 +30,30 @@ diff -ruN a/debian/patches/yohane-libniji-fp-xstate-magic.patch b/debian/patches
 + #ifndef FP_XSTATE_MAGIC2_SIZE
 diff -ruN a/debian/patches/yohane-libniji-ptrace-rseq-struct.patch b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch
 --- a/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	1970-01-01 00:00:00.000000000 +0000
-+++ b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	2026-12-26 15:29:06.514434362 +0000
-@@ -0,0 +1,23 @@
-+Description: define struct __ptrace_rseq_configuration even when PTRACE_GET_RSEQ_CONFIGURATION is defined (libniji#50)
++++ b/debian/patches/yohane-libniji-ptrace-rseq-struct.patch	2026-12-26 15:51:00.810106342 +0000
+@@ -0,0 +1,29 @@
++Description: define PTRACE_PEEKSIGINFO_SHARED and struct __ptrace_rseq_configuration (libniji#50)
 +Author: Yohane Linux Maintainers <aqours@koiren.ai>
 +Forwarded: not-needed
 +
 +diff -ruN qa/compel/include/uapi/ptrace.h qb/compel/include/uapi/ptrace.h
-+--- a/compel/include/uapi/ptrace.h	2026-12-26 15:29:06.511434363 +0000
-++++ b/compel/include/uapi/ptrace.h	2026-12-26 15:29:06.512434363 +0000
-+@@ -67,6 +67,7 @@
++--- a/compel/include/uapi/ptrace.h	2026-12-26 15:51:00.807106340 +0000
+++++ b/compel/include/uapi/ptrace.h	2026-12-26 15:51:00.807106340 +0000
++@@ -65,8 +65,13 @@
++ 	uint64_t flags;	     /* Output: filter's flags */
++ } seccomp_metadata_t;
 + 
+++#ifndef PTRACE_PEEKSIGINFO_SHARED
+++#define PTRACE_PEEKSIGINFO_SHARED (1 << 0)
+++#endif
+++
 + #ifndef PTRACE_GET_RSEQ_CONFIGURATION
 + #define PTRACE_GET_RSEQ_CONFIGURATION 0x420f
 ++#endif
 + 
 + struct __ptrace_rseq_configuration {
 + 	uint64_t rseq_abi_pointer;
-+@@ -75,7 +76,6 @@
++@@ -75,7 +80,6 @@
 + 	uint32_t flags;
 + 	uint32_t pad;
 + };

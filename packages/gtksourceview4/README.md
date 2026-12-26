@@ -1,11 +1,10 @@
 Source: gtksourceview4
 Applies-To: 4.8.4-6
 Kind: dependency trim (decision 24)
-Status: 0001 + drop-build-deps active (batch 7, decision 45)
+Status: restored 2026-12-26 (100% unpatched; Glade catalog restored via glade/libgladeui-dev)
 
 # gtksourceview4
 
-GtkSourceView 4 is mousepad's text widget. Yohane builds it without the catalog for the Glade interface
-designer, because Glade needs gjs and SpiderMonkey, which Yohane doesn't build yet: `-Dglade_catalog=false`
-and the dev package no longer installs `usr/share/glade` (0001); `libgladeui-dev` in `drop-build-deps`.
-Restore when Glade is built.
+`glade` (`libgladeui-dev`) is now in Yohane's archive. `gtksourceview4` builds 100% unpatched with its
+Glade catalog restored. `keep-plus1` and `revision: 2` (`+1yohane2`) remain only for upgrade
+ordering above `+1yohane1+0yohane1`.
