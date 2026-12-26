@@ -1,0 +1,17 @@
+Description: depend on specific Boost dev libraries instead of libboost-all-dev
+ Yohane builds boost1.83 without MPI; PowerDNS does not use Boost.MPI.
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2026-11-29 20:22:22.000000000 +0000
++++ b/debian/control	2026-12-26 01:02:27.110973133 +0000
+@@ -14,7 +14,7 @@
+  curl,
+  default-libmysqlclient-dev,
+  flex,
+- libboost-all-dev,
++ libboost-dev, libboost-program-options-dev, libboost-serialization-dev, libboost-test-dev, libboost-context-dev,
+  libcdb-dev,
+  libcurl4-openssl-dev,
+  libgeoip-dev,
