@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -17,17 +17,73 @@
     <h1>Release notes</h1>
     <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <nav class="toc">
+      <a href="#archive-2026-12-26">Archive update &middot; Wayland/Sway Suite, KF6 Tier 3/Konsole/Kate, VLC/OBS/HandBrake/Darktable</a>
       <a href="#archive-2026-12-25b">Archive update &middot; Creative &amp; Media Apps, R Recommended, KF6 Tier 2, 9 Restored Packages</a>
       <a href="#archive-2026-12-25">Archive update &middot; libniji 2026-12-24.2, Virt/HA/Wireshark, Erlang/Elixir/R, Sway</a>
       <a href="#archive-2026-12-24">Archive update &middot; libniji 2026-12-24.1, TeX Live, KF6 Core, Server &amp; Virt</a>
       <a href="#archive-2026-12-23">Archive update &middot; libniji 2026-12-23.1, Samba, WebKit2GTK, OpenJDK 21</a>
-      <a href="#archive-2026-12-22">Archive update &middot; PHP 8.4, Qt 5 &amp; Qt 6, restored packages</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-26" class="release">
+    <h2>Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</h2>
+    <p class="when">26 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Rounds out the Sway/Wayland desktop into a complete daily-driver environment, adds the full
+      KDE Frameworks 6 Tier 3 library stack plus Plasma 6 <code>libplasma</code>, <code>konsole 25.04</code>, and
+      <code>kate 25.04</code>, brings in major video, streaming, and photography applications (VLC 3.0.24, OBS
+      Studio 30.2.3, HandBrake 1.9.2, Darktable 5.0.1) alongside PowerDNS 4.9.20 and Zsh 5.9, and restores full
+      features across 4 more previously trimmed packages (3 of them now 100% unpatched). <code>snowhalation</code>
+      now holds 7,962 binaries across 3,363 sources (+359 binaries / +95 sources). Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Complete Sway/Wayland Desktop:</strong> <code>swaylock</code>, <code>swayidle</code>,
+        <code>grim</code>, <code>slurp</code>, <code>wl-clipboard</code>, <code>mako-notifier</code>,
+        <code>wofi</code>, <code>foot</code> (<code>1.21.0</code>), <code>fuzzel</code> (<code>1.12.0</code>),
+        <code>kanshi</code>, <code>wlr-randr</code>, <code>brightnessctl</code>, <code>wf-recorder</code>, and
+        <code>xdg-desktop-portal-wlr</code> (with <code>fcft</code>, <code>tllist</code>, <code>nanosvg</code>).</li>
+      <li><strong>Video, Streaming &amp; Photography:</strong> <code>vlc</code> (<code>3.0.24-0+deb13u1</code>, with
+        <code>libmatroska</code>, <code>libebml</code>, <code>libdvbpsi</code>, <code>libcddb</code>,
+        <code>libkate</code>, <code>liboggz</code>, <code>libopenmpt-modplug</code>, <code>libspatialaudio</code>,
+        <code>libvncserver</code>, <code>pupnp</code>, <code>sidplay-libs</code>, <code>vcdimager</code>,
+        <code>lirc</code>), <code>obs-studio</code> (<code>30.2.3+dfsg-3</code>, with <code>qt6-imageformats</code>,
+        <code>libmng</code>, <code>websocketpp</code>, <code>qr-code-generator</code>, <code>asio</code>),
+        <code>handbrake</code> (<code>1.9.2+ds1-1</code>), and <code>darktable</code> (<code>5.0.1-2</code>, with
+        <code>colord-gtk</code>, <code>graphicsmagick</code>, <code>osm-gps-map</code>).</li>
+      <li><strong>KF6 Tier 3, Plasma 6 Core &amp; KDE Apps:</strong> All 14 KF6 Tier 3 libraries
+        (<code>kf6-solid</code>, <code>kf6-kwallet</code>, <code>kf6-kio</code>, <code>kf6-kparts</code>,
+        <code>kf6-ktextwidgets</code>, <code>kf6-ktexteditor</code>, <code>kf6-knewstuff</code>,
+        <code>kf6-kcmutils</code>, <code>kf6-kdeclarative</code>, <code>kf6-knotifyconfig</code>,
+        <code>kf6-kpty</code>, <code>kf6-kdesu</code>, <code>kf6-kpackage</code>, <code>kf6-kirigami</code>) plus
+        <code>kf6-attica</code>, <code>kf6-kded</code>, <code>kf6-syndication</code>,
+        <code>kf6-syntax-highlighting</code>, <code>kf6-kuserfeedback</code>, <code>kf6-ksvg</code>,
+        <code>plasma-activities</code>, <code>libplasma</code> (<code>6.3.5-1</code>), <code>qca2</code>,
+        <code>phonon</code>, <code>qt6-charts</code>, <code>qt6-speech</code>, <code>qtkeychain</code>,
+        <code>speech-dispatcher</code>/<code>espeak-ng</code>/<code>espeak</code>, and flagship KDE 6 applications
+        <code>konsole</code> (<code>4:25.04.2-1</code>) and <code>kate</code> (<code>4:25.04.3-2</code>).</li>
+      <li><strong>Server, Shell &amp; 4 Restored Packages:</strong> <code>pdns</code> (<code>4.9.20-0+deb13u1</code>,
+        with <code>yaml-cpp</code>), <code>zsh</code> (<code>5.9-8</code>), unpatched <code>newt</code>
+        (<code>0.52.25-1</code>, Tcl and DocBook restored), unpatched <code>pulseaudio</code>
+        (<code>+1yohane3</code>, LIRC module restored), unpatched <code>upower</code> (<code>+1yohane2</code>,
+        <code>libimobiledevice</code> restored), and <code>gvfs</code> (<code>+1yohane4</code>, Apple AFC backend
+        restored alongside SMB, Blu-ray, Bluetooth, and NFS).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check snowhalation</code>, <code>checkpool fast</code>, 3,363/3,363
+      sources, <code>obs-studio</code> and <code>kate</code> runtime dependencies completely satisfied) and booted a
+      fresh KVM VM upgraded to <code>snowhalation</code>: verified <code>foot 1.21.0</code>, <code>fuzzel 1.12.0</code>,
+      <code>wl-clipboard 2.2.1</code>, <code>brightnessctl</code>, and clean dynamic linking across all 13 installed
+      Wayland/Sway binaries; ran <code>HandBrakeCLI 1.9.2</code>, <code>darktable-cli 5.0.1</code>,
+      <code>vlc 3.0.24</code>, <code>obs 30.2.3</code>, <code>konsole 25.04.2</code>, <code>kate 25.04.3</code>,
+      <code>pdns_server 4.9.20</code>, and <code>zsh 5.9</code>; verified all 4 restored packages (unpatched
+      <code>libnewt0.52</code>, <code>pulseaudio-module-lirc</code>, <code>upowerd</code> linked against
+      <code>libimobiledevice</code>, and <code>gvfsd-afc</code> / <code>gvfs-afc-volume-monitor</code>), with
+      <code>dmesg</code> clean.</p>
+  </section>
+
   <section id="archive-2026-12-25b" class="release">
     <h2>Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</h2>
     <p class="when">25 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -249,55 +305,6 @@
       all passing with zero segfaults or traps in <code>dmesg</code>.</p>
   </section>
 
-  <section id="archive-2026-12-22" class="release">
-    <h2>Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</h2>
-    <p class="when">22 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Adds the foundational PHP 8.4, Qt 5 and Qt 6 stacks (364 new binaries, bringing
-      <code>snowhalation</code> to 6,543 binaries across 2,994 sources), restores full upstream feature sets on 20
-      previously trimmed packages, and includes the <code>sudo</code> security update
-      (<code>1.9.16p2-3+deb13u8</code>). Existing systems pick them up with <code>sudo apt update &amp;&amp; sudo apt
-      full-upgrade</code>.</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>PHP 8.4:</strong> <code>php8.4</code> (<code>8.4.29-1~deb13u1</code>) and <code>php-defaults</code>
-        with all SAPIs (<code>php-cli</code>, <code>php-fpm</code>, <code>php-cgi</code>, <code>php-phpdbg</code>,
-        <code>libphp-embed</code>, <code>libapache2-mod-php</code>) and extensions (MySQL, PostgreSQL, SQLite3, ODBC,
-        Firebird, FreeTDS/Sybase, cURL, GD, Intl, mbstring, XML, Zip, BCMath, DBA, Tidy, SNMP, SOAP, LDAP, GMP,
-        Enchant, OPcache) plus <code>php-dev</code>. <em>Known issue:</em> Apache2 with <code>mod_php8.4</code> hits a
-        <code>dlclose</code>/<code>dlopen</code> bug in <code>libniji</code>'s dynamic loader
-        (<a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>); use <code>php8.4-fpm</code> with
-        <code>mod_proxy_fcgi</code> (<code>a2enmod proxy_fcgi setenvif &amp;&amp; a2enconf php8.4-fpm</code>) in the
-        meantime.</li>
-      <li><strong>Qt 5 &amp; Qt 6 stacks:</strong> Full Qt 5 (<code>qtbase</code>, <code>qtchooser</code>,
-        <code>qtdeclarative</code>, <code>qtsvg</code>, <code>qtx11extras</code>, <code>qttools</code>,
-        <code>qtwayland</code>) and Qt 6 (<code>qt6-base</code>, <code>qt6-shadertools</code>, <code>qt6-svg</code>,
-        <code>qt6-languageserver</code>, <code>qt6-declarative</code>, <code>qt6-tools</code>, <code>qt6-wayland</code>,
-        <code>qt6-5compat</code>), including SQL plugins (SQLite, MySQL, PostgreSQL, ODBC, FreeTDS, Firebird 4.0) and
-        <code>libproxy</code> / LTTng-UST support.</li>
-      <li><strong>20 restored packages:</strong> Rebuilt previously trimmed packages now that PHP, Qt 5/6,
-        <code>libproxy</code>, BlueZ, JACK, FFmpeg and SDL are in the archive — restoring <code>cmake-qt-gui</code>,
-        <code>doxygen-gui</code> (<code>doxywizard</code>), <code>wpagui</code>, <code>qv4l2</code> /
-        <code>qvidcap</code>, <code>gstreamer1.0-qt5</code> / <code>qt6</code>, <code>liblightdm-qt5</code>,
-        <code>libpoppler-qt5</code> / <code>qt6</code> &amp; <code>poppler-glib-demo</code>, <code>libqgpgme</code>
-        (Qt 5 &amp; Qt 6), <code>libde265</code> players, <code>glib-networking</code> (<code>libproxy</code> &amp;
-        <code>glib-pacrunner</code>), <code>libsoup3</code> PHP test deps, <code>alsa-plugins</code> (JACK, FFmpeg,
-        libsamplerate), <code>network-manager</code> (BlueZ DUN), <code>mpg123</code>, <code>libpcap</code>,
-        <code>libtheora</code>, <code>libvisual</code>, <code>libwebp</code>, <code>qrencode</code> and
-        <code>ghostscript</code>.</li>
-      <li><strong>Security update:</strong> <code>sudo 1.9.16p2-3+deb13u8+0yohane1</code> from
-        <code>excalibur-security</code>.</li>
-    </ul>
-    <h3>How we tested it</h3>
-    <p>Verified archive consistency (<code>reprepro check</code>, <code>checkpool fast</code>, 35 unsatisfied
-      whole-release dependencies, down from 36) and booted an Alpha 4.1 VM upgraded to <code>snowhalation</code>:
-      tested PHP 8.4 CLI, extensions, PDO SQLite, <code>php8.4-fpm</code> and Apache2 <code>mod_proxy_fcgi</code>
-      serving live PHP; compiled and ran Qt 5 (<code>qmake</code>, Core/Gui/Sql/Svg) and Qt 6 (<code>cmake</code>,
-      Core/Gui/Sql/Svg/Network <code>QDnsLookup</code>) C++ test programs; and installed and checked the restored
-      binaries and plugins. Two upstream <code>libniji</code> issues found during the work were filed
-      (<a href="https://github.com/duskglow/libniji/issues/45">libniji#45</a> and
-      <a href="https://github.com/duskglow/libniji/issues/46">libniji#46</a>).</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -305,6 +312,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">22 December 2026</td><td><a href="notes/archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
         <tr><td class="date">21 December 2026</td><td><a href="notes/security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
         <tr><td class="date">21 December 2026</td><td><a href="notes/archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
         <tr><td class="date">20 December 2026</td><td><a href="notes/alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
