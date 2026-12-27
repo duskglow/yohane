@@ -38,10 +38,20 @@
 
   <section id="download">
     <h2>1. Download and check it</h2>
-    <p>Everything is in <a href="https://apt.yohanelinux.com/images/alpha4.1/">apt.yohanelinux.com/images/alpha4.1/</a>.
-      The checksum file is signed with the same key that signs the package archive. Earlier images stay in
-      <a href="https://apt.yohanelinux.com/images/">images/</a>. What changed is in the
-      <a href="notes/alpha4.1.html">release notes</a>. Download the ones you want:</p>
+    <p>Download the alpha 4.1 images directly (see the <a href="notes/alpha4.1.html">release notes</a> for what changed):</p>
+    <ul>
+      <li><strong>Server installer ISO</strong> (799&nbsp;MiB):
+        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.iso"><code>yohane-0-alpha4.1-amd64.iso</code></a></li>
+      <li><strong>Desktop installer ISO (Xfce)</strong> (1.5&nbsp;GiB):
+        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64-desktop.iso"><code>yohane-0-alpha4.1-amd64-desktop.iso</code></a></li>
+      <li><strong>Ready-to-boot disk image</strong> (401&nbsp;MiB):
+        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.img.xz"><code>yohane-0-alpha4.1-amd64.img.xz</code></a></li>
+      <li><strong>Checksums &amp; signing key</strong> (signed with the same key as the package archive):
+        <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS"><code>SHA256SUMS</code></a>,
+        <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS.gpg"><code>SHA256SUMS.gpg</code></a>,
+        <a href="https://apt.yohanelinux.com/yohane-archive-keyring.gpg"><code>yohane-archive-keyring.gpg</code></a></li>
+    </ul>
+    <p>Or fetch and verify them from the command line:</p>
 <pre><code>wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.iso
 wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64-desktop.iso
 wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.img.xz
