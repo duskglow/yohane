@@ -1,0 +1,13 @@
+Skip building Sphinx HTML docs when building with the nodoc profile.
+--- a/debian/rules
++++ b/debian/rules
+@@ -11,7 +11,9 @@
+ 	dh $@ --buildsystem=pybuild --with bash-completion
+ 
+ execute_after_dh_auto_build:
++ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+ 	make -C docs/ html PYTHONPATH="..:../src/" SPHINXBUILD="/usr/share/sphinx/scripts/python3/sphinx-build" SPHINXOPTS="-j 4 -D today=\"$(BUILD_DATE)\""
++endif
+ 
+ execute_after_dh_auto_install:
+ 	rm debian/black/usr/bin/blackd
