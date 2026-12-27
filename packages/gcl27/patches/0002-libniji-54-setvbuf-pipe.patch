@@ -1,0 +1,19 @@
+Temporary workaround for https://github.com/duskglow/libniji/issues/54:
+libniji setvbuf(fp, NULL, _IONBF, 0) on a popen/pipe stream after reading returns -1 (EINVAL).
+Drop this patch once libniji#54 is fixed.
+--- a/o/file.d
++++ b/o/file.d
+@@ -374,9 +374,10 @@
+   if (strm->sm.sm_buffer==NULL)
+     return;
+ 
+-  free(strm->sm.sm_buffer);
+-
+-  massert(!setvbuf(strm->sm.sm_fp,strm->sm.sm_buffer=NULL,_IONBF,0));
++  void *buf = strm->sm.sm_buffer;
++  strm->sm.sm_buffer = NULL;
++  (void)setvbuf(strm->sm.sm_fp, NULL, _IONBF, 0);
++  free(buf);
+ 
+ }
+ 
