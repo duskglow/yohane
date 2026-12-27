@@ -1,0 +1,9 @@
+Guard example shebang rewrite when building with the nodoc profile (dh_installexamples is a no-op).
+--- a/debian/rules
++++ b/debian/rules
+@@ -10,4 +10,4 @@
+ 
+ override_dh_installexamples:
+ 	dh_installexamples
+-	sed -i '1s|^#!/usr/bin/env perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/indirect.pl
++	[ ! -f $(TMP)/usr/share/doc/$(PACKAGE)/examples/indirect.pl ] || sed -i '1s|^#!/usr/bin/env perl|#!/usr/bin/perl|' $(TMP)/usr/share/doc/$(PACKAGE)/examples/indirect.pl
