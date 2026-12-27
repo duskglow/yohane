@@ -1,7 +1,7 @@
 Skip building Sphinx HTML docs and rst2man manpages when building with the nodoc profile.
---- a/debian/rules
-+++ b/debian/rules
-@@ -11,10 +11,16 @@
+--- a/debian/rules	2026-12-27 17:36:53.191918171 +0000
++++ b/debian/rules	2026-12-27 17:36:53.194918174 +0000
+@@ -11,11 +11,16 @@
  	dh $@ --buildsystem=pybuild --with bash-completion
  
  execute_after_dh_auto_build:
