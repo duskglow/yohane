@@ -1,0 +1,29 @@
+Description: fix upstream 0xFF00000 mask typo in criu/sk-inet.c caught by inline htonl
+Author: Yohane Linux Maintainers <aqours@koiren.ai>
+Forwarded: not-needed
+
+diff -ruN a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/series	2026-12-26 17:24:05.027124410 +0000
+@@ -0,0 +1 @@
++yohane-sk-inet-mask-typo.patch
+diff -ruN a/debian/patches/yohane-sk-inet-mask-typo.patch b/debian/patches/yohane-sk-inet-mask-typo.patch
+--- a/debian/patches/yohane-sk-inet-mask-typo.patch	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/yohane-sk-inet-mask-typo.patch	2026-12-26 17:24:05.027124410 +0000
+@@ -0,0 +1,16 @@
++Description: fix upstream 0xFF00000 mask typo in criu/sk-inet.c caught by inline htonl
++Author: Yohane Linux Maintainers <aqours@koiren.ai>
++Forwarded: not-needed
++
++diff -ruN qa/criu/sk-inet.c qb/criu/sk-inet.c
++--- a/criu/sk-inet.c	2026-12-26 17:24:05.024124408 +0000
+++++ b/criu/sk-inet.c	2026-12-26 17:24:05.025124409 +0000
++@@ -435,7 +435,7 @@
++ #define IPV6_ADDR_SCOPE_LINKLOCAL 0x02
++ static bool needs_scope_id(uint32_t *src_addr)
++ {
++-	if ((src_addr[0] & htonl(0xFF00000)) == htonl(0xFF000000)) {
+++	if ((src_addr[0] & htonl(0xFF000000)) == htonl(0xFF000000)) {
++ 		if (src_addr[1] & (IPV6_ADDR_SCOPE_LINKLOCAL | IPV6_ADDR_SCOPE_NODELOCAL))
++ 			return true;
++ 	}
