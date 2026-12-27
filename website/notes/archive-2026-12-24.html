@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</title>
+<meta name="description" content="Archived Yohane Linux release notes: Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-24" class="release">
+    <h2>Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</h2>
+    <p class="when">24 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Brings <code>libniji 2026-12-24.1</code> (<code>libc6 2.39+niji20261224.1-1+0yohane1</code>),
+      the <code>sudo</code> security update (<code>1.9.16p2-3+deb13u9</code>), the TeX Live, KDE Frameworks 6 Core,
+      and Server &amp; Virtualization stacks (<code>snowhalation</code> now holds 6,889 binaries across 3,068 sources),
+      and restores full upstream features on 10 previously trimmed packages. Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> and reboot to pick up the new C library.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong><code>libniji 2026-12-24.1</code> &amp; <code>sudo</code> security update:</strong> Rebuilt
+        <code>niji</code> (<code>2.39+niji20261224.1-1</code>: startup heap-churn optimization, unbounded dynamic-loader
+        kept records, truncation-safe <code>.mo</code>/<code>.cat</code>/preload/locale reads) and
+        <code>sudo</code> (<code>1.9.16p2-3+deb13u9</code>).</li>
+      <li><strong>TeX Live:</strong> Unpatched <code>texlive-bin</code> (<code>2024.20240313.70630+ds-6</code>) with
+        prerequisites (<code>cproto</code>, <code>mpfi</code>, <code>potrace</code>, <code>teckit</code>,
+        <code>zziplib</code>, <code>t1utils</code>, <code>sombok</code>, <code>libunicode-linebreak-perl</code>) and
+        the <code>texlive-base</code> / <code>texlive-extra</code> LaTeX, LuaTeX, XeTeX, and font suites.</li>
+      <li><strong>KDE Frameworks 6 Core:</strong> <code>kf6-extra-cmake-modules</code> (<code>6.13.0-1</code>),
+        <code>plasma-wayland-protocols</code> (<code>1.17.0-1</code>), <code>kf6-kcoreaddons</code>,
+        <code>kf6-kconfig</code>, <code>kf6-kguiaddons</code>, <code>kf6-kwindowsystem</code>, and
+        <code>kf6-ki18n</code>.</li>
+      <li><strong>Server &amp; Virtualization Infra:</strong> <code>libvirt</code> (<code>11.3.0-3+deb13u3</code>
+        with QEMU/KVM, LXC, VirtualBox, networking/nwfilter, local/LVM/iSCSI/multipath/SCSI/ZFS storage,
+        <code>sanlock</code>, <code>numad</code>, and <code>augeas</code>; Ceph/GlusterFS/Xen/Wireshark/libiscsi
+        drivers trimmed), <code>lxc</code> (<code>1:6.0.4-4+deb13u4</code>, with temporary
+        <a href="https://github.com/duskglow/libniji/issues/47">libniji#47</a> workaround), unpatched
+        <code>dovecot</code> (<code>1:2.4.1+dfsg1-6+deb13u7</code> with <code>libexttextcat</code> and
+        <code>snowball</code>), <code>ansible</code> (<code>12.0.0+dfsg-0+deb13u1</code> +
+        <code>ansible-core 2.19.11</code>), unpatched <code>mosquitto</code> (<code>2.0.21-1</code> with
+        <code>libwebsockets</code> and <code>dlt-daemon</code>), and unpatched <code>frr</code>
+        (<code>10.3-3+deb13u1</code> with <code>librtr</code> and <code>libyang</code>).</li>
+      <li><strong>10 restored packages:</strong> Full <code>pinentry</code> (both <code>pinentry-qt</code> and
+        <code>pinentry-fltk</code> restored!), <code>atril</code> (DVI, SyncTeX, and WebKit2GTK EPUB restored; only
+        MATE Caja remains trimmed), <code>ffmpeg</code> (<code>libsmbclient</code> SMB protocol in
+        <code>libavformat-extra61</code> and <code>libflite</code> filter restored), unpatched
+        <code>libtomcrypt</code>, <code>flite</code>, <code>hyphen</code> (with <code>hyphen-en-us</code>),
+        <code>cvs</code>, <code>libdbi</code>, <code>libdc1394</code>, and <code>boost1.83</code> (TeX Live restored;
+        only MPI remains trimmed).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check</code>, <code>checkpool fast</code>, 3,068/3,068 sources, zero
+      new unsatisfied runtime dependencies) and booted Alpha 4.1 VMs upgraded to <code>snowhalation</code>: verified
+      <code>libc6 2.39+niji20261224.1-1+0yohane1</code> and <code>sudo 1.9.16p2-3+deb13u9</code>; confirmed
+      <code>apache2</code> + <code>libapache2-mod-php8.4</code> still restarts and serves PHP cleanly; compiled a LaTeX
+      document to PDF with <code>pdflatex</code>; checked <code>pinentry-qt</code>, <code>pinentry-fltk</code>, and all
+      five KF6 runtime libraries; ran <code>lxc-ls</code>, <code>dovecot</code>/<code>doveconf</code>, live local
+      <code>ansible -m ping</code>, <code>mosquitto</code>, <code>frr</code> (<code>zebra</code>/<code>vtysh</code>),
+      <code>libvirtd</code>/<code>virsh</code>, <code>cvs</code>, <code>flite</code>, <code>hyphen-en-us</code>, and
+      <code>ffmpeg</code> <code>flite</code> filter — all passing with zero segfaults or traps in
+      <code>dmesg</code>.</p>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">27 December 2026</td><td><a href="../notes.html#archive-2026-12-27">Archive update: Complete Cinnamon 6.4 Desktop, Emacs/Neovim &amp; Daily-Driver Apps, Tiling WMs, Ops/Security Tools, and KiCad/Maxima/Pandas</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="../notes.html#archive-2026-12-26b">Archive update: libniji 2026-12-26.1, Flatpak &amp; XDG Portals, Podman/Suricata/Kea, Complete MATE 1.26 &amp; LXQt 2.1 Desktops</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="../notes.html#archive-2026-12-26">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="../notes.html#archive-2026-12-25b">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="../notes.html#archive-2026-12-25">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="#archive-2026-12-24">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="archive-2026-12-23.html">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
