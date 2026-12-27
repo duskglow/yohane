@@ -1,7 +1,7 @@
-Skip building Sphinx HTML docs when building with the nodoc profile.
+Skip building Sphinx HTML docs and rst2man manpages when building with the nodoc profile.
 --- a/debian/rules
 +++ b/debian/rules
-@@ -11,7 +11,9 @@
+@@ -11,10 +11,16 @@
  	dh $@ --buildsystem=pybuild --with bash-completion
  
  execute_after_dh_auto_build:
@@ -11,3 +11,11 @@ Skip building Sphinx HTML docs when building with the nodoc profile.
  
  execute_after_dh_auto_install:
  	rm debian/black/usr/bin/blackd
+ 
+-execute_before_dh_installman:
++override_dh_installman:
++ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+ 	rst2man debian/manpage.rst > debian/black.1
+ 	rst2man debian/manpage2.rst > debian/black-primer.1
++	dh_installman
++endif
