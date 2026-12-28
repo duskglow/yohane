@@ -1,0 +1,12 @@
+Guard chmod on icewm-common example file during binary-arch/nodoc builds.
+--- a/debian/rules	2026-12-28 14:43:12.581284389 +0000
++++ b/debian/rules	2026-12-28 14:43:12.586284394 +0000
+@@ -121,7 +121,7 @@
+ 
+ override_dh_fixperms:
+ 	dh_fixperms
+-	chmod a+rx,u+w "$(ICEWM_COMMON)/usr/share/doc/icewm-common/examples/startup"
++	test ! -e "$(ICEWM_COMMON)/usr/share/doc/icewm-common/examples/startup" || chmod a+rx,u+w "$(ICEWM_COMMON)/usr/share/doc/icewm-common/examples/startup"
+ 
+ override_dh_compress:
+ 	dh_compress

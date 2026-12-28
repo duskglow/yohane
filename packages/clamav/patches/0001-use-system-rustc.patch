@@ -1,0 +1,23 @@
+Build clamav against system rustc/cargo instead of rustc-web/cargo-web.
+--- a/debian/control	2026-12-28 14:43:12.616284423 +0000
++++ b/debian/control	2026-12-28 14:43:12.688284493 +0000
+@@ -9,7 +9,7 @@
+            Andreas Cadhalpun <Andreas.Cadhalpun@googlemail.com>
+ Build-Depends: dpkg-dev (>= 1.22.5), automake, dh-sequence-installsysusers,
+                bindgen,
+-               cargo-web,
++               cargo,
+                check,
+                cmake,
+                debhelper-compat (= 12),
+@@ -32,9 +32,7 @@
+                pkg-config,
+                po-debconf,
+                python3-pytest,
+-               rust-web-gdb,
+-               rustfmt-web,
+-	       rustc-web,
++	       rustc,
+                systemd [linux-any],
+                zlib1g-dev
+ Standards-Version: 4.7.0
