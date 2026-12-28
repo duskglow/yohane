@@ -1,0 +1,8 @@
+Temporary workaround for https://github.com/duskglow/libniji/issues/56: define _GNU_SOURCE so FNM_CASEFOLD is visible under -std=c11 -pthread.
+--- a/src/common/match.c	2026-12-28 15:51:23.796592840 +0000
++++ b/src/common/match.c	2026-12-28 15:51:23.808592844 +0000
+@@ -1,3 +1,4 @@
++#define _GNU_SOURCE
+ // SPDX-License-Identifier: GPL-2.0-only
+ 
+ #include <fnmatch.h>

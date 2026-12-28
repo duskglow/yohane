@@ -1,0 +1,12 @@
+Temporary workaround: skip GB2312 catalog in zh_CN (keeping UTF-8, BIG5, GB18030, GBK and all other locales).
+--- a/nls/zh_CN/Makefile.in	2026-12-28 15:51:23.856592860 +0000
++++ b/nls/zh_CN/Makefile.in	2026-12-28 15:51:23.887592870 +0000
+@@ -256,7 +256,7 @@
+ top_srcdir = @top_srcdir@
+ THE_LANG = zh_CN
+ SRC_CODESET = UTF-8
+-DEST_CODESETS = UTF-8 GB2312 BIG5 GB18030 GBK
++DEST_CODESETS = UTF-8 BIG5 GB18030 GBK
+ NLSTEST = @NLS@
+ MFILES = Translation.m
+ GENERATED_MFILES = $(patsubst %,generated-%.m,$(DEST_CODESETS))
