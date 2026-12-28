@@ -1,12 +1,24 @@
-Enable glib v2_68 feature matching regenerated rust-glib 0.20.9 against GLib 2.84.
---- a/Cargo.toml	2026-12-28 18:29:18.541579371 +0000
-+++ b/Cargo.toml	2026-12-28 18:29:19.126579805 +0000
+Enable glib v2_68 feature in workspace and libglycin Cargo.toml.
+diff -ru a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml	2026-12-28 18:39:14.792021008 +0000
++++ b/Cargo.toml	2026-12-28 18:39:14.818021028 +0000
 @@ -53,7 +53,7 @@
  futures-util = "0.3.30"
  gdk = { package = "gdk4", version = "0.9.5", features = ["v4_16"] }
  gio = { version = "0.20.0" }
 -glib = { version = "0.20.0" }
-+glib = { version = "0.20.0" , features = ["v2_68"] }
++glib = { version = "0.20.0", features = ["v2_68"] }
  glycin = { version = "2.1.1", default-features = false }
  glycin-utils = { version = "3.0.1", default-features = false }
  gufo = { version = "0.2.3", features = ["all-image-formats"] }
+diff -ru a/libglycin/Cargo.toml b/libglycin/Cargo.toml
+--- a/libglycin/Cargo.toml	2026-12-28 18:39:14.797021012 +0000
++++ b/libglycin/Cargo.toml	2026-12-28 18:39:14.819021029 +0000
+@@ -10,6 +10,7 @@
+ rust-version.workspace = true
+ 
+ [dependencies]
++glib.workspace = true
+ async-io.workspace = true
+ futures-task.workspace = true
+ gio.workspace = true
