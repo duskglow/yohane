@@ -1,0 +1,11 @@
+Temporary workaround for https://github.com/duskglow/libniji/issues/57: declare extern ElfW(Dyn) _DYNAMIC[] after <link.h>.
+--- a/src/main.c	2026-12-28 18:29:17.850578859 +0000
++++ b/src/main.c	2026-12-28 18:29:17.950578933 +0000
+@@ -19,6 +19,7 @@
+ #include <meta/prefs.h>
+ #include <atk-bridge.h>
+ #include <link.h>
++extern ElfW(Dyn) _DYNAMIC[];
+ 
+ #ifdef HAVE_EXE_INTROSPECTION
+ #include <dlfcn.h>
