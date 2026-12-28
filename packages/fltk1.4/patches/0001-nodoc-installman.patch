@@ -1,0 +1,15 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -111,8 +111,10 @@
+ 
+ override_dh_installman-arch:
+ 	dh_installman
+-	ln -snfv fltk-config.1 \
+-	    debian/libfltk1.4-dev/usr/share/man/man1/$(FLTK_CONFIG).1
++	if [ -d debian/libfltk1.4-dev/usr/share/man/man1 ]; then \
++	    ln -snfv fltk-config.1 \
++	        debian/libfltk1.4-dev/usr/share/man/man1/$(FLTK_CONFIG).1; \
++	fi
+ 
+ override_dh_missing-arch:
+ 	cd debian/tmp  &&  for x in usr/share/man/*/*; do \

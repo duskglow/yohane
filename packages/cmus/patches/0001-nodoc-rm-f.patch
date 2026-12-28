@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -48,8 +48,8 @@
+ override_dh_installdocs:
+ 	dh_installdocs
+ 	# do not install zsh and bash completion twice
+-	rm debian/cmus/usr/share/doc/cmus/contrib/_cmus \
++	rm -f debian/cmus/usr/share/doc/cmus/contrib/_cmus \
+ 		debian/cmus/usr/share/doc/cmus/contrib/cmus.bash-completion
+ 
+ override_dh_shlibdeps:
