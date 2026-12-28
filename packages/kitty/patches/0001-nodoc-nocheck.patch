@@ -1,6 +1,6 @@
-Guard sphinxdoc/docs under nodoc (keep man dir for dh_install) and test suite under nocheck.
---- a/debian/rules	2026-12-28 18:12:13.557820176 +0000
-+++ b/debian/rules	2026-12-28 18:12:13.578820191 +0000
+Guard sphinxdoc/docs/support.html under nodoc and test suite under nocheck.
+--- a/debian/rules	2026-12-28 19:40:29.290734431 +0000
++++ b/debian/rules	2026-12-28 19:40:29.312734444 +0000
 @@ -29,7 +29,11 @@
  export DH_GOLANG_INSTALL_ALL := 1
  
@@ -61,3 +61,12 @@ Guard sphinxdoc/docs under nodoc (keep man dir for dh_install) and test suite un
  	# Replace shebangs in Python files
  	sed -i -e "s%#\!/usr/bin/env python$$%#\!/usr/bin/env python3%g" `find $(CURDIR)/debian/tmp/usr/lib/kitty -type f -name "*.py"`
  
+@@ -83,7 +95,7 @@
+ override_dh_installdocs:
+ 	dh_installdocs
+ 	# Remove PayPal's tracking pixel
+-	[ ! -d debian/kitty-doc ] || sed -i '/pixel\.gif/d' debian/kitty-doc/usr/share/doc/kitty/html/support.html
++	[ ! -f debian/kitty-doc/usr/share/doc/kitty/html/support.html ] || sed -i '/pixel\.gif/d' debian/kitty-doc/usr/share/doc/kitty/html/support.html
+ 
+ override_dh_python3:
+ 	dh_python3 --no-ext-rename
