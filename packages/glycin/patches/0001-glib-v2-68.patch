@@ -1,7 +1,7 @@
-Enable glib v2_68 feature in workspace and libglycin Cargo.toml.
+Enable glib v2_68 feature in workspace and libglycin* crates.
 diff -ru a/Cargo.toml b/Cargo.toml
---- a/Cargo.toml	2026-12-28 18:39:14.792021008 +0000
-+++ b/Cargo.toml	2026-12-28 18:39:14.818021028 +0000
+--- a/Cargo.toml	2025-04-11 12:02:14.652529700 +0000
++++ b/Cargo.toml	2026-12-28 18:53:52.368279308 +0000
 @@ -53,7 +53,7 @@
  futures-util = "0.3.30"
  gdk = { package = "gdk4", version = "0.9.5", features = ["v4_16"] }
@@ -12,8 +12,8 @@ diff -ru a/Cargo.toml b/Cargo.toml
  glycin-utils = { version = "3.0.1", default-features = false }
  gufo = { version = "0.2.3", features = ["all-image-formats"] }
 diff -ru a/libglycin/Cargo.toml b/libglycin/Cargo.toml
---- a/libglycin/Cargo.toml	2026-12-28 18:39:14.797021012 +0000
-+++ b/libglycin/Cargo.toml	2026-12-28 18:39:14.819021029 +0000
+--- a/libglycin/Cargo.toml	2025-04-11 11:45:43.000000000 +0000
++++ b/libglycin/Cargo.toml	2026-12-28 18:53:52.373279309 +0000
 @@ -10,6 +10,7 @@
  rust-version.workspace = true
  
@@ -22,3 +22,14 @@ diff -ru a/libglycin/Cargo.toml b/libglycin/Cargo.toml
  async-io.workspace = true
  futures-task.workspace = true
  gio.workspace = true
+diff -ru a/libglycin/libglycin-gtk4/Cargo.toml b/libglycin/libglycin-gtk4/Cargo.toml
+--- a/libglycin/libglycin-gtk4/Cargo.toml	2025-04-11 11:45:43.000000000 +0000
++++ b/libglycin/libglycin-gtk4/Cargo.toml	2026-12-28 18:53:52.373279309 +0000
+@@ -10,6 +10,7 @@
+ rust-version.workspace = true
+ 
+ [dependencies]
++glib.workspace = true
+ gdk.workspace = true
+ glycin = { workspace = true, features = ["async-io", "gobject", "gdk4"] }
+ 
