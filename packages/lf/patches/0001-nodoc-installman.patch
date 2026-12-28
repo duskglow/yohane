@@ -1,0 +1,10 @@
+Guard manpage sed loop when nodoc installs no manpages.
+--- a/debian/rules	2026-12-28 15:46:32.151498586 +0000
++++ b/debian/rules	2026-12-28 15:46:32.172498593 +0000
+@@ -33,5 +33,5 @@
+ 	dh_installman
+ 	# Patch unknown C font in manpages
+ 	for MANPAGE in $(CURDIR)/debian/lf/usr/share/man/man*/*; do \
+-		sed -i 's/\\f\[C\]/\\f[CR]/g' $$MANPAGE; \
++		[ -f "$$MANPAGE" ] && sed -i 's/\\f\[C\]/\\f[CR]/g' "$$MANPAGE" || true; \
+ 	done

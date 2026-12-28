@@ -1,0 +1,10 @@
+Guard mv of README under nodoc build profile.
+--- a/debian/rules	2026-12-28 15:46:32.086498565 +0000
++++ b/debian/rules	2026-12-28 15:46:32.090498566 +0000
+@@ -12,5 +12,5 @@
+ 
+ override_dh_installdocs:
+ 	dh_installdocs
+-	mv $(CURDIR)/debian/sleuthkit/usr/share/doc/sleuthkit/README \
++	test ! -e $(CURDIR)/debian/sleuthkit/usr/share/doc/sleuthkit/README || mv $(CURDIR)/debian/sleuthkit/usr/share/doc/sleuthkit/README \
+            $(CURDIR)/debian/sleuthkit/usr/share/doc/sleuthkit/README.fiwalk
