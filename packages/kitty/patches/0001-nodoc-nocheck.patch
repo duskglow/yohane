@@ -1,6 +1,6 @@
-Guard sphinxdoc/docs under nodoc and test suite under nocheck.
---- a/debian/rules	2026-12-28 17:28:59.819149625 +0000
-+++ b/debian/rules	2026-12-28 17:28:59.840149638 +0000
+Guard sphinxdoc/docs under nodoc (keep man dir for dh_install) and test suite under nocheck.
+--- a/debian/rules	2026-12-28 18:12:13.557820176 +0000
++++ b/debian/rules	2026-12-28 18:12:13.578820191 +0000
 @@ -29,7 +29,11 @@
  export DH_GOLANG_INSTALL_ALL := 1
  
@@ -39,7 +39,7 @@ Guard sphinxdoc/docs under nodoc and test suite under nocheck.
  	mkdir -p "$(HOME)"
  	mkdir -p "$(KITTY_RUNTIME_DIRECTORY)"
  	# Run python tests
-@@ -61,10 +70,12 @@
+@@ -61,6 +70,7 @@
  	# Run Golang tests
  	KITTY_PATH_TO_KITTY_EXE="$(CURDIR)/kitty/launcher/kitty" dh_auto_test -O--buildsystem=golang -O--builddirectory=_build -- -tags testing
  	rm -f $(CURDIR)/kitty/launcher/kitten
@@ -47,12 +47,13 @@ Guard sphinxdoc/docs under nodoc and test suite under nocheck.
  
  override_dh_auto_install:
  	mkdir -p $(CURDIR)/debian/tmp/usr
- 	cp -a linux-package/* $(CURDIR)/debian/tmp/usr/
-+ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+@@ -68,11 +78,13 @@
  	# Man pages
  	mkdir -p $(CURDIR)/debian/tmp/usr/share/man/man1
  	mkdir -p $(CURDIR)/debian/tmp/usr/share/man/man5
-@@ -73,6 +84,7 @@
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	cp $(CURDIR)/docs/_build/man/*.1 $(CURDIR)/debian/tmp/usr/share/man/man1
+ 	cp $(CURDIR)/docs/_build/man/*.5 $(CURDIR)/debian/tmp/usr/share/man/man5
  	# HTML docs
  	mkdir -p $(CURDIR)/debian/tmp/usr/share/doc/kitty
  	cp -r $(CURDIR)/docs/_build/html $(CURDIR)/debian/tmp/usr/share/doc/kitty/html
