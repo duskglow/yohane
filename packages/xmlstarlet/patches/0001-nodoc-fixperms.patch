@@ -1,0 +1,12 @@
+Guard chmod on examples under nodoc build profile.
+--- a/debian/rules	2026-12-28 17:28:59.602149487 +0000
++++ b/debian/rules	2026-12-28 17:28:59.605149489 +0000
+@@ -17,7 +17,7 @@
+ 
+ override_dh_fixperms:
+ 	dh_fixperms
+-	chmod 644 $(CURDIR)/debian/xmlstarlet/usr/share/doc/xmlstarlet/examples/xml/xmlstarlet*.xml
++	test ! -d $(CURDIR)/debian/xmlstarlet/usr/share/doc/xmlstarlet/examples/xml || chmod 644 $(CURDIR)/debian/xmlstarlet/usr/share/doc/xmlstarlet/examples/xml/xmlstarlet*.xml
+ 
+ override_dh_installchangelogs:
+ 	dh_installchangelogs -XChangeLog

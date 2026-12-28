@@ -1,6 +1,6 @@
-Skip sphinxdoc debhelper addon under nodoc build profile.
---- a/debian/rules	2026-12-28 15:46:32.107498572 +0000
-+++ b/debian/rules	2026-12-28 15:46:32.131498580 +0000
+Skip sphinxdoc addon and sphinx build under nodoc profile.
+--- a/debian/rules	2026-12-28 17:28:59.622149499 +0000
++++ b/debian/rules	2026-12-28 17:28:59.641149512 +0000
 @@ -12,7 +12,11 @@
  CMAKE_CXXFLAGS = ${CXXFLAGS} ${CPPFLAGS}
  
@@ -13,3 +13,14 @@ Skip sphinxdoc debhelper addon under nodoc build profile.
  
  override_dh_auto_test:
  	for PY3VER in $(shell py3versions -sv); do \
+@@ -25,8 +29,10 @@
+ 	touch .separate_namespace
+ 
+ execute_after_dh_auto_build:
++ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+ 	PYTHONPATH=. python3 -m sphinx -N -bhtml Doc/ build/html # HTML generator
+ 	PYTHONPATH=. python3 -m sphinx -N -bman Doc/ build/man # Manpage generator
++endif
+ 
+ # Do this until it becomes clearer where documentation should live post Python 2
+ override_dh_installdocs:

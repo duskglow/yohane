@@ -1,0 +1,62 @@
+Guard sphinxdoc/docs under nodoc and test suite under nocheck.
+--- a/debian/rules	2026-12-28 17:28:59.819149625 +0000
++++ b/debian/rules	2026-12-28 17:28:59.840149638 +0000
+@@ -29,7 +29,11 @@
+ export DH_GOLANG_INSTALL_ALL := 1
+ 
+ %:
++ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+ 	dh $@ --with python3 --with sphinxdoc
++else
++	dh $@ --with python3
++endif
+ 
+ override_dh_auto_clean:
+ 	python3 setup.py $(V) clean
+@@ -37,7 +41,11 @@
+ 
+ override_dh_auto_configure:
+ 	cp -r $(CURDIR)/debian/external/fonts $(CURDIR)/
++ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+ 	dh_auto_configure -O--with=python3 -O--with=sphinxdoc
++else
++	dh_auto_configure -O--with=python3
++endif
+ 	dh_auto_configure -O--buildsystem=golang -O--builddirectory=_build
+ 
+ override_dh_auto_build:
+@@ -48,11 +56,12 @@
+ 		$(CURDIR)/linux-package/bin/kitty +launch gen/go_code.py
+ 	GOPATH="$(GOPATH)" go build -trimpath -v -ldflags '-s -w' -o $(CURDIR)/linux-package/bin/kitten kitty/tools/cmd
+ 	ln -s $(CURDIR)/linux-package/bin/kitten $(CURDIR)/kitty/launcher/kitten
+-ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	$(MAKE) docs
+ endif
+ 
+ override_dh_auto_test:
++ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	mkdir -p "$(HOME)"
+ 	mkdir -p "$(KITTY_RUNTIME_DIRECTORY)"
+ 	# Run python tests
+@@ -61,10 +70,12 @@
+ 	# Run Golang tests
+ 	KITTY_PATH_TO_KITTY_EXE="$(CURDIR)/kitty/launcher/kitty" dh_auto_test -O--buildsystem=golang -O--builddirectory=_build -- -tags testing
+ 	rm -f $(CURDIR)/kitty/launcher/kitten
++endif
+ 
+ override_dh_auto_install:
+ 	mkdir -p $(CURDIR)/debian/tmp/usr
+ 	cp -a linux-package/* $(CURDIR)/debian/tmp/usr/
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_PROFILES)))
+ 	# Man pages
+ 	mkdir -p $(CURDIR)/debian/tmp/usr/share/man/man1
+ 	mkdir -p $(CURDIR)/debian/tmp/usr/share/man/man5
+@@ -73,6 +84,7 @@
+ 	# HTML docs
+ 	mkdir -p $(CURDIR)/debian/tmp/usr/share/doc/kitty
+ 	cp -r $(CURDIR)/docs/_build/html $(CURDIR)/debian/tmp/usr/share/doc/kitty/html
++endif
+ 	# Replace shebangs in Python files
+ 	sed -i -e "s%#\!/usr/bin/env python$$%#\!/usr/bin/env python3%g" `find $(CURDIR)/debian/tmp/usr/lib/kitty -type f -name "*.py"`
+ 
