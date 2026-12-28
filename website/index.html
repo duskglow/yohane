@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohane Linux</title>
-<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Alpha 4.1, with Firefox, a desktop installer and bare-metal hardware firmware, is out.">
+<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Over 11,600 binary packages, seven desktop environments, LibreOffice, Firefox and bare-metal firmware.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,8 +19,8 @@
         <strong>libniji</strong>, a new C library written from scratch.</p>
       <div class="soon">
         <strong>Alpha 4.1 is out, with Firefox, Debian's Xfce desktop and bare-metal hardware firmware.</strong> Boot the desktop or server installer ISO, or use the
-        ready-made disk image, and follow the <a href="install.html">installation guide</a>. Its package archive
-        is live at <code>apt.yohanelinux.com</code>.
+        ready-made disk image, and follow the <a href="install.html">installation guide</a>. Its live package archive
+        at <code>apt.yohanelinux.com</code> now carries <strong>11,655 binary packages</strong> across <strong>5,047 source packages</strong>, including seven desktop environments.
       </div>
       <div class="links">
         <a class="button primary" href="install.html">Install alpha 4.1</a>
@@ -47,8 +47,9 @@
     <div class="grid">
       <div class="card">
         <h3>Built from source</h3>
-        <p>About 450 source packages, more than 1,800 binary packages, all compiled on libniji. Nothing in the system
-          links the GNU C library.</p>
+        <p>5,047 source packages and 11,655 binary packages &mdash; 24.2% of compiled Devuan Excalibur
+          <code>amd64</code> binaries and 36.4% of its shared libraries &mdash; with 96.9% of compiled sources built
+          unpatched on libniji. Nothing in the system links the GNU C library.</p>
       </div>
       <div class="card">
         <h3>Builds itself</h3>
@@ -69,8 +70,8 @@
       whole system built on it. Yohane is that test: if a distribution can boot, network, log people in, install
       software and rebuild itself with libniji underneath, libniji works. Every bug the distribution turns up is a
       bug libniji gets to fix.</p>
-    <p class="lead">It's also meant to be used. The alpha is a small server system you can boot in a virtual machine,
-      poke at and break, and we'd like to hear about it when you do.</p>
+    <p class="lead">It's also meant to be used. The alpha includes both server and desktop installers you can boot in
+      a virtual machine or on bare metal, poke at and break, and we'd like to hear about it when you do.</p>
   </section>
 
   <section id="why-libniji">
@@ -100,12 +101,12 @@
       </div>
       <div class="card">
         <h3>Built for speed, too</h3>
-        <p>libniji is designed for performance, not just correctness. On its own microbenchmarks, the median
-          library call outside the math library runs in 0.86 of glibc 2.39's instructions, and some calls, such as
-          <code>snprintf</code> of a large <code>%f</code>, take under a fifth. Others are still slower, and the math
-          library is well behind. Parity or better everywhere is the goal, not yet reached.
+        <p>libniji is designed for performance, not just correctness. On its Zen 1 microbenchmarks, the median
+          library call outside the math library runs in 0.84 of glibc 2.39's instructions with zero instruction-count
+          regressions, and quad-precision <code>_Float128</code> math functions run 4&times; to 13.5&times; faster
+          than glibc 2.39. Parity or better everywhere is the goal, and closing fast.
           (<a href="https://github.com/duskglow/libniji/blob/main/docs/benchmarks.md">Method and full results</a>;
-          single calls, not whole programs, measured in November 2026.)</p>
+          single calls, not whole programs, measured in December 2026.)</p>
       </div>
     </div>
     <p class="lead" style="margin-top:1em">A library like that has to prove itself on real software, and that's
@@ -138,6 +139,16 @@
       <li class="done">Alpha 4.1 on 20 December: <code>non-free-firmware</code> component and bare-metal
         hardware firmware/microcode baked into the installer ISOs, kernel 6.12.122, security updates, and
         desktop fixes.</li>
+      <li class="done">Built-from-source archive at <strong>11,655 binary packages</strong> across
+        <strong>5,047 source packages</strong> (100% of <code>required</code>, 96.6% of <code>important</code>,
+        and 91.9% of <code>standard</code> Excalibur packages; 24.2% of all compiled <code>amd64</code> binaries
+        and 36.4% of <code>libs</code>), with <strong>96.9%</strong> of compiled sources building unpatched.</li>
+      <li class="done">Seven desktop environments in the archive: Xfce, Sway, MATE 1.26, LXQt 2.1, Cinnamon 6.4,
+        KDE Plasma 6.3 and GNOME 48, alongside Firefox ESR, LibreOffice 26.8, GIMP, Inkscape, Blender, Audacity,
+        VLC and OBS Studio.</li>
+      <li class="done">Full language and developer ecosystems built on libniji: GCC, LLVM/Clang, Rust 1.95, Go,
+        self-hosted GHC 9.6 (with Cabal and Pandoc), Python, Perl, PHP, Ruby, OpenJDK, Node.js, Qt 5/6, GTK 3/4,
+        Docker/Podman and QEMU/KVM.</li>
       <li class="done">libniji built by Yohane from its own source package and shipped with that source, so the
         whole system can be rebuilt from the archive's own sources. The Rust 1.95 compiler it needs was bootstrapped
         from source too.</li>
@@ -186,8 +197,9 @@
       <p>This is a first public release, made to show that the idea works and to find what doesn't. Please don't use
         it for anything that matters yet. In particular:</p>
       <ul>
-        <li>It's a server system: no desktop yet, though printing works since the 12 December update. The archive
-          has about 2,400 source packages.</li>
+        <li>The archive now holds 5,047 source packages and 11,655 binary packages &mdash; including seven desktop
+          environments, office, media, developer and server stacks &mdash; roughly a quarter of all compiled Devuan
+          Excalibur <code>amd64</code> binaries, though most of the full Debian/Devuan catalog is not built yet.</li>
         <li>The installer is small: it takes a whole disk, with no partitioning, encryption or RAID yet.</li>
         <li>UEFI only, and Secure Boot must be turned off.</li>
         <li>Rust is version 1.95, newer than Devuan's 1.85, because libniji needs it. Its WebAssembly target
