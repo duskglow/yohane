@@ -1,9 +1,57 @@
-Temporary workaround for libniji#55: gencat rejects whitespace-only lines with exit 1. Keeps full NLS enabled (verifying #52).
---- a/nls/nb_NO/Translation.m	2026-12-28 14:43:12.749284553 +0000
-+++ b/nls/nb_NO/Translation.m	2026-12-28 14:43:12.778284581 +0000
+Temporary workaround for https://github.com/duskglow/libniji/issues/55:
+libniji gencat rejects whitespace-only lines with exit 1. Strip the two
+whitespace-only lines in nb_NO and pl_PL while keeping full NLS enabled.
+diff -ru a/nls/nb_NO/Translation.m b/nls/nb_NO/Translation.m
+--- a/nls/nb_NO/Translation.m	2026-12-28 15:25:06.055732660 +0000
++++ b/nls/nb_NO/Translation.m	2026-12-28 15:25:06.086732690 +0000
 @@ -263,4 +263,4 @@
  
  
  
 - 	  	 
 +
+diff -ru a/nls/nb_NO/generated-UTF-8.m b/nls/nb_NO/generated-UTF-8.m
+--- a/nls/nb_NO/generated-UTF-8.m	2026-12-28 15:25:06.135732738 +0000
++++ b/nls/nb_NO/generated-UTF-8.m	2026-12-28 15:25:06.161732763 +0000
+@@ -263,4 +263,4 @@
+ 
+ 
+ 
+- 	  	 
++
+diff -ru a/nls/pl_PL/Translation.m b/nls/pl_PL/Translation.m
+--- a/nls/pl_PL/Translation.m	2026-12-28 15:25:06.209732810 +0000
++++ b/nls/pl_PL/Translation.m	2026-12-28 15:25:06.235732835 +0000
+@@ -254,7 +254,7 @@
+ -log <filename>\t\t\tlogi przesy³am do pliku.\n\
+ -help\t\t\t\twy¶wietlam tê pomoc i wychodzê.\n\
+ 14 Nie mog³em ustawiæ zmiennej ¶rodowiskowej 'DISPLAY'\n\n
+- 
++
+ 
+ $set 20 #layers
+ 
+diff -ru a/nls/pl_PL/generated-ISO-8859-2.m b/nls/pl_PL/generated-ISO-8859-2.m
+--- a/nls/pl_PL/generated-ISO-8859-2.m	2026-12-28 15:25:06.354732951 +0000
++++ b/nls/pl_PL/generated-ISO-8859-2.m	2026-12-28 15:25:06.381732977 +0000
+@@ -254,7 +254,7 @@
+ -log <filename>\t\t\tlogi przesy³am do pliku.\n\
+ -help\t\t\t\twy¶wietlam tê pomoc i wychodzê.\n\
+ 14 Nie mog³em ustawiæ zmiennej ¶rodowiskowej 'DISPLAY'\n\n
+- 
++
+ 
+ $set 20 #layers
+ 
+diff -ru a/nls/pl_PL/generated-UTF-8.m b/nls/pl_PL/generated-UTF-8.m
+--- a/nls/pl_PL/generated-UTF-8.m	2026-12-28 15:25:06.281732880 +0000
++++ b/nls/pl_PL/generated-UTF-8.m	2026-12-28 15:25:06.308732906 +0000
+@@ -254,7 +254,7 @@
+ -log <filename>\t\t\tlogi przesyÅ‚am do pliku.\n\
+ -help\t\t\t\twyÅ›wietlam tÄ™ pomoc i wychodzÄ™.\n\
+ 14 Nie mogÅ‚em ustawiÄ‡ zmiennej Å›rodowiskowej 'DISPLAY'\n\n
+- 
++
+ 
+ $set 20 #layers
+ 
