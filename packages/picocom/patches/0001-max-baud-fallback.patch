@@ -1,0 +1,13 @@
+--- a/termios2.c
++++ b/termios2.c
+@@ -123,6 +123,10 @@
+    (since it affects only the output-speed field).
+ */
+ 
++#ifndef __MAX_BAUD
++#define __MAX_BAUD B4000000
++#endif
++
+ int
+ cf2setispeed(struct termios *tios, speed_t speed)
+ {

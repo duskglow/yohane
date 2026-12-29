@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -39,7 +39,9 @@
+ 
+ override_dh_installman-arch:
+ 	dh_installman --arch
+-	mv debian/alpine-pico/usr/share/man/man1/pico.1 debian/alpine-pico/usr/share/man/man1/pico.alpine.1
++	if [ -f debian/alpine-pico/usr/share/man/man1/pico.1 ]; then \
++		mv debian/alpine-pico/usr/share/man/man1/pico.1 debian/alpine-pico/usr/share/man/man1/pico.alpine.1; \
++	fi
+ 
+ override_dh_fixperms-arch:
+ 	dh_fixperms
