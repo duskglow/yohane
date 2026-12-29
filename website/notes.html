@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,96 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2026-12-29c">29 Dec &middot; libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a>
       <a href="#archive-2026-12-29b">29 Dec &middot; Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a>
       <a href="#archive-2026-12-29">29 Dec &middot; libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% milestone)</a>
       <a href="#archive-2026-12-28b">28 Dec &middot; libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a>
       <a href="#archive-2026-12-28">28 Dec &middot; libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; GHC 9.6 / Pandoc</a>
-      <a href="#archive-2026-12-27">27 Dec &middot; Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-29c" class="release">
+    <h2>libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</h2>
+    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-29.1</code>
+      (<code>2.39+niji20261229.1-1</code>) &mdash; closing upstream issues <code>#55</code>, <code>#56</code>, and
+      <code>#57</code> and delivering 2.0&times;&ndash;4.9&times; faster <code>strptime</code> than
+      <code>glibc 2.39</code> &mdash; pulls the <code>mariadb</code> <code>1:11.8.10+ds-0+deb13u1</code> security
+      update back to 100% unpatched, and adds four major application waves spanning GNOME apps, KDE Plasma utilities,
+      communications &amp; enterprise networking, and SDR/ham radio/GNU Radio/PyQt6. <code>snowhalation</code>
+      reaches <strong>30,691 binaries across 18,993 sources</strong> (+611 binaries / +157 sources, 0 missing
+      sources) &mdash; <strong>50.6% of all Excalibur sources</strong>, <strong>44.0% of total binaries</strong>,
+      <strong>26.6% of compiled <code>amd64</code></strong>, and crossing <strong>40.6% of <code>libs</code></strong>
+      (96.9% of compiled sources unpatched).</p>
+    <h3><code>libniji snapshot-2026-12-29.1</code> &amp; security updates</h3>
+    <ul>
+      <li><strong>Upstream fixes verified &amp; patches dropped:</strong> <code>#55</code> (<code>gencat</code>
+        blank-line handling) rebuilt <code>fluxbox</code> (<code>1.3.7-1+1yohane3</code>) with all 71 NLS catalogs;
+        <code>#56</code> (standalone <code>&lt;fnmatch.h&gt;</code> / <code>FNM_CASEFOLD</code>) returned
+        <code>labwc</code> (<code>0.8.3-1+1yohane2</code>) to 100% unpatched; <code>#57</code>
+        (<code>&lt;link.h&gt;</code> <code>_DYNAMIC</code>) returned <code>gnome-shell</code>
+        (<code>48.7-0+deb13u2+1yohane2</code>) to 100% unpatched.</li>
+      <li><strong>Performance highlights:</strong> <code>strptime_iso</code> improved 2.51&times; &rarr; 0.508&times;
+        (2.0&times; faster than <code>glibc 2.39</code>) and <code>strptime_tail200</code> 3.25&times; &rarr;
+        0.635&times; (4.9&times; faster), alongside wins in <code>strspn</code> (0.891&times;),
+        <code>wordexp</code> (0.912&times;), and <code>memrchr</code> (0.990&times;).</li>
+      <li><strong><code>mariadb</code> security update:</strong> rebuilt <code>1:11.8.10+ds-0+deb13u1</code> from
+        <code>excalibur-security</code> completely unpatched (<code>+0yohane1</code>) with upstream
+        <code>arch:all</code> packages.</li>
+    </ul>
+    <h3>What&rsquo;s new in the archive</h3>
+    <ul>
+      <li><strong>GNOME Apps Suite:</strong> <code>epiphany-browser</code> (<code>48.5</code>),
+        <code>evolution</code> (<code>3.56.2</code>), <code>rhythmbox</code> (<code>3.4.8</code>),
+        <code>totem</code> (<code>43.2</code>), <code>shotwell</code> (<code>0.32.10</code>),
+        <code>simple-scan</code> (<code>46.0</code>), <code>gnome-calendar</code> (<code>48.1</code>),
+        <code>gnome-clocks</code> (<code>48.0</code>), <code>gnome-maps</code> (<code>48.7</code>),
+        <code>gnome-boxes</code> (<code>48.0</code>), <code>gnome-system-monitor</code> (<code>48.1</code>),
+        <code>eog</code> (<code>47.0</code>), <code>file-roller</code> (<code>44.5</code>), and
+        <code>gparted</code> (<code>1.6.0</code>).</li>
+      <li><strong>KDE Plasma Apps &amp; Utilities:</strong> <code>yakuake</code> (<code>25.04.0</code>),
+        <code>krdc</code> (<code>25.04.3</code>), <code>krfb</code> (<code>25.04.2</code>),
+        <code>filelight</code> (<code>25.04.2</code>), <code>partitionmanager</code> (<code>24.12.3</code>),
+        <code>kdiff3</code> (<code>1.12.2</code>), <code>kompare</code> (<code>25.04.0</code>),
+        <code>kcachegrind</code> (<code>25.04.0</code>), <code>kfind</code> (<code>25.04.0</code>),
+        <code>ksystemlog</code> (<code>25.04.0</code>), <code>skanlite</code> (<code>25.04.2</code>),
+        <code>kcharselect</code>, <code>kcolorchooser</code>, <code>kruler</code>, and <code>kmag</code>.</li>
+      <li><strong>Comms, VoIP, Mail &amp; Enterprise Auth/Net:</strong> <code>pidgin</code> (<code>2.14.14</code>),
+        <code>hexchat</code> (<code>2.16.2</code>), <code>dino-im</code> (<code>0.5.0</code>),
+        <code>gajim</code> (<code>2.1.1</code>), <code>mumble</code> &amp; <code>mumble-server</code>
+        (<code>1.5.735</code>), <code>kamailio</code> (<code>6.0.1</code>), <code>claws-mail</code>
+        (<code>4.3.1</code>), <code>alpine</code> (<code>2.26</code>), <code>mutt</code> (<code>2.2.13</code>),
+        <code>ocserv</code> (<code>1.3.0</code>), <code>freeradius</code> (<code>3.2.7</code>),
+        <code>sssd</code> (<code>2.10.1</code>), <code>glusterfs-server</code> (<code>11.1</code>), plus
+        <code>zeroc-ice</code> (<code>3.7.10</code>) and <code>thrift</code> (<code>0.19</code>).</li>
+      <li><strong>SDR, Ham Radio, Logic Analyzers &amp; PyQt6:</strong> <code>gnuradio</code>
+        (<code>3.10.12.0</code>), <code>gqrx-sdr</code> (<code>2.17.6</code>), <code>uhd</code>
+        (<code>4.8</code>), <code>rtl-sdr</code> (<code>2.0.2</code>), <code>hackrf</code>
+        (<code>2024.02.1</code>), <code>soapysdr-tools</code> (<code>0.8.1</code>), <code>fldigi</code>
+        (<code>4.2.06</code>), <code>wsjtx</code> (<code>2.7.0</code>), <code>direwolf</code> (<code>1.7</code>),
+        <code>sigrok-cli</code> (<code>0.7.2</code>), <code>pulseview</code> (<code>0.4.2</code>),
+        <code>python3-pyqt6</code> (<code>6.9.0</code>, optional <code>qtpdf</code> omitted),
+        <code>minicom</code> (<code>2.10</code>), <code>picocom</code> (<code>3.1</code>), and
+        <code>tio</code> (<code>3.9</code>).</li>
+    </ul>
+    <h3>Verification &amp; upstream findings</h3>
+    <ul>
+      <li><strong>KVM validation passed:</strong> upgraded and rebooted into
+        <code>2.39+niji20261229.1-1+0yohane1</code>; verified <code>fluxbox</code> (71 NLS catalogs),
+        <code>labwc 0.8.3</code>, <code>gnome-shell 48.7</code>, live <code>mariadb 11.8.10</code> SQL query,
+        GNOME &amp; KDE apps, comms/enterprise daemons, and a live <code>PyQt6</code> (Qt 6.8.2) +
+        <code>GNU Radio 3.10.12.0</code> DSP flowgraph with clean <code>dpkg --audit</code> and
+        <code>dmesg</code>.</li>
+      <li><strong>Upstream issue filed:</strong>
+        <a href="https://github.com/duskglow/libniji/issues/62"><code>duskglow/libniji#62</code></a>
+        (<code>&lt;termios.h&gt;</code> missing <code>__MAX_BAUD</code>, surfaced by <code>picocom 3.1-4</code>;
+        temporary fallback carried in <code>packages/picocom/</code>).</li>
+    </ul>
+  </section>
+
   <section id="archive-2026-12-29b" class="release">
     <h2>Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</h2>
     <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -245,63 +324,6 @@
     </ul>
   </section>
 
-  <section id="archive-2026-12-27" class="release">
-    <h2>Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</h2>
-    <p class="when">27 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Adds a fifth complete desktop environment with Cinnamon 6.4 (alongside XFCE, Sway, MATE 1.26,
-      and LXQt 2.1), brings in flagship editors, daily-driver desktop applications, and tiling/lightweight window
-      managers (Emacs 30.1, Neovim 0.10.4, KeePassXC, FileZilla, Evince, qBittorrent, RawTherapee, mpv, NeoMutt,
-      WeeChat, i3, awesome, Fluxbox, bspwm, dwm), rounds out security/monitoring/backup CLI tooling (Nmap, restic,
-      Syncthing, Prometheus, UFW, Certbot), and delivers OpenBLAS, Pandas, IPython, Maxima, and KiCad 9.0.
-      <code>snowhalation</code> now crosses 9,500 binaries and 4,000 sources at 9,506 binaries across 4,096
-      sources (+820 binaries / +438 sources).</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong>Complete Cinnamon 6.4 Desktop:</strong> <code>cinnamon</code> (<code>6.4.10</code>),
-        <code>muffin</code> (<code>6.4.1</code>), <code>nemo</code> (<code>6.4.5</code>), <code>cjs</code>
-        (<code>128.0</code>), <code>xapp</code> (<code>2.8.8</code>), <code>cinnamon-desktop</code>,
-        <code>cinnamon-menus</code>, <code>cinnamon-settings-daemon</code>, <code>cinnamon-session</code>,
-        <code>cinnamon-control-center</code>, and <code>cinnamon-screensaver</code> (with
-        <code>evolution-data-server 3.56.2</code>, full unpatched <code>gnome-online-accounts 3.54.5</code>,
-        <code>msgraph 0.3.3</code>, <code>libphonenumber</code>, <code>caribou</code>, <code>gsound</code>,
-        <code>gnome-themes-extra</code>).</li>
-      <li><strong>Editors &amp; Daily-Driver Desktop Applications:</strong> <code>emacs</code>
-        (<code>1:30.1+1-6+deb13u2</code>, with <code>tree-sitter 0.22.6</code>, <code>m17n-lib</code>,
-        <code>libotf</code>, <code>xaw3d</code>), <code>neovim</code> (<code>0.10.4</code>, with
-        <code>libvterm</code>, <code>msgpack-c</code>, <code>lua-luv</code>, Tree-sitter grammars),
-        <code>ccache</code> (<code>4.11.2</code>), <code>geany</code> (<code>2.0</code>), <code>meld</code>,
-        <code>keepassxc</code> (<code>2.7.10</code>), <code>filezilla</code> (<code>3.68.1</code>),
-        <code>evince</code> (<code>48.1</code>), <code>qbittorrent</code> (<code>5.1.0</code>, with
-        <code>libtorrent-rasterbar 2.0.11</code>), <code>rawtherapee</code> (<code>5.11</code>),
-        <code>mpv</code> (<code>0.40.0</code>, with <code>mujs</code>, <code>libsixel</code>),
-        <code>weechat</code> (<code>4.6.3</code>), <code>irssi</code> (<code>1.4.5</code>),
-        <code>neomutt</code> (<code>20250510</code>, with <code>notmuch 0.39</code>, <code>gmime</code>,
-        <code>gsasl</code>), and <code>aria2</code> (<code>1.37.0</code>).</li>
-      <li><strong>i3 &amp; Classic/Tiling Window Managers:</strong> <code>i3-wm</code> (<code>4.24</code>),
-        <code>i3status</code> (<code>2.15</code>), <code>i3lock</code> (<code>2.15</code>),
-        <code>awesome</code> (<code>4.3</code>), <code>fluxbox</code> (<code>1.3.7</code>),
-        <code>bspwm</code> (<code>0.9.10</code>, with <code>sxhkd</code>), <code>dwm</code> (<code>6.5</code>),
-        and <code>xclip</code>.</li>
-      <li><strong>Ops, Security &amp; Backup CLI:</strong> <code>nmap</code> (<code>7.95</code>),
-        <code>restic</code> (<code>0.18.0</code>), <code>syncthing</code> (<code>1.29.5</code>),
-        <code>prometheus</code> (<code>2.53.3</code>), <code>ufw</code> (<code>0.36.2</code>), and
-        <code>certbot</code> (<code>4.0.0</code>).</li>
-      <li><strong>Scientific Computing &amp; EDA:</strong> <code>openblas</code> (<code>0.3.29</code>),
-        <code>pandas</code> (<code>2.2.3</code>), <code>ipython</code> (<code>8.35.0</code>),
-        <code>maxima</code> (<code>5.47.0</code>, with <code>gcl27 2.7.1</code>), and <code>kicad</code>
-        (<code>9.0.2</code>, with <code>opencascade 7.8.1</code>, <code>ngspice 44.2</code>,
-        <code>onetbb</code>, <code>hwloc</code>, <code>nng</code>, <code>freeimage</code>, <code>glew</code>).</li>
-    </ul>
-    <h3>Verification</h3>
-    <p>Verified archive integrity (<code>reprepro check snowhalation</code>, <code>checkpool fast</code>,
-      4,096/4,096 sources present, 0 missing binaries, 0 unsatisfied runtime dependencies across all new
-      packages). Live KVM upgrade and full installation across all 43 targets verified Cinnamon 6.4, Emacs 30.1,
-      Neovim 0.10.4 (Lua runtime), ccache, Geany, Meld, KeePassXC, FileZilla, Evince, qBittorrent, RawTherapee,
-      mpv, WeeChat, Irssi, NeoMutt, aria2, i3/i3status/i3lock, awesome, Fluxbox, bspwm, dwm, Nmap, restic,
-      Syncthing, Prometheus, UFW, Certbot, IPython, Pandas, Maxima (live symbolic integration on GCL 2.7), and
-      KiCad 9.0.2 — all passing with zero segfaults or traps in <code>dmesg</code>.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -309,6 +331,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">27 December 2026</td><td><a href="notes/archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>
         <tr><td class="date">26 December 2026</td><td><a href="notes/archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>
         <tr><td class="date">26 December 2026</td><td><a href="notes/archive-2026-12-26.html">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
         <tr><td class="date">25 December 2026</td><td><a href="notes/archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
