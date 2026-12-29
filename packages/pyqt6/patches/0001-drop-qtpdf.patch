@@ -1,0 +1,28 @@
+--- a/debian/control
++++ b/debian/control
+@@ -14,7 +14,6 @@
+                qt6-connectivity-dev [linux-any],
+                qt6-declarative-dev,
+                qt6-multimedia-dev,
+-               qt6-pdf-dev [amd64 arm64 armhf i386],
+                qt6-positioning-dev,
+                qt6-quick3d-dev,
+                qt6-remoteobjects-dev,
+@@ -152,17 +151,6 @@
+  .
+  This package contains the QtNfc module of PyQt6.
+ 
+-Package: python3-pyqt6.qtpdf
+-Architecture: amd64 arm64 armhf i386
+-Depends: python3-pyqt6 (= ${binary:Version}),
+-         ${misc:Depends},
+-         ${python3:Depends},
+-         ${shlibs:Depends}
+-Description: Python bindings for Qt 6 PDF module
+- Qt PDF API contains classes and functions for rendering PDF documents.
+- .
+- This package contains the QtPdf and QtPdfWidgets modules of PyQt6.
+-
+ Package: python3-pyqt6.qtpositioning
+ Architecture: any
+ Depends: python3-pyqt6 (= ${binary:Version}),
