@@ -1,0 +1,21 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -16,7 +16,7 @@
+ 	--qmake-setting 'CONFIG += nostrip' \
+ 	--qmake-setting 'QMAKE_CXXFLAGS += "$(CXXFLAGS) $(CPPFLAGS)"' \
+ 	--qmake-setting 'QMAKE_LFLAGS += "$(LDFLAGS)"'
+-export PYBUILD_BUILD_ARGS=$(MAKE) -C {build_dir}
++export PYBUILD_BUILD_ARGS=$(MAKE) -j8 -C {build_dir}
+ export PYBUILD_INSTALL_ARGS=$(MAKE) -C {build_dir} install INSTALL_ROOT={destdir}
+ export LC_ALL=C.UTF-8
+ 
+@@ -30,5 +30,7 @@
+ 	dh_installdocs -A NEWS
+ 
+ execute_after_dh_installexamples-indep:
+-	sed -i '1s,^#!/usr/bin/env python$$,#!/usr/bin/python3,' \
+-		debian/pyqt6-examples/usr/share/doc/pyqt6-examples/examples/qml/referenceexamples/*.py
++	if [ -d debian/pyqt6-examples/usr/share/doc/pyqt6-examples/examples/qml/referenceexamples ]; then \
++		sed -i '1s,^#!/usr/bin/env python$$,#!/usr/bin/python3,' \
++			debian/pyqt6-examples/usr/share/doc/pyqt6-examples/examples/qml/referenceexamples/*.py; \
++	fi
