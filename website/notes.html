@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,42 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2026-12-29b">29 Dec &middot; Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a>
       <a href="#archive-2026-12-29">29 Dec &middot; libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% milestone)</a>
       <a href="#archive-2026-12-28b">28 Dec &middot; libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a>
       <a href="#archive-2026-12-28">28 Dec &middot; libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; GHC 9.6 / Pandoc</a>
       <a href="#archive-2026-12-27">27 Dec &middot; Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a>
-      <a href="#archive-2026-12-26b">26 Dec &middot; libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-29b" class="release">
+    <h2>Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</h2>
+    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Bulk-imported all dependency-satisfiable <code>Architecture: all</code> packages from
+      <code>arch:all</code>-only Excalibur/Trixie sources (plus matching <code>arch:all</code> siblings of already-built
+      unpatched packages, skipping orphan data/doc packages for unbuilt compiled software). <code>snowhalation</code>
+      jumps to <strong>30,080 binaries across 18,836 sources</strong> (+17,903 binaries / +13,513 sources, 0 missing
+      sources) &mdash; crossing <strong>50.2% of all Devuan Excalibur source packages</strong> (43.2% of total
+      Excalibur binaries and 62.2% of <code>arch:all</code> binaries; compiled <code>amd64</code> coverage stands at
+      25.0% with 37.9% of <code>libs</code> and 96.9% unpatched).</p>
+    <h3>What&rsquo;s newly available</h3>
+    <ul>
+      <li><strong>Pure language ecosystems:</strong> 2,700+ <code>python3-*</code> modules, 2,300+ <code>*-perl</code>
+        modules, 3,200+ Go (<code>golang-*-dev</code>), Node.js (<code>node-*</code>), and browser JavaScript
+        (<code>libjs-*</code>) libraries, 700+ <code>ruby-*</code> gems, 400+ <code>php-*</code> packages, plus Java
+        and Lisp libraries.</li>
+      <li><strong>Fonts, TeX, documentation &amp; CLI tools:</strong> 550+ font families (<code>fonts-*</code>),
+        TeX/LaTeX macro &amp; doc collections, localization bundles, admin scripts, and API/package documentation for
+        already-shipped stacks.</li>
+      <li><strong>Verification:</strong> <code>reprepro check snowhalation</code> and <code>checkpool fast</code>
+        clean; 18,836/18,836 matching source packages shipped (<code>missing: 0</code>); whole-release unsatisfied
+        runtime dependencies dropped from 38 to 32.</li>
+    </ul>
+  </section>
+
   <section id="archive-2026-12-29" class="release">
     <h2>libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</h2>
     <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -277,69 +302,6 @@
       KiCad 9.0.2 — all passing with zero segfaults or traps in <code>dmesg</code>.</p>
   </section>
 
-  <section id="archive-2026-12-26b" class="release">
-    <h2>libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</h2>
-    <p class="when">26 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Upgrades the C library to <code>libniji snapshot-2026-12-26.1</code>
-      (<code>2.39+niji20261226.1-1</code>, fixing <code>&lt;assert.h&gt;</code> re-inclusion visibility and
-      landing a four-track SIMD/<code>libm</code>/allocator/locale performance wave), brings in Flatpak with XDG
-      Desktop Portals and <code>libadwaita</code>, adds rootless containers (Podman, Skopeo, crun, CRIU, netavark)
-      and network/utility infrastructure (Suricata, ISC Kea, Gnuplot, 7-Zip, WasmEdge), completes both the MATE
-      1.26 and LXQt 2.1 (+ Openbox) desktops, and restores 3 previously patched packages to 100% unpatched
-      upstream builds. <code>snowhalation</code> now holds 8,686 binaries across 3,658 sources (+724 binaries /
-      +295 sources).</p>
-    <h3>What's new</h3>
-    <ul>
-      <li><strong><code>libniji snapshot-2026-12-26.1</code> (<code>2.39+niji20261226.1-1</code>):</strong> Fixes
-        <a href="https://github.com/duskglow/libniji/issues/48"><code>libniji#48</code></a>
-        (<code>&lt;assert.h&gt;</code> re-inclusion under hidden visibility) and delivers a four-track runtime
-        performance parity wave across SIMD string/memory scans, <code>libm</code> directed rounding and
-        <code>asin</code>/<code>acos</code>, allocator cache-slab and <code>calloc</code>/<code>realloc</code>
-        fast paths, and locale/<code>strptime</code>/<code>towctrans</code>/<code>printf</code>.</li>
-      <li><strong>Flatpak, XDG Desktop Portals &amp; <code>libadwaita</code>:</strong> <code>flatpak</code>
-        (<code>1.16.6-1~deb13u4</code>), <code>ostree</code> (<code>2025.2-1</code>), <code>malcontent</code>
-        (<code>0.13.0-2+deb13u1</code>, full build with GUI), <code>xdg-desktop-portal</code>
-        (<code>1.20.3+ds-1</code>), <code>xdg-desktop-portal-gtk</code> (<code>1.15.3-1</code>),
-        <code>libadwaita-1</code> (<code>1.7.6-1~deb13u1</code>), <code>gjs</code> (<code>1.82.3-1</code>),
-        <code>mozjs128</code> (<code>128.14.0-1~deb13u1</code>), <code>geoclue-2.0</code>
-        (<code>2.7.2-2</code>), and <code>gnome-desktop</code> (<code>44.3-3</code>).</li>
-      <li><strong>Rootless Containers &amp; Network Infrastructure:</strong> <code>podman</code>
-        (<code>5.4.2+ds1-2</code>), <code>skopeo</code> (<code>1.18.0+ds1-1</code>), <code>crun</code>
-        (<code>1.21-1</code>), <code>criu</code> (<code>4.1.1-1</code>), <code>netavark</code>
-        (<code>1.14.0-2</code>), <code>golang-github-containernetworking-plugins</code>
-        (<code>1.1.1+ds1-3</code>), <code>isc-kea</code> (<code>2.6.3-1+deb13u1</code>), <code>suricata</code>
-        (<code>1:7.0.10-1+deb13u4</code>, with <code>dpdk 24.11.8</code>, <code>hyperscan 5.4.2</code>,
-        <code>isa-support</code>), <code>gnuplot</code> (<code>6.0.2+dfsg1-1</code>), <code>7zip</code>
-        (<code>25.01+dfsg-1~deb13u2</code>, with ASM support via <code>asmc-linux</code>), and
-        <code>wasmedge</code> (<code>0.14.1+dfsg-3.1</code>).</li>
-      <li><strong>Complete MATE 1.26 Desktop:</strong> <code>marco</code>, <code>mate-panel</code>,
-        <code>mate-session-manager</code>, <code>mate-terminal</code>, <code>mate-control-center</code>,
-        <code>mate-settings-daemon</code>, <code>pluma</code>, <code>eom</code>, <code>engrampa</code>,
-        <code>mate-power-manager</code>, <code>mate-notification-daemon</code>, <code>mate-screensaver</code>,
-        <code>mate-utils</code>, and <code>mate-system-monitor</code> (with <code>glade</code>,
-        <code>libpeas</code>, <code>webp-pixbuf-loader</code>, <code>mate-icon-theme</code>).</li>
-      <li><strong>Complete LXQt 2.1 Desktop &amp; Openbox:</strong> <code>lxqt-session</code>,
-        <code>lxqt-panel</code>, <code>pcmanfm-qt</code>, <code>qterminal</code>, <code>lxqt-config</code>,
-        <code>lxqt-runner</code>, <code>lxqt-notificationd</code>, <code>lxqt-policykit</code>,
-        <code>lxqt-powermanagement</code>, <code>lxqt-archiver</code>, <code>lximage-qt</code>, and
-        <code>openbox</code> (<code>3.6.1-12</code>, with full unpatched <code>libfm</code>,
-        <code>menu-cache</code>, <code>libfm-qt</code>, <code>lxqt-qtplugin</code>, <code>lxqt-sudo</code>,
-        <code>lxqt-themes</code>, <code>qt6-translations</code>).</li>
-      <li><strong>3 Restored Unpatched Packages:</strong> Dropped the temporary <code>libniji#48</code> patch on
-        <code>tinygltf</code> (<code>2.9.5+dfsg-1+1yohane2</code>, rebuilt 100% unpatched with its full test
-        suite), and restored Glade catalog support on both <code>gtksourceview4</code>
-        (<code>4.8.4-6+1yohane2</code>) and <code>libxfce4ui</code> (<code>4.20.1-1+1yohane2</code>).</li>
-    </ul>
-    <h3>Verification</h3>
-    <p>Verified archive integrity (<code>reprepro check snowhalation</code>, <code>checkpool fast</code>,
-      3,658/3,658 sources present, 0 missing binaries, 0 unsatisfied runtime dependencies across all new
-      packages). Live KVM upgrade from Alpha 4.1 to <code>libc6 2.39+niji20261226.1-1+0yohane1</code>, reboot
-      into the new C library, full 4-stage installation, smoke tests across Flatpak/OSTree/Portals,
-      Podman/Skopeo/crun/CRIU/netavark, Suricata, Kea, Gnuplot, 7-Zip, Openbox, MATE 1.26, LXQt 2.1, restored
-      Glade catalogs, and <code>libniji</code> locale/<code>strptime</code>/<code>libm</code> runtime checks all
-      passed with zero segfaults or traps in <code>dmesg</code>.</p>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -347,6 +309,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">26 December 2026</td><td><a href="notes/archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>
         <tr><td class="date">26 December 2026</td><td><a href="notes/archive-2026-12-26.html">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
         <tr><td class="date">25 December 2026</td><td><a href="notes/archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
         <tr><td class="date">25 December 2026</td><td><a href="notes/archive-2026-12-25.html">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
