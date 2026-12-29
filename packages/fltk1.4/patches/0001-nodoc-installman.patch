@@ -1,6 +1,6 @@
 --- a/debian/rules
 +++ b/debian/rules
-@@ -111,8 +111,10 @@
+@@ -111,14 +111,16 @@
  
  override_dh_installman-arch:
  	dh_installman
@@ -13,3 +13,10 @@
  
  override_dh_missing-arch:
  	cd debian/tmp  &&  for x in usr/share/man/*/*; do \
+ 	    if [ -f ../*/$$x.gz ]; then rm -f $$x; fi \
+ 	done
+-	dh_missing -Xusr/include/Fl
++	dh_missing -Xusr/include/Fl -Xusr/share/man
+ 
+ override_dh_missing-indep:
+ 	dh_missing -Xusr/include/Fl -Xusr/share/man
