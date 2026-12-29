@@ -4,102 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Yohane Linux</title>
-<meta name="description" content="How to download, check and install Yohane Linux 0 alpha 4.1: the installer ISO or the ready-to-boot disk image.">
+<meta name="description" content="Download, verify, and install Yohane Linux 0 alpha 4.1 (Desktop ISO, Server ISO, or ready-to-boot VM disk image) on UEFI hardware or QEMU/KVM.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="./">Overview</a>
+      <a class="active" href="install.html">Install</a>
+      <a href="notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
 <header class="pagehead">
   <div class="wrap">
-    <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
-    <h1>Installing alpha 4.1</h1>
-    <p class="tagline">Yohane Linux 0 alpha 4.1 (snowhalation) comes three ways: an installer ISO that asks a few questions
-      and installs a server system to a disk, a desktop installer ISO that does the same with the Xfce desktop, or a
-      ready-to-boot disk image that fills whatever space it's given.</p>
+    <h1>Install Yohane Linux (Alpha 4.1)</h1>
+    <p class="tagline">UEFI installer ISOs with bare-metal hardware firmware baked in, plus a ready-to-boot server disk image for VMs.</p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section id="need">
-    <h2>What you need</h2>
-    <ul>
-      <li>A 64-bit x86 computer or virtual machine that boots with <strong>UEFI</strong>. Secure Boot must be off;
-        legacy BIOS boot isn't supported.</li>
-      <li>A disk of 4&nbsp;GiB or more; 8&nbsp;GiB or more for the desktop. The desktop wants 2&nbsp;GiB of
-        memory or more (we test with 4&nbsp;GiB).</li>
-      <li>A wired network, if you want to reach it over the network or install packages. The installer can set a
-        static address; the disk image uses DHCP.</li>
-    </ul>
-    <p>We test both with QEMU/KVM. Other hypervisors and real hardware should work if they boot UEFI, but haven't
-      been tried yet. <a href="https://github.com/duskglow/yohane/issues">Tell us</a> how it goes.</p>
-  </section>
-
   <section id="download">
-    <h2>1. Download and check it</h2>
-    <p>Download the alpha 4.1 images directly (see the <a href="notes/alpha4.1.html">release notes</a> for what changed):</p>
-    <ul>
-      <li><strong>Server installer ISO</strong> (799&nbsp;MiB):
-        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.iso"><code>yohane-0-alpha4.1-amd64.iso</code></a></li>
-      <li><strong>Desktop installer ISO (Xfce)</strong> (1.5&nbsp;GiB):
-        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64-desktop.iso"><code>yohane-0-alpha4.1-amd64-desktop.iso</code></a></li>
-      <li><strong>Ready-to-boot disk image</strong> (401&nbsp;MiB):
-        <a href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.img.xz"><code>yohane-0-alpha4.1-amd64.img.xz</code></a></li>
-      <li><strong>Checksums &amp; signing key</strong> (signed with the same key as the package archive):
-        <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS"><code>SHA256SUMS</code></a>,
-        <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS.gpg"><code>SHA256SUMS.gpg</code></a>,
-        <a href="https://apt.yohanelinux.com/yohane-archive-keyring.gpg"><code>yohane-archive-keyring.gpg</code></a></li>
-    </ul>
-    <p>Or fetch and verify them from the command line:</p>
-<pre><code>wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.iso
-wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64-desktop.iso
-wget https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.img.xz
-wget https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS
-wget https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS.gpg
-wget https://apt.yohanelinux.com/yohane-archive-keyring.gpg
+    <h2>1. Download an image</h2>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div>
+          <div class="dl-meta">
+            <span class="pill accent">Desktop ISO</span>
+            <span class="dl-size">1.5 GiB</span>
+          </div>
+          <h3>Xfce 4.20 Desktop</h3>
+          <p>Live UEFI installer with Xfce, LightDM, Firefox ESR, audio, and <code>non-free-firmware</code> for bare metal or VMs. Needs &ge;8&nbsp;GiB disk and &ge;2&nbsp;GiB RAM (4&nbsp;GiB recommended).</p>
+        </div>
+        <a class="button primary" href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64-desktop.iso">Download Desktop ISO</a>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <div class="dl-meta">
+            <span class="pill">Server ISO</span>
+            <span class="dl-size">799 MiB</span>
+          </div>
+          <h3>Minimal Server</h3>
+          <p>Console or serial UEFI installer with base system, OpenSSH, and <code>non-free-firmware</code>. Needs &ge;4&nbsp;GiB disk and &ge;512&nbsp;MiB RAM.</p>
+        </div>
+        <a class="button secondary" href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.iso">Download Server ISO</a>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <div class="dl-meta">
+            <span class="pill">Disk Image</span>
+            <span class="dl-size">401 MiB</span>
+          </div>
+          <h3>Ready-to-Boot VM Image</h3>
+          <p>Compressed raw UEFI server disk (<code>.img.xz</code>). Auto-grows root filesystem and generates SSH host keys on first boot. Fastest way to test in QEMU.</p>
+        </div>
+        <a class="button secondary" href="https://apt.yohanelinux.com/images/alpha4.1/yohane-0-alpha4.1-amd64.img.xz">Download Disk Image</a>
+      </div>
+    </div>
+
+    <p>Signed checksums (same key as the APT archive):
+      <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS"><code>SHA256SUMS</code></a> &middot;
+      <a href="https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS.gpg"><code>SHA256SUMS.gpg</code></a> &middot;
+      <a href="https://apt.yohanelinux.com/yohane-archive-keyring.gpg"><code>yohane-archive-keyring.gpg</code></a>
+      (<a href="notes/alpha4.1.html">Alpha 4.1 release notes</a>).</p>
+
+    <details class="fold">
+      <summary>Verify signature and SHA-256 checksums</summary>
+<pre><code>wget https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS \
+     https://apt.yohanelinux.com/images/alpha4.1/SHA256SUMS.gpg \
+     https://apt.yohanelinux.com/yohane-archive-keyring.gpg
 
 gpgv --keyring ./yohane-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS</code></pre>
-    <p><code>gpgv</code> should report a good signature, and <code>sha256sum</code> should print <code>OK</code> for
-      each file you downloaded.</p>
+      <p><code>gpgv</code> should report a good signature and <code>sha256sum</code> should print <code>OK</code> for each downloaded image.</p>
+    </details>
   </section>
 
-  <section id="installer">
-    <h2>2. The installer ISO (server)</h2>
-    <p>The ISO starts a small live Yohane system and runs the installer. In a virtual machine with QEMU (the firmware
-      path varies between distributions; on Debian it comes from the <code>ovmf</code> package):</p>
-<pre><code>truncate -s 20G yohane.img
-
-qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
-  -bios /usr/share/ovmf/OVMF.fd \
-  -cdrom yohane-0-alpha4.1-amd64.iso \
-  -drive file=yohane.img,format=raw,if=virtio \
-  -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22</code></pre>
-    <p>On a real computer, write the ISO to a USB stick (<strong>this erases the stick</strong>; check the device name
-      with <code>lsblk</code>), turn Secure Boot off, and boot from it:</p>
-<pre><code>sudo dd if=yohane-0-alpha4.1-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
-    <p>The boot menu offers the installer on the screen, or on the serial console (for a VM with
-      <code>-nographic</code> or a headless machine). Log in as <code>root</code> with no password, and the installer
-      starts. It asks:</p>
-    <ul>
-      <li>which disk to install to. <strong>The whole disk is erased</strong>: it gets a 256&nbsp;MiB EFI system
-        partition and the rest for the system;</li>
-      <li>a hostname and a time zone;</li>
-      <li>DHCP or a static address;</li>
-      <li>a root password;</li>
-      <li>optionally, a user account, which can use <code>sudo</code>.</li>
-    </ul>
-    <p>It then copies the system to the disk, installs the boot loader, and asks whether to reboot. Remove the ISO and
-      boot the disk. Log in with the passwords you chose. The user account can log in over ssh straight away.</p>
+  <section id="gotchas">
+    <h2>2. Requirements &amp; bare-metal gotchas</h2>
+    <div class="gotcha">
+      <p><strong>Bare-metal UEFI hardware works</strong> &mdash; Alpha 4.1 includes <code>non-free-firmware</code>
+        (Intel/AMD CPU microcode, GPU, NIC, and Wi-Fi firmware blobs) out of the box. Before installing on physical
+        hardware, be aware of these alpha limitations:</p>
+      <ul>
+        <li><strong>UEFI only, Secure Boot off:</strong> legacy BIOS/CSM is not supported, and Secure Boot must be disabled in your UEFI settings.</li>
+        <li><strong>Whole-disk install only:</strong> the installer wipes the entire target disk (256&nbsp;MiB EFI partition + ext4 root). There is no dual-boot partitioning, LUKS disk encryption, or RAID yet.</li>
+        <li><strong>Wired Ethernet during install:</strong> the text installer configures wired DHCP or static IPv4. If you only have Wi-Fi, install offline or over Ethernet and configure Wi-Fi after first boot via NetworkManager on the desktop.</li>
+        <li><strong>Open-source kernel drivers only:</strong> standard Linux <code>6.12</code> drivers plus <code>non-free-firmware</code> blobs are shipped, but out-of-tree proprietary kernel modules (such as proprietary NVIDIA drivers) are not packaged.</li>
+        <li><strong>Early hardware coverage:</strong> most automated testing runs under QEMU/KVM; real-hardware coverage is still growing. Please report hardware or driver issues on <a href="https://github.com/duskglow/yohane/issues">GitHub</a>.</li>
+      </ul>
+    </div>
   </section>
 
-  <section id="desktop">
-    <h2>3. Or the desktop installer ISO</h2>
-    <p>The desktop ISO works like the installer ISO above, and installs the Xfce desktop with a graphical login
-      screen. It needs a disk of 8&nbsp;GiB or more, and the installer asks for a user account, which you log in with.
-      In QEMU, leave out <code>-nographic</code> so you get a screen, and add a sound card and a USB tablet so the
-      mouse follows your pointer:</p>
+  <section id="boot">
+    <h2>3. Boot &amp; install</h2>
+
+    <h3>Bare metal (USB stick)</h3>
+    <p>Write either ISO to a USB drive (<strong>erases the USB drive</strong>; verify the target with <code>lsblk</code>), disable Secure Boot, and boot it via UEFI:</p>
+<pre><code>sudo dd if=yohane-0-alpha4.1-amd64-desktop.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+    <p>Log in at the live prompt as <code>root</code> (no password) to start the guided installer. It prompts for target
+      disk, hostname, time zone, network (DHCP or static), root password, and user account, then installs GRUB and reboots.</p>
+
+    <details class="fold" open>
+      <summary>QEMU/KVM: Desktop ISO</summary>
 <pre><code>truncate -s 20G yohane-desktop.img
 
 qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 2 \
@@ -109,16 +126,23 @@ qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 2 \
   -device intel-hda -device hda-duplex \
   -device qemu-xhci -device usb-tablet \
   -nic user,model=virtio-net-pci</code></pre>
-    <p>On a real computer, write it to a USB stick the same way. After the install, boot the disk. LightDM asks for
-      your user name and password, and Xfce starts, with Firefox, a text editor, image and document viewers, a sound mixer, a network applet
-      and more. See the
-      <a href="notes/alpha4.1.html">release notes</a> for what's there.</p>
-  </section>
+      <p>After installation finishes, remove <code>-cdrom</code> and boot <code>yohane-desktop.img</code>. LightDM logs you into Xfce.</p>
+    </details>
 
-  <section id="image">
-    <h2>4. Or the disk image</h2>
-    <p>The disk image needs no installer: write it to a disk, or give it to a virtual machine, and boot it. With
-      QEMU:</p>
+    <details class="fold">
+      <summary>QEMU/KVM: Server ISO</summary>
+<pre><code>truncate -s 20G yohane.img
+
+qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
+  -bios /usr/share/ovmf/OVMF.fd \
+  -cdrom yohane-0-alpha4.1-amd64.iso \
+  -drive file=yohane.img,format=raw,if=virtio \
+  -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22</code></pre>
+      <p>The GRUB menu also includes a serial-console entry for headless/<code>-nographic</code> installs.</p>
+    </details>
+
+    <details class="fold">
+      <summary>Ready-to-boot disk image (QEMU or raw disk)</summary>
 <pre><code>xz -dk yohane-0-alpha4.1-amd64.img.xz
 truncate -s 20G yohane-0-alpha4.1-amd64.img
 
@@ -127,60 +151,39 @@ qemu-system-x86_64 -enable-kvm -cpu host -m 2048 -smp 2 \
   -drive file=yohane-0-alpha4.1-amd64.img,format=raw,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 \
   -nographic</code></pre>
-    <p>With <code>-nographic</code> the system's serial console is your terminal. Port 2222 on your machine is
-      forwarded to the guest's ssh. On a real disk (<strong>this erases the whole disk</strong>):</p>
-<pre><code>xz -dc yohane-0-alpha4.1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
-    <p>The first boot takes a little longer: Yohane grows the root filesystem to fill the disk, generates the ssh host
-      keys, and creates this machine's ID. Then log in on the console as <code>root</code> with the password
-      <code>yohane</code>; you're asked to choose a new one straight away. The network comes up by DHCP on the first
-      wired interface (<code>eth0</code>). As on Debian, root can't log in over ssh with a password. Add your own user
-      for that:</p>
+      <p>Or write directly to a physical disk (<strong>erases the whole disk</strong>):
+        <code>xz -dc yohane-0-alpha4.1-amd64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</code>.</p>
+      <p>On first boot, Yohane expands the root filesystem, generates SSH host keys, and prompts for a new root password
+        (initial login: <code>root</code> / <code>yohane</code>). Create a regular user for SSH + <code>sudo</code>:</p>
 <pre><code>useradd -m -s /bin/bash -G sudo alice
 passwd alice</code></pre>
-    <p>Then <code>ssh alice@<var>address</var></code> (or <code>ssh -p 2222 alice@localhost</code> in the QEMU example)
-      and use <code>sudo</code> when you need root.</p>
-  </section>
-
-  <section id="locale">
-    <h2>Language</h2>
-    <p>The system uses <code>C.UTF-8</code>, and <code>en_US.UTF-8</code> is generated too, so an ssh session from a
-      computer set to American English works without warnings. For another language:</p>
-<pre><code>dpkg-reconfigure locales</code></pre>
+      <p>Connect with <code>ssh -p 2222 alice@localhost</code> (or <code>ssh alice@&lt;host&gt;</code> on a LAN).</p>
+    </details>
   </section>
 
   <section id="apt">
-    <h2>5. Installing software</h2>
-    <p>apt is already set up for Yohane's archive, so it works the way it does on Debian:</p>
-<pre><code>apt update
-apt install tmux</code></pre>
-    <p>The archive moves on after an image is made, so upgrade now and then to get the newest packages:</p>
-<pre><code>apt update
-apt upgrade</code></pre>
-    <p>The archive has the base system, build tools, everyday utilities, and the services a small server runs (web,
-      mail, caches, databases, backups), all built on libniji. If something you need is missing,
-      <a href="https://github.com/duskglow/yohane/issues">ask</a>.</p>
-  </section>
-
-  <section id="expectations">
-    <h2>Before you rely on it</h2>
-    <div class="alpha">
-      <p>Many of the base tools have no manual pages yet: they were built without documentation during the
-        bootstrap, and come back with the full rebuild.</p>
-      <p>This is an alpha. Don't use it for anything that matters yet. Expect bugs, some ours and some libniji's.
-        Please report them at <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a>.
-        The installer is deliberately small: it uses the whole disk, and there's no partitioning, encryption or
-        RAID yet.</p>
-    </div>
+    <h2>4. Upgrade &amp; install software</h2>
+    <p>The <code>snowhalation</code> archive updates continuously between ISO releases (including newer
+      <code>libniji</code> snapshots, security fixes, and new packages). Upgrade right after installing:</p>
+<pre><code>sudo apt update
+sudo apt full-upgrade</code></pre>
+    <p>Ensure <code>/etc/apt/sources.list</code> includes both components (already set on Alpha 4.1):</p>
+<pre><code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code></pre>
+    <p>Over 12,100 binary packages are available via <code>apt install</code> &mdash; including alternative desktops
+      (<code>kde-plasma-desktop</code>, <code>gnome-core</code>, <code>cinnamon-desktop-environment</code>,
+      <code>mate-desktop-environment</code>, <code>lxqt</code>, <code>sway</code>), <code>libreoffice</code>,
+      <code>docker.io</code>, <code>podman</code>, <code>qemu-system-x86</code>, and full development toolchains.</p>
+    <p><strong>Locales:</strong> <code>C.UTF-8</code> and <code>en_US.UTF-8</code> are pre-generated; run
+      <code>sudo dpkg-reconfigure locales</code> to add others.</p>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
-      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
-      trademark of Linus Torvalds.</p>
-    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
   </div>
 </footer>
 

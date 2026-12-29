@@ -11,17 +11,30 @@
 </head>
 <body>
 
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="./">Overview</a>
+      <a href="install.html">Install</a>
+      <a class="active" href="notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
 <header class="pagehead">
   <div class="wrap">
-    <a class="home" href="./"><img src="mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
     <h1>Release notes</h1>
-    <p class="tagline">What changed in each release of Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
+    <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
+    <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
-      <a href="#archive-2026-12-29">Archive update &middot; libniji 2026-12-28.1 (THP #42 P4, 0 _Float128 &gt;2x, 98.5% header parity), Pro Audio, Embedded/FPGA &amp; ML, Self-Hosting &amp; Games (25% Excalibur milestone)</a>
-      <a href="#archive-2026-12-28b">Archive update &middot; libniji 2026-12-27.1 (_Float128 4x&ndash;13.5x faster than glibc), GNOME 48 Core, Modern CLI &amp; Security/Forensics</a>
-      <a href="#archive-2026-12-28">Archive update &middot; libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6 / Pandoc</a>
-      <a href="#archive-2026-12-27">Archive update &middot; Cinnamon 6.4, Emacs/Neovim/Apps &amp; Tiling WMs, Ops/Backup &amp; KiCad/Maxima/Pandas</a>
-      <a href="#archive-2026-12-26b">Archive update &middot; libniji 2026-12-26.1, Flatpak/Portals, Podman/Infra, MATE 1.26 &amp; LXQt 2.1</a>
+      <a href="#archive-2026-12-29">29 Dec &middot; libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% milestone)</a>
+      <a href="#archive-2026-12-28b">28 Dec &middot; libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a>
+      <a href="#archive-2026-12-28">28 Dec &middot; libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; GHC 9.6 / Pandoc</a>
+      <a href="#archive-2026-12-27">27 Dec &middot; Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a>
+      <a href="#archive-2026-12-26b">26 Dec &middot; libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
@@ -29,7 +42,7 @@
 
 <main class="wrap">
   <section id="archive-2026-12-29" class="release">
-    <h2>Archive update: libniji 2026-12-28.1, Pro Audio, Embedded/FPGA &amp; ML, Self-Hosting, and Games &mdash; 25% Excalibur Milestone</h2>
+    <h2>libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</h2>
     <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
     <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-28.1</code>
       (<code>2.39+niji20261228.1-1</code>) &mdash; completing density-based transparent hugepage promotion
@@ -41,8 +54,7 @@
       Btrfs/backup, and games/emulators/HTPC. <code>snowhalation</code> crosses <strong>12,000 binary packages</strong>
       and <strong>one-quarter (25.0%) of all compiled Devuan Excalibur <code>amd64</code> binaries</strong> at
       <strong>12,177 binaries across 5,323 sources</strong> (+522 binaries / +276 sources, 37.9% of
-      <code>libs</code>, 96.9% of compiled sources unpatched). Upgrade with
-      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+      <code>libs</code>, 96.9% of compiled sources unpatched).</p>
     <h3><code>libniji snapshot-2026-12-28.1</code> highlights &amp; KVM verification</h3>
     <ul>
       <li><strong>Heap density-based THP promotion &amp; pre-discard demotion (<code>#42</code> P4):</strong>
@@ -101,7 +113,7 @@
   </section>
 
   <section id="archive-2026-12-28b" class="release">
-    <h2>Archive update: libniji 2026-12-27.1 Performance Milestone, GNOME 48 Core Desktop, Modern CLI &amp; Power Tools, and Security/Forensics</h2>
+    <h2>libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</h2>
     <p class="when">28 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
     <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-27.1</code>
       (<code>2.39+niji20261227.1-1</code>) &mdash; a major performance-parity milestone where every
@@ -111,8 +123,7 @@
       XFCE, Sway, MATE 1.26, LXQt 2.1, Cinnamon 6.4, and KDE Plasma 6.3), adds a comprehensive modern CLI,
       terminal, Wayland/X11, and security/forensics package suite, and applies the latest <code>emacs</code>
       security update. <code>snowhalation</code> crosses 5,000 source packages at <strong>11,655 binaries across
-      5,047 sources</strong> (+636 binaries / +437 sources). Upgrade with
-      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+      5,047 sources</strong> (+636 binaries / +437 sources).</p>
     <h3><code>libniji snapshot-2026-12-27.1</code> highlights</h3>
     <ul>
       <li><strong><code>_Float128</code> (<code>libm</code>) beats <code>glibc 2.39</code> by 4x&ndash;13.5x:</strong>
@@ -169,7 +180,7 @@
   </section>
 
   <section id="archive-2026-12-28" class="release">
-    <h2>Archive update: libniji 2026-12-26.3, KDE Plasma 6.3 Desktop, LibreOffice 26.8, and Self-Hosted GHC 9.6 / Pandoc</h2>
+    <h2>libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</h2>
     <p class="when">28 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
     <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-26.3</code>
       (<code>2.39+niji20261226.3-1</code>) &mdash; fixing all three remaining CRIU issues &mdash; and lands one of
@@ -178,8 +189,7 @@
       environment), and a cleanly self-hosted <strong>GHC 9.6.6</strong> Haskell toolchain with Cabal, Alex, Happy,
       Hadrian, and <strong>Pandoc 3.1.11.1</strong>. <code>snowhalation</code> now crosses 11,000 binary packages
       at <strong>11,019 binaries across 4,610 sources</strong> (+1,513 binaries / +514 sources), with zero
-      bootstrap-seed binaries shipped. Upgrade with
-      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+      bootstrap-seed binaries shipped.</p>
     <h3>What's new</h3>
     <ul>
       <li><strong><code>libniji snapshot-2026-12-26.3</code> (<code>libc6 2.39+niji20261226.3-1+0yohane1</code>):</strong>
@@ -211,7 +221,7 @@
   </section>
 
   <section id="archive-2026-12-27" class="release">
-    <h2>Archive update: Complete Cinnamon 6.4 Desktop, Emacs/Neovim &amp; Daily-Driver Apps, Tiling WMs, Ops/Security Tools, and KiCad/Maxima/Pandas</h2>
+    <h2>Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</h2>
     <p class="when">27 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
     <p class="lead">Adds a fifth complete desktop environment with Cinnamon 6.4 (alongside XFCE, Sway, MATE 1.26,
       and LXQt 2.1), brings in flagship editors, daily-driver desktop applications, and tiling/lightweight window
@@ -219,8 +229,7 @@
       WeeChat, i3, awesome, Fluxbox, bspwm, dwm), rounds out security/monitoring/backup CLI tooling (Nmap, restic,
       Syncthing, Prometheus, UFW, Certbot), and delivers OpenBLAS, Pandas, IPython, Maxima, and KiCad 9.0.
       <code>snowhalation</code> now crosses 9,500 binaries and 4,000 sources at 9,506 binaries across 4,096
-      sources (+820 binaries / +438 sources). Upgrade with
-      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+      sources (+820 binaries / +438 sources).</p>
     <h3>What's new</h3>
     <ul>
       <li><strong>Complete Cinnamon 6.4 Desktop:</strong> <code>cinnamon</code> (<code>6.4.10</code>),
@@ -269,7 +278,7 @@
   </section>
 
   <section id="archive-2026-12-26b" class="release">
-    <h2>Archive update: libniji 2026-12-26.1, Flatpak &amp; XDG Portals, Podman/Suricata/Kea, Complete MATE 1.26 &amp; LXQt 2.1 Desktops</h2>
+    <h2>libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</h2>
     <p class="when">26 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
     <p class="lead">Upgrades the C library to <code>libniji snapshot-2026-12-26.1</code>
       (<code>2.39+niji20261226.1-1</code>, fixing <code>&lt;assert.h&gt;</code> re-inclusion visibility and
@@ -278,7 +287,7 @@
       and network/utility infrastructure (Suricata, ISC Kea, Gnuplot, 7-Zip, WasmEdge), completes both the MATE
       1.26 and LXQt 2.1 (+ Openbox) desktops, and restores 3 previously patched packages to 100% unpatched
       upstream builds. <code>snowhalation</code> now holds 8,686 binaries across 3,658 sources (+724 binaries /
-      +295 sources). Upgrade with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+      +295 sources).</p>
     <h3>What's new</h3>
     <ul>
       <li><strong><code>libniji snapshot-2026-12-26.1</code> (<code>2.39+niji20261226.1-1</code>):</strong> Fixes
@@ -381,10 +390,9 @@
 
 <footer>
   <div class="wrap">
-    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
-      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
-      trademark of Linus Torvalds.</p>
-    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
   </div>
 </footer>
 

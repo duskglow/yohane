@@ -114,12 +114,24 @@ for sid, sec in sections:
 </head>
 <body>
 
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="../">Overview</a>
+      <a href="../install.html">Install</a>
+      <a class="active" href="../notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
 <header class="pagehead">
   <div class="wrap">
-    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
     <h1>Release notes</h1>
-    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
-      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+    <p class="tagline">Archived entry &mdash; see <a href="../notes.html">current release notes</a> or
+      <a href="#all-releases">all releases</a> below.</p>
   </div>
 </header>
 
@@ -130,19 +142,38 @@ for sid, sec in sections:
 {foot}'''
     write(os.path.join(adir, sid + ".html"), page)
 
+new_arch_hdr = '''<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="../">Overview</a>
+      <a href="../install.html">Install</a>
+      <a class="active" href="../notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <h1>Release notes</h1>
+    <p class="tagline">Archived entry &mdash; see <a href="../notes.html">current release notes</a> or
+      <a href="#all-releases">all releases</a> below.</p>
+  </div>
+</header>'''
 for sid in sorted(archived):
     p = os.path.join(adir, sid + ".html")
     t = block_re.sub("", read(p))
     # pages from the first version of this script had the full contents list in the header and an older tagline
     t = toc_re.sub("", t)
-    t = re.sub(r'    <p class="tagline">An archived entry\..*?</p>\n',
-               '    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current '
-               'release notes</a>;\n      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>\n',
-               t, flags=re.S)
+    t = re.sub(r'(?:<nav class="topbar".*?</nav>\n\n)?<header class="pagehead">.*?</header>',
+               new_arch_hdr, t, count=1, flags=re.S)
     # sections that moved since this page was made: ../notes.html#X -> X.html
     t = re.sub(r'href="\.\./notes\.html#([^"]+)"', lambda m: f'href="{m.group(1)}.html"' if m.group(1) in archived
                else m.group(0), t)
     t = t.replace("\n</main>", "\n" + table(order, lambda s: link_arch(s, sid), "All releases", "all-releases", "") + "</main>", 1)
+    t = re.sub(r"<footer>.*?</html>", foot, t, count=1, flags=re.S)
     write(p, t)
 write(order_file, "\n".join(s for s in order if s in archived) + "\n")
 

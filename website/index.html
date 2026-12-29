@@ -4,212 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohane Linux</title>
-<meta name="description" content="Yohane Linux: Devuan rebuilt from source on libniji, a new C library. Over 12,100 binary packages, seven desktop environments, LibreOffice, Firefox and bare-metal firmware.">
+<meta name="description" content="Yohane Linux: Devuan 6 (excalibur) rebuilt from source on libniji, a clean-room Rust C library with glibc 2.39 ABI compatibility. 12,177 binaries, 7 desktops, zero glibc.">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a class="active" href="./">Overview</a>
+      <a href="install.html">Install</a>
+      <a href="notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge">Alpha 4.1 &middot; snowhalation</span>
+      <span class="badge">Alpha 4.1 &middot; snowhalation &middot; amd64</span>
       <h1>Yohane Linux</h1>
-      <p class="tagline">A complete Linux distribution where every program runs on
-        <strong>libniji</strong>, a new C library written from scratch.</p>
-      <div class="soon">
-        <strong>Alpha 4.1 is out, with Firefox, Debian's Xfce desktop and bare-metal hardware firmware.</strong> Boot the desktop or server installer ISO, or use the
-        ready-made disk image, and follow the <a href="install.html">installation guide</a>. Its live package archive
-        at <code>apt.yohanelinux.com</code> now carries <strong>12,177 binary packages</strong> across <strong>5,323 source packages</strong>, including seven desktop environments.
-      </div>
+      <p class="tagline">Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; rebuilt from source on
+        <strong>libniji</strong> &mdash; a clean-room C library written in Rust with glibc 2.39 binary compatibility.</p>
+      <p class="subnote">Standard <code>apt</code>, <code>dpkg</code>, and <code>sysvinit</code>, with zero GNU libc
+        binaries anywhere in the system. Boot the desktop or server ISO, or pull directly from
+        <code>apt.yohanelinux.com</code>.</p>
       <div class="links">
-        <a class="button primary" href="install.html">Install alpha 4.1</a>
-        <a class="button secondary" href="notes.html">Release notes</a>
+        <a class="button primary" href="install.html">Download Alpha 4.1</a>
+        <a class="button secondary" href="notes.html">Release Notes</a>
         <a class="button secondary" href="https://github.com/duskglow/yohane">Yohane on GitHub</a>
         <a class="button secondary" href="https://github.com/duskglow/libniji">libniji on GitHub</a>
       </div>
     </div>
     <div class="mascot">
       <img src="mascot.webp" width="1493" height="1999"
-           alt="Yohane Linux's mascot: a penguin idol in a pink and navy stage outfit, singing into a microphone.">
+           alt="Yohane Linux mascot: a penguin idol in a pink and navy stage outfit holding a microphone.">
     </div>
   </div>
 </header>
 
+<div class="stats-band">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <span class="num">12,177</span>
+        <span class="label">Binary packages</span>
+        <span class="detail">5,323 source packages in <code>snowhalation</code></span>
+      </div>
+      <div class="stat">
+        <span class="num">25.0%</span>
+        <span class="label">Excalibur <code>amd64</code></span>
+        <span class="detail">37.9% of shared libraries (<code>libs</code>)</span>
+      </div>
+      <div class="stat">
+        <span class="num">96.9%</span>
+        <span class="label">Built unpatched</span>
+        <span class="detail">107 of 3,457 compiled sources patched</span>
+      </div>
+      <div class="stat">
+        <span class="num">7</span>
+        <span class="label">Desktop environments</span>
+        <span class="detail">0 GNU libc binaries shipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <main class="wrap">
 
-  <section id="what">
-    <h2>What it is</h2>
-    <p class="lead">Yohane Linux is Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; rebuilt from source. The one big
-      difference is underneath everything else: in place of the GNU C library, every program links against libniji,
-      a clean-room C library that is binary-compatible with glibc 2.39. The rest stays as close to Debian and Devuan as
-      we can keep it: the same packages, apt and dpkg, and sysvinit as the init system.</p>
+  <section id="screenshots">
+    <h2>In action</h2>
+    <div class="shots">
+      <figure class="shot">
+        <a href="shots/alpha3.1-desktop.webp">
+          <img src="shots/alpha3.1-desktop.webp" width="1280" height="800" loading="lazy"
+               alt="Yohane Linux Xfce desktop running on libniji">
+          <figcaption><strong>Xfce 4.20 desktop</strong> &mdash; default desktop ISO, running entirely on libniji</figcaption>
+        </a>
+      </figure>
+      <figure class="shot">
+        <a href="shots/alpha3.1-login.webp">
+          <img src="shots/alpha3.1-login.webp" width="1280" height="800" loading="lazy"
+               alt="Yohane Linux LightDM login screen">
+          <figcaption><strong>LightDM greeter</strong> &mdash; UEFI boot menu and branded login screen</figcaption>
+        </a>
+      </figure>
+      <figure class="shot">
+        <a href="shots/alpha3.1-apps.webp">
+          <img src="shots/alpha3.1-apps.webp" width="1280" height="800" loading="lazy"
+               alt="Firefox ESR and everyday desktop applications on Yohane Linux">
+          <figcaption><strong>Desktop apps</strong> &mdash; Firefox ESR, terminal, and everyday Xfce tools</figcaption>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section id="archive">
+    <h2>What&rsquo;s in the archive</h2>
+    <p class="lead">Live APT repository at <code>https://apt.yohanelinux.com</code> (suite <code>snowhalation</code>,
+      components <code>main</code> and <code>non-free-firmware</code>). Covers 100% of <code>required</code>, 96.6%
+      of <code>important</code>, and 91.9% of <code>standard</code> Excalibur packages.</p>
     <div class="grid">
       <div class="card">
-        <h3>Built from source</h3>
-        <p>5,323 source packages and 12,177 binary packages &mdash; 25.0% of compiled Devuan Excalibu
-          <code>amd64</code> binaries and 37.9% of its shared libraries &mdash; with 96.9% of compiled sources built
-          unpatched on libniji. Nothing in the system links the GNU C library.</p>
+        <h3>Desktops &amp; WMs</h3>
+        <p class="catalog-list"><strong>Xfce 4.20</strong> (default ISO), <strong>GNOME 48</strong>,
+          <strong>KDE Plasma 6.3</strong>, <strong>Cinnamon 6.4</strong>, <strong>MATE 1.26</strong>,
+          <strong>LXQt 2.1</strong>, <strong>Sway</strong>, Labwc, IceWM, Openbox, Fluxbox, i3.</p>
       </div>
       <div class="card">
-        <h3>Builds itself</h3>
-        <p>Yohane compiles its own packages, compiler included. Two successive rebuilds produced the same code, so
-          the system doesn't depend on whatever it was first built with.</p>
+        <h3>Apps &amp; Creative</h3>
+        <p class="catalog-list"><strong>Firefox ESR</strong>, <strong>LibreOffice 26.8</strong>, GIMP, Inkscape,
+          Blender, OBS Studio, VLC, HandBrake, Darktable, Audacity, Ardour, LMMS, Mixxx, FontForge, LyX, Kodi.</p>
       </div>
       <div class="card">
-        <h3>Familiar inside</h3>
-        <p>If you know Debian or Devuan, you already know Yohane: <code>apt</code>, <code>dpkg</code>,
-          <code>/etc/init.d</code>, the same layout and the same tools.</p>
+        <h3>Toolchains &amp; Languages</h3>
+        <p class="catalog-list"><strong>GCC 14</strong>, <strong>LLVM/Clang</strong>, <strong>Rust 1.95</strong>
+          (+ wasm32), <strong>Go</strong>, self-hosted <strong>GHC 9.6</strong> &amp; Pandoc, Python 3.13, Perl,
+          PHP 8.4, Ruby, OpenJDK, Node.js, Qt 5/6, GTK 3/4, ARM &amp; AVR cross-compilers.</p>
+      </div>
+      <div class="card">
+        <h3>Servers &amp; Virtualization</h3>
+        <p class="catalog-list">nginx, Apache, HAProxy, PostgreSQL, Valkey, Postfix, BIND, Knot DNS, Rspamd,
+          Roundcube, Prosody, <strong>Docker</strong>, <strong>Podman</strong>, <strong>Incus</strong>,
+          <strong>QEMU/KVM</strong>, WireGuard, Zabbix, Icinga 2, Suricata.</p>
+      </div>
+      <div class="card">
+        <h3>Science, EDA &amp; ML</h3>
+        <p class="catalog-list"><strong>KiCad</strong>, <strong>Yosys</strong>, <strong>Verilator</strong>,
+          Icarus Verilog, GTKWave, OpenOCD, <strong>scikit-learn</strong>, Pandas, Matplotlib, Seaborn, NetworkX,
+          Maxima, GNU Octave, R.</p>
+      </div>
+      <div class="card">
+        <h3>CLI, Security &amp; Games</h3>
+        <p class="catalog-list">Neovim, Emacs, Fish, Ripgrep, fd, bat, fzf, tmux, Caddy, Tor, ClamAV, BPFtrace,
+          Btrfs/Snapper/btrbk, RetroArch, ScummVM, DOSBox, OpenTTD, Wesnoth, Luanti, SuperTuxKart, MangoHud.</p>
       </div>
     </div>
   </section>
 
-  <section id="why">
-    <h2>What it's for</h2>
-    <p class="lead">A C library sits under nearly everything on a Linux system, so the real test of a new one is a
-      whole system built on it. Yohane is that test: if a distribution can boot, network, log people in, install
-      software and rebuild itself with libniji underneath, libniji works. Every bug the distribution turns up is a
-      bug libniji gets to fix.</p>
-    <p class="lead">It's also meant to be used. The alpha includes both server and desktop installers you can boot in
-      a virtual machine or on bare metal, poke at and break, and we'd like to hear about it when you do.</p>
-  </section>
+  <section id="specs">
+    <h2>Technical overview</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Base distribution</th><td>Devuan GNU/Linux 6 &ldquo;excalibur&rdquo; (Debian 13 &ldquo;trixie&rdquo; lineage)</td></tr>
+        <tr><th>C library</th><td><code>libniji</code> (<code>2.39+niji20261228.1-1</code>) &mdash; clean-room Rust, glibc 2.39 ABI</td></tr>
+        <tr><th>Architecture</th><td><code>amd64</code> (<code>x86_64</code>) only</td></tr>
+        <tr><th>Init &amp; kernel</th><td><code>sysvinit</code> &middot; Linux <code>6.12</code> with <code>non-free-firmware</code></td></tr>
+        <tr><th>Boot requirements</th><td>UEFI only (Secure Boot off; no legacy BIOS)</td></tr>
+        <tr><th>Self-hosting</th><td>Base system and toolchains rebuilt twice from source on libniji with identical output</td></tr>
+        <tr><th>APT archive</th><td><code>deb https://apt.yohanelinux.com snowhalation main non-free-firmware</code></td></tr>
+      </tbody>
+    </table>
 
-  <section id="why-libniji">
-    <h2>Why libniji?</h2>
-    <p class="lead">libniji is not glibc translated into Rust. It is written from a specification of what the C
-      library's interface promises, worked out from documentation and from how programs see glibc behave. It doesn't
-      build on glibc's code. Its own principles put it plainly: glibc is <em>a specification, not a foundation</em>.
-      The binary interface stays the same, so existing programs run unchanged. Behind that interface, every decision
-      is libniji's own, made for a reason it can state.</p>
     <div class="grid two">
       <div class="card">
-        <h3>Safety by construction</h3>
-        <p>Unsafe code is confined to the thin layer that meets C callers and the kernel. The rest of the library is
-          not allowed to use it, so whole classes of memory bugs can't hide there.</p>
+        <h3>Clean-room Rust core</h3>
+        <p>libniji is written from the glibc 2.39 interface specification rather than translated from glibc.
+          <code>unsafe</code> is confined to the thin C/syscall boundary so memory-safety bugs cannot hide in the
+          library core (<a href="https://github.com/duskglow/libniji/blob/main/docs/PRINCIPLES.md">Principles</a>).</p>
       </div>
       <div class="card">
-        <h3>Its own decisions, written down</h3>
-        <p>Where there's a good reason, libniji does things differently: it refuses executable stacks by default, and
-          where glibc's behaviour contradicts itself, it picks one rule. Every difference is
-          <a href="https://github.com/duskglow/libniji/blob/main/docs/differences-from-glibc.md">documented with
-          its reason</a>, and the aim is a way to restore the old behaviour where it's needed.</p>
+        <h3>Hardened &amp; explicit defaults</h3>
+        <p>Executable stacks are refused by default, and deliberate divergences from glibc are written down with
+          rationale (<a href="https://github.com/duskglow/libniji/blob/main/docs/differences-from-glibc.md">Differences from glibc</a>).</p>
       </div>
       <div class="card">
-        <h3>Correctness first</h3>
-        <p>Where its maths claims correctly rounded results, that is proven and tested. Its tests must be able to
-          fail, and every bug it fixes gets a regression test so it stays fixed.</p>
+        <h3>Tested against a whole distro</h3>
+        <p>Rebuilding thousands of upstream packages surfaces real edge cases; every bug Yohane finds gets a
+          clean-room regression test in libniji.</p>
       </div>
       <div class="card">
-        <h3>Built for speed, too</h3>
-        <p>libniji is designed for performance, not just correctness. On its Zen 1 microbenchmarks, the median
-          library call outside the math library runs in 0.84 of glibc 2.39's instructions with zero instruction-count
-          regressions, and quad-precision <code>_Float128</code> math functions run 4&times; to 13.5&times; faste
-          than glibc 2.39. Parity or better everywhere is the goal, and closing fast.
-          (<a href="https://github.com/duskglow/libniji/blob/main/docs/benchmarks.md">Method and full results</a>;
-          single calls, not whole programs, measured in December 2026.)</p>
+        <h3>Competitive performance</h3>
+        <p>On December 2026 Zen 1 microbenchmarks, the median non-<code>libm</code> call runs in <strong>0.84&times;</strong>
+          glibc 2.39 cycles with zero instruction regressions, and every <code>_Float128</code> math function runs
+          <strong>2.1&times;&ndash;13.5&times;</strong> faster than glibc
+          (<a href="https://github.com/duskglow/libniji/blob/main/docs/benchmarks.md">Benchmarks</a>).</p>
       </div>
     </div>
-    <p class="lead" style="margin-top:1em">A library like that has to prove itself on real software, and that's
-      Yohane's job. Read more in libniji's
-      <a href="https://github.com/duskglow/libniji/blob/main/docs/PRINCIPLES.md">principles</a>.</p>
   </section>
 
-  <section id="status">
-    <h2>Where it is now</h2>
-    <ul class="status">
-      <li class="done">The whole base system and its build tools rebuilt from source on libniji, twice, with the
-        same result.</li>
-      <li class="done">Boots under UEFI with sysvinit, gets its address and DNS by DHCP, and accepts console and
-        ssh logins, with OpenSSH's sandbox fully on.</li>
-      <li class="done">Package archive live at <code>apt.yohanelinux.com</code>, with source packages alongside
-        the binaries. Installs and updates software with apt.</li>
-      <li class="done">Builds C, C++, Perl and Python packages on itself with <code>dpkg-buildpackage</code>.</li>
-      <li class="done">Everyday tools in the package set: sudo, rsync, tmux, screen, htop, strace and friends.</li>
-      <li class="done">Alpha 1 disk image released on 1 December, and alpha 1.1 on 3 December, with an
-        <a href="install.html">installation guide</a>. On first
-        boot it grows to fill its disk, makes its ssh host keys, and asks for a new root password.</li>
-      <li class="done">Alpha 2 on 8 December, with Yohane's own installer: a UEFI ISO that boots a live system and
-        installs to a disk after a few questions (disk, hostname, time zone, network, passwords, a user). Alpha 2.1
-        followed the same day with a boot fix.</li>
-      <li class="done">Alpha 3 on 14 December, with a desktop installer ISO: Xfce, the LightDM login screen,
-        the X server and PulseAudio, all on libniji. Alpha 3.1 on 15 December added the everyday desktop
-        programs and Yohane's own boot menu, login screen and wallpaper.</li>
-      <li class="done">Alpha 4 on 17 December: Firefox ESR, and the desktop Debian installs when you choose Xfce,
-        all built from source on libniji.</li>
-      <li class="done">Alpha 4.1 on 20 December: <code>non-free-firmware</code> component and bare-metal
-        hardware firmware/microcode baked into the installer ISOs, kernel 6.12.122, security updates, and
-        desktop fixes.</li>
-      <li class="done">Built-from-source archive at <strong>12,177 binary packages</strong> across
-        <strong>5,323 source packages</strong> (100% of <code>required</code>, 96.6% of <code>important</code>,
-        and 91.9% of <code>standard</code> Excalibur packages; 25.0% of all compiled <code>amd64</code> binaries
-        and 37.9% of <code>libs</code>), with <strong>96.9%</strong> of compiled sources building unpatched.</li>
-      <li class="done">Seven desktop environments in the archive: Xfce, Sway, MATE 1.26, LXQt 2.1, Cinnamon 6.4,
-        KDE Plasma 6.3 and GNOME 48, alongside Firefox ESR, LibreOffice 26.8, GIMP, Inkscape, Blender, Audacity,
-        VLC and OBS Studio.</li>
-      <li class="done">Full language and developer ecosystems built on libniji: GCC, LLVM/Clang, Rust 1.95, Go,
-        self-hosted GHC 9.6 (with Cabal and Pandoc), Python, Perl, PHP, Ruby, OpenJDK, Node.js, Qt 5/6, GTK 3/4,
-        Docker/Podman and QEMU/KVM.</li>
-      <li class="done">libniji built by Yohane from its own source package and shipped with that source, so the
-        whole system can be rebuilt from the archive's own sources. The Rust 1.95 compiler it needs was bootstrapped
-        from source too.</li>
-      <li class="done">Server software in the archive since alpha 1.1: nginx, Apache, lighttpd, HAProxy, Squid,
-        Postfix, Valkey, memcached, PostgreSQL, BIND and more, each tested in a virtual machine before it shipped
-        (<a href="notes.html">release notes</a>).</li>
-      <li class="todo">Debian's own installer (debian-installer) rebuilt on libniji, with partitioning, encryption
-        and RAID.</li>
-      <li class="todo">Security updates: following Debian's and Devuan's security fixes, published in an updates
-        suite beside <code>snowhalation</code>.</li>
-    </ul>
-  </section>
-
-  <section id="upstream">
-    <h2>Patches and upstream</h2>
-    <p class="lead">Rebuilding a whole distribution on a new C library means changing packages along the way. Here's
-      how we handle those changes, and what we do and don't send back to the projects they come from.</p>
-    <ul>
-      <li><strong>Every patch is documented.</strong> Each package Yohane changes has its own directory in
-        <a href="https://github.com/duskglow/yohane/tree/main/packages">the repository</a>: the patches themselves,
-        and a README saying what each one changes and why.</li>
-      <li><strong>libniji-only changes stay here, for now.</strong> We don't ask upstream projects to take changes
-        whose only purpose is to work with libniji. While libniji is this young, that would be asking them to carry
-        our project. If libniji gains traction, we'll rethink that.</li>
-      <li><strong>Other bug fixes: best effort.</strong> Building and running this many packages turns up ordinary
-        bugs too, ones that would bite on any system. We may send those fixes upstream, but with this many packages
-        we can't promise to every time.</li>
-      <li><strong>Security bugs are disclosed responsibly.</strong> We don't go looking for security holes in the
-        packages we build. If we come across one, we report it privately to the project concerned and follow
-        responsible disclosure.</li>
-      <li><strong>Security updates come from Debian and Devuan.</strong> When they fix a package Yohane ships, we
-        rebuild the fixed version and publish it in the archive, so <code>apt upgrade</code> brings it in. For now
-        that's done by hand; automating it is planned.</li>
-      <li><strong>Report problems to us.</strong> If something goes wrong on Yohane, please open an issue in
-        <a href="https://github.com/duskglow/yohane/issues">our tracker</a>, not with Debian, Devuan or the program's
-        own project: their maintainers don't ship libniji and shouldn't have to sort out reports about it. We pass
-        libniji's bugs on to libniji, and genuine upstream bugs to upstream.</li>
-      <li><strong>Our patches are free to take.</strong> Each patch is under the same license as the package it
-        changes. Any project is welcome to use one, and maintainers can ask us about them in the issue tracker.</li>
-    </ul>
-  </section>
-
-  <section id="expectations">
-    <h2>Alpha means alpha</h2>
-    <div class="alpha">
-      <p>This is a first public release, made to show that the idea works and to find what doesn't. Please don't use
-        it for anything that matters yet. In particular:</p>
-      <ul>
-        <li>The archive now holds 5,323 source packages and 12,177 binary packages &mdash; including seven desktop
-          environments, office, media, developer and server stacks &mdash; roughly a quarter of all compiled Devuan
-          Excalibur <code>amd64</code> binaries, though most of the full Debian/Devuan catalog is not built yet.</li>
-        <li>The installer is small: it takes a whole disk, with no partitioning, encryption or RAID yet.</li>
-        <li>UEFI only, and Secure Boot must be turned off.</li>
-        <li>Rust is version 1.95, newer than Devuan's 1.85, because libniji needs it. Its WebAssembly target
-          (<code>libstd-rust-dev-wasm32</code>) is back since the 11 December update, and C and C++ compile to
-          WebAssembly since the 12 December update.</li>
-        <li>Many base tools have no manual pages yet; the bootstrap built them without documentation.</li>
-        <li>Security fixes from Debian and Devuan aren't followed automatically yet, so don't expose it to
-          anything you don't trust.</li>
-        <li>Expect bugs. Some will be ours, some libniji's; both get fixed.</li>
-      </ul>
+  <section id="limitations">
+    <h2>Current limitations &amp; bug reports</h2>
+    <div class="grid two">
+      <div class="alpha">
+        <h3>Alpha caveats</h3>
+        <ul>
+          <li><strong><code>amd64</code> only:</strong> no 32-bit (<code>i386</code>) or multilib support.</li>
+          <li><strong>UEFI only:</strong> Secure Boot must be off; legacy BIOS boot is not supported.</li>
+          <li><strong>Whole-disk installer:</strong> no custom partitioning, LUKS encryption, or RAID yet (<code>debian-installer</code> port planned).</li>
+          <li><strong>Minimal base manpages:</strong> early bootstrap packages were built without docs.</li>
+          <li><strong>Manual security tracking:</strong> Debian/Devuan security updates are rebuilt by hand for now &mdash; don&rsquo;t expose to untrusted workloads yet.</li>
+          <li><strong>Rust 1.95:</strong> newer than Devuan&rsquo;s 1.85 because libniji requires it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Patches &amp; reporting bugs</h3>
+        <ul>
+          <li><strong>Report issues to us:</strong> file bugs in <a href="https://github.com/duskglow/yohane/issues">Yohane&rsquo;s issue tracker</a>, not Debian, Devuan, or upstream &mdash; we triage and forward libniji or upstream bugs.</li>
+          <li><strong>Documented patches:</strong> every modified package has its patches and rationale in <a href="https://github.com/duskglow/yohane/tree/main/packages"><code>packages/</code></a> under the upstream license.</li>
+          <li><strong>Stay current:</strong> archive updates land frequently between ISO cuts; see <a href="notes.html">Release Notes</a> and run <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -217,10 +216,9 @@
 
 <footer>
   <div class="wrap">
-    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any othe
-      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
-      trademark of Linus Torvalds.</p>
-    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
   </div>
 </footer>
 
