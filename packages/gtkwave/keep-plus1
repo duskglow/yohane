@@ -1,0 +1,2 @@
+Temporary #58 patch dropped after libniji snapshot-2026-12-29.2 fixed <regex.h>
+_REGEX_H guard; keep +1yohane2 monotonic until upstream bumps past 3.3.121-1.

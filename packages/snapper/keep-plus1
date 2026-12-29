@@ -1,0 +1,3 @@
+Temporary #59 patch dropped after libniji snapshot-2026-12-29.2 fixed C++11
+<stdlib.h> quick_exit/at_quick_exit; keep +1yohane2 monotonic until upstream
+bumps past 0.10.6-1.2.
