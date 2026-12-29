@@ -1,0 +1,120 @@
+--- a/debian/control
++++ b/debian/control
+@@ -3,11 +3,6 @@
+ Priority: optional
+ Maintainer: José Gutiérrez de la Concha <jose@zeroc.com>
+ Uploaders: Ondřej Surý <ondrej@debian.org>
+-Build-Depends-Indep: default-jdk,
+-                     gradle (>= 2),
+-                     gradle-ice-builder-plugin (>= 1.3.13),
+-                     libjgoodies-forms-java (>= 1.6.0),
+-                     libjgoodies-looks-java (>= 2.5.2)
+ Build-Depends: dpkg-dev (>= 1.22.5), debhelper,
+                debhelper-compat (= 10),
+                dh-exec,
+@@ -56,19 +51,6 @@
+  network programming interfaces and allows you to focus your efforts on
+  your application logic.
+ 
+-Package: libzeroc-ice3.7-java
+-Architecture: all
+-Multi-Arch: foreign
+-Section: java
+-Depends: ${misc:Depends}
+-Description: Ice for Java run-time libraries.
+- This package contains Ice for Java run-time libraries.
+- .
+- Ice is a comprehensive RPC framework that helps you network your software
+- with minimal effort. Ice takes care of all interactions with low-level
+- network programming interfaces and allows you to focus your efforts on
+- your application logic.
+-
+ Package: libzeroc-ice3.7t64
+ Provides: ${t64:Provides}
+ Replaces: libzeroc-ice3.7
+@@ -183,8 +165,7 @@
+ Package: zeroc-ice-all-runtime
+ Architecture: all
+ Section: net
+-Depends: libzeroc-ice3.7-java (= ${source:Version}),
+-         libzeroc-ice3.7t64 (>= ${source:Version}),
++Depends: libzeroc-ice3.7t64 (>= ${source:Version}),
+          libzeroc-icestorm3.7t64 (>= ${source:Version}),
+          php-zeroc-ice (>= ${source:Version}),
+          python3-zeroc-ice (>= ${source:Version}),
+@@ -193,7 +174,6 @@
+          zeroc-ice-utils (>= ${source:Version}),
+          zeroc-icebox (>= ${source:Version}),
+          zeroc-icegrid (>= ${source:Version}),
+-         zeroc-icegridgui (>= ${source:Version}),
+          zeroc-icepatch2 (>= ${source:Version}),
+          zeroc-icebridge (>= ${source:Version}),
+          ${misc:Depends}
+@@ -247,26 +227,6 @@
+  .
+  Ice is a comprehensive RPC framework that helps you network your software
+  with minimal effort. Ice takes care of all interactions with low-level
+- network programming interfaces and allows you to focus your efforts on
+- your application logic.
+-
+-Package: zeroc-icegridgui
+-Architecture: all
+-Multi-Arch: foreign
+-Section: admin
+-Depends: default-jre,
+-         libzeroc-ice3.7-java (= ${source:Version}),
+-         ${java:Depends},
+-         ${misc:Depends}
+-Description: IceGrid Admin graphical client
+- The IceGrid service helps you locate, deploy and manage Ice servers.
+- .
+- The IceGrid GUI give you complete control over your deployed applications.
+- Activities such as starting a server or modifying a configuration setting are
+- just a mouse click away.
+- .
+- Ice is a comprehensive RPC framework that helps you network your software
+- with minimal effort. Ice takes care of all interactions with low-level
+  network programming interfaces and allows you to focus your efforts on
+  your application logic.
+ 
+--- a/debian/rules
++++ b/debian/rules
+@@ -96,13 +96,7 @@
+ 	done
+ 
+ override_dh_auto_build-indep:
+-	$(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) -C cpp slice2java
+-	$(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) LANGUAGES=java srcs
+-	GRADLEARGS="$(GRADLEARGS) -PtargetJavaRelease=$(java_compat_level)" $(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) LANGUAGES=java-compat srcs
+-ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+-	$(MAKE) $(MAKEOPTS) LANGUAGES=java tests
+-	GRADLEARGS="$(GRADLEARGS) -PtargetJavaRelease=$(java_compat_level)" $(MAKE) $(MAKEOPTS) LANGUAGES=java-compat tests
+-endif
++	true
+ 
+ override_dh_auto_install-arch:
+ 	$(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) PYTHON=python3 LANGUAGES="cpp python" CONFIGS="shared cpp11-shared static cpp11-static" install
+@@ -112,9 +106,8 @@
+ 	rm -rf $(addprefix $(DESTDIR)/,$(INSTALL_EXCLUDE))
+ 
+ override_dh_auto_install-indep:
+-	$(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) LANGUAGES=java install
+-	GRADLEARGS="$(GRADLEARGS) -PtargetJavaRelease=$(java_compat_level)" $(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) LANGUAGES=java-compat install
+-	rm -rf $(DESTDIR)/usr/share/java/*-sources.jar
++	mkdir -p $(DESTDIR)/usr/share/ice
++	cp -a slice $(DESTDIR)/usr/share/ice/
+ 
+ override_dh_auto_clean-arch:
+ 	$(MAKE) $(MAKEOPTS) OPTIMIZE=$(OPTIMIZE) PYTHON=python3 LANGUAGES="cpp python" CONFIGS="shared cpp11-shared static cpp11-static" distclean
+@@ -141,10 +134,7 @@
+ endif
+ 
+ override_dh_auto_test-indep:
+-ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+-	-python3 java/allTests.py --rfilter Glacier2 --rfilter IceGrid --rfilter IceDiscovery
+-	-python3 java-compat/allTests.py --rfilter Glacier2 --rfilter IceGrid --rfilter IceDiscovery
+-endif
++	true
+ 
+ override_dh_clean:
+ 	find . -iname "*.pyc" -exec rm -rf {} \;
