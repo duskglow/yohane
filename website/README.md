@@ -29,3 +29,17 @@ After adding a section to `notes.html` (newest first, with its line in the conte
 It moves any section past the fifth into `notes/`, rewrites links between sections (and `notes.html#...` links in the
 other pages) to wherever their target now lives, and keeps old `notes.html#<id>` bookmarks working with a small inline
 redirect. Running it again changes nothing. Publishing copies the `notes/` directory along with the other files.
+
+## Sanity check & deploy verification
+
+Before pushing to `main` (which deploys via Cloudflare Workers using `wrangler.jsonc`), run:
+
+    python3 -I tools/website-check.py website
+
+This validates required files, `wrangler.jsonc`, UTF-8/LF encoding, HTML structure, local links/assets/anchors,
+`notes-archive.py` consistency, cross-page package count agreement between `index.html` and `notes.html`, and
+public-repo hygiene. It also runs automatically via `.github/workflows/website-check.yml` on PRs and pushes to `main`.
+
+After deploy, verify the live site with:
+
+    python3 -I tools/website-check.py website --live https://yohanelinux.com
