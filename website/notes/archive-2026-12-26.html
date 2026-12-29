@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</title>
+<meta name="description" content="Archived Yohane Linux release notes: Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../mascot.webp" width="1493" height="1999" alt=""> Yohane Linux</a>
+    <h1>Release notes</h1>
+    <p class="tagline">An archived entry. The newest releases are in the <a href="../notes.html">current release notes</a>;
+      every release is listed <a href="#all-releases">at the bottom of this page</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-26" class="release">
+    <h2>Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</h2>
+    <p class="when">26 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Rounds out the Sway/Wayland desktop into a complete daily-driver environment, adds the full
+      KDE Frameworks 6 Tier 3 library stack plus Plasma 6 <code>libplasma</code>, <code>konsole 25.04</code>, and
+      <code>kate 25.04</code>, brings in major video, streaming, and photography applications (VLC 3.0.24, OBS
+      Studio 30.2.3, HandBrake 1.9.2, Darktable 5.0.1) alongside PowerDNS 4.9.20 and Zsh 5.9, and restores full
+      features across 4 more previously trimmed packages (3 of them now 100% unpatched). <code>snowhalation</code>
+      now holds 7,962 binaries across 3,363 sources (+359 binaries / +95 sources). Upgrade with
+      <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong>Complete Sway/Wayland Desktop:</strong> <code>swaylock</code>, <code>swayidle</code>,
+        <code>grim</code>, <code>slurp</code>, <code>wl-clipboard</code>, <code>mako-notifier</code>,
+        <code>wofi</code>, <code>foot</code> (<code>1.21.0</code>), <code>fuzzel</code> (<code>1.12.0</code>),
+        <code>kanshi</code>, <code>wlr-randr</code>, <code>brightnessctl</code>, <code>wf-recorder</code>, and
+        <code>xdg-desktop-portal-wlr</code> (with <code>fcft</code>, <code>tllist</code>, <code>nanosvg</code>).</li>
+      <li><strong>Video, Streaming &amp; Photography:</strong> <code>vlc</code> (<code>3.0.24-0+deb13u1</code>, with
+        <code>libmatroska</code>, <code>libebml</code>, <code>libdvbpsi</code>, <code>libcddb</code>,
+        <code>libkate</code>, <code>liboggz</code>, <code>libopenmpt-modplug</code>, <code>libspatialaudio</code>,
+        <code>libvncserver</code>, <code>pupnp</code>, <code>sidplay-libs</code>, <code>vcdimager</code>,
+        <code>lirc</code>), <code>obs-studio</code> (<code>30.2.3+dfsg-3</code>, with <code>qt6-imageformats</code>,
+        <code>libmng</code>, <code>websocketpp</code>, <code>qr-code-generator</code>, <code>asio</code>),
+        <code>handbrake</code> (<code>1.9.2+ds1-1</code>), and <code>darktable</code> (<code>5.0.1-2</code>, with
+        <code>colord-gtk</code>, <code>graphicsmagick</code>, <code>osm-gps-map</code>).</li>
+      <li><strong>KF6 Tier 3, Plasma 6 Core &amp; KDE Apps:</strong> All 14 KF6 Tier 3 libraries
+        (<code>kf6-solid</code>, <code>kf6-kwallet</code>, <code>kf6-kio</code>, <code>kf6-kparts</code>,
+        <code>kf6-ktextwidgets</code>, <code>kf6-ktexteditor</code>, <code>kf6-knewstuff</code>,
+        <code>kf6-kcmutils</code>, <code>kf6-kdeclarative</code>, <code>kf6-knotifyconfig</code>,
+        <code>kf6-kpty</code>, <code>kf6-kdesu</code>, <code>kf6-kpackage</code>, <code>kf6-kirigami</code>) plus
+        <code>kf6-attica</code>, <code>kf6-kded</code>, <code>kf6-syndication</code>,
+        <code>kf6-syntax-highlighting</code>, <code>kf6-kuserfeedback</code>, <code>kf6-ksvg</code>,
+        <code>plasma-activities</code>, <code>libplasma</code> (<code>6.3.5-1</code>), <code>qca2</code>,
+        <code>phonon</code>, <code>qt6-charts</code>, <code>qt6-speech</code>, <code>qtkeychain</code>,
+        <code>speech-dispatcher</code>/<code>espeak-ng</code>/<code>espeak</code>, and flagship KDE 6 applications
+        <code>konsole</code> (<code>4:25.04.2-1</code>) and <code>kate</code> (<code>4:25.04.3-2</code>).</li>
+      <li><strong>Server, Shell &amp; 4 Restored Packages:</strong> <code>pdns</code> (<code>4.9.20-0+deb13u1</code>,
+        with <code>yaml-cpp</code>), <code>zsh</code> (<code>5.9-8</code>), unpatched <code>newt</code>
+        (<code>0.52.25-1</code>, Tcl and DocBook restored), unpatched <code>pulseaudio</code>
+        (<code>+1yohane3</code>, LIRC module restored), unpatched <code>upower</code> (<code>+1yohane2</code>,
+        <code>libimobiledevice</code> restored), and <code>gvfs</code> (<code>+1yohane4</code>, Apple AFC backend
+        restored alongside SMB, Blu-ray, Bluetooth, and NFS).</li>
+    </ul>
+    <h3>How we tested it</h3>
+    <p>Verified archive integrity (<code>reprepro check snowhalation</code>, <code>checkpool fast</code>, 3,363/3,363
+      sources, <code>obs-studio</code> and <code>kate</code> runtime dependencies completely satisfied) and booted a
+      fresh KVM VM upgraded to <code>snowhalation</code>: verified <code>foot 1.21.0</code>, <code>fuzzel 1.12.0</code>,
+      <code>wl-clipboard 2.2.1</code>, <code>brightnessctl</code>, and clean dynamic linking across all 13 installed
+      Wayland/Sway binaries; ran <code>HandBrakeCLI 1.9.2</code>, <code>darktable-cli 5.0.1</code>,
+      <code>vlc 3.0.24</code>, <code>obs 30.2.3</code>, <code>konsole 25.04.2</code>, <code>kate 25.04.3</code>,
+      <code>pdns_server 4.9.20</code>, and <code>zsh 5.9</code>; verified all 4 restored packages (unpatched
+      <code>libnewt0.52</code>, <code>pulseaudio-module-lirc</code>, <code>upowerd</code> linked against
+      <code>libimobiledevice</code>, and <code>gvfsd-afc</code> / <code>gvfs-afc-volume-monitor</code>), with
+      <code>dmesg</code> clean.</p>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29">Archive update: libniji 2026-12-28.1, Pro Audio, Embedded/FPGA &amp; ML, Self-Hosting, and Games — 25% Excalibur Milestone</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="../notes.html#archive-2026-12-28b">Archive update: libniji 2026-12-27.1 Performance Milestone, GNOME 48 Core Desktop, Modern CLI &amp; Power Tools, and Security/Forensics</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="../notes.html#archive-2026-12-28">Archive update: libniji 2026-12-26.3, KDE Plasma 6.3 Desktop, LibreOffice 26.8, and Self-Hosted GHC 9.6 / Pandoc</a></td></tr>
+        <tr><td class="date">27 December 2026</td><td><a href="../notes.html#archive-2026-12-27">Archive update: Complete Cinnamon 6.4 Desktop, Emacs/Neovim &amp; Daily-Driver Apps, Tiling WMs, Ops/Security Tools, and KiCad/Maxima/Pandas</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="../notes.html#archive-2026-12-26b">Archive update: libniji 2026-12-26.1, Flatpak &amp; XDG Portals, Podman/Suricata/Kea, Complete MATE 1.26 &amp; LXQt 2.1 Desktops</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="#archive-2026-12-26">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25.html">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="archive-2026-12-24.html">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="archive-2026-12-23.html">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project. It is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization; their names are used only to describe where Yohane's packages come from. Linux is a registered
+      trademark of Linus Torvalds.</p>
+    <p>Bugs and ideas: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
