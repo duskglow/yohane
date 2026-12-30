@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</title>
+<meta name="description" content="Archived Yohane Linux release notes: libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="../">Overview</a>
+      <a href="../install.html">Install</a>
+      <a class="active" href="../notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <h1>Release notes</h1>
+    <p class="tagline">Archived entry &mdash; see <a href="../notes.html">current release notes</a> or
+      <a href="#all-releases">all releases</a> below.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-28" class="release">
+    <h2>libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</h2>
+    <p class="when">28 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-26.3</code>
+      (<code>2.39+niji20261226.3-1</code>) &mdash; fixing all three remaining CRIU issues &mdash; and lands one of
+      the largest archive expansions yet: the full <strong>LibreOffice 26.8.3.1</strong> office suite, the
+      <strong>KDE Plasma 6.3</strong> desktop environment and core KDE applications (our sixth complete desktop
+      environment), and a cleanly self-hosted <strong>GHC 9.6.6</strong> Haskell toolchain with Cabal, Alex, Happy,
+      Hadrian, and <strong>Pandoc 3.1.11.1</strong>. <code>snowhalation</code> now crosses 11,000 binary packages
+      at <strong>11,019 binaries across 4,610 sources</strong> (+1,513 binaries / +514 sources), with zero
+      bootstrap-seed binaries shipped.</p>
+    <h3>What's new</h3>
+    <ul>
+      <li><strong><code>libniji snapshot-2026-12-26.3</code> (<code>libc6 2.39+niji20261226.3-1+0yohane1</code>):</strong>
+        resolves <code>libniji</code> issues <code>#49</code>, <code>#50</code>, and <code>#51</code> (allowing all
+        three temporary CRIU workarounds to be dropped; <code>criu 4.1.1-1+1yohane2</code> now builds cleanly with
+        only its upstream typo fix), plus <code>libm</code> long-double complex/hypotenuse fixes and
+        <code>printf</code>/<code>regex</code> instruction reductions.</li>
+      <li><strong>LibreOffice 26.8.3.1:</strong> complete office suite built unmodified against <code>libniji</code>
+        &mdash; <code>libreoffice</code>, <code>libreoffice-writer</code>, <code>libreoffice-calc</code>,
+        <code>libreoffice-impress</code>, <code>libreoffice-draw</code>, <code>libreoffice-math</code>, and
+        <code>libreoffice-base</code> (<code>4:26.8.3.1-0+deb13u1</code>) along with all 35 document-filter,
+        solver, and XML-security library dependencies. Verified live headless HTML-to-PDF export in KVM.</li>
+      <li><strong>KDE Plasma 6.3 Desktop &amp; Core Apps:</strong> <code>plasma-desktop</code>
+        (<code>4:6.3.6-1</code>), <code>plasma-workspace</code> (<code>4:6.3.6-2</code>), <code>kwin-x11</code> and
+        <code>kwin-wayland</code> (<code>4:6.3.6-1+deb13u1</code>), <code>breeze</code> (<code>4:6.3.5-1</code>),
+        <code>systemsettings</code> (<code>4:6.3.4-2</code>), <code>plasma-nm</code> (<code>4:6.3.4-2+1yohane1</code>,
+        built without Chromium WebEngine), <code>powerdevil</code> (<code>4:6.3.6-1</code>),
+        <code>xdg-desktop-portal-kde</code> (<code>6.3.5-1</code>), <code>dolphin</code>
+        (<code>4:25.04.3-1+deb13u1</code>), <code>okular</code> (<code>4:25.04.2-1+deb13u2</code>),
+        <code>gwenview</code> (<code>4:25.04.3-1</code>), and <code>ark</code> (<code>4:25.04.3-1</code>).</li>
+      <li><strong>Self-Hosted GHC 9.6.6 &amp; Haskell / Pandoc Ecosystem:</strong> bootstrapped <code>ghc</code>
+        from an isolated stage-0 seed, built <code>hadrian</code> (<code>9.6.6-2</code>), and immediately
+        self-hosted unmodified <code>ghc 9.6.6-4+0yohane1</code> (all 78 ABI <code>Provides</code> hashes match
+        upstream Debian identically; zero seed binaries in <code>snowhalation</code>), plus self-hosted
+        <code>alex</code> (<code>3.4.0.1</code>) and <code>happy</code> (<code>1.20.1.1</code>),
+        <code>cabal-install</code> (<code>3.10.3.0</code>), <code>pandoc</code> (<code>3.1.11.1</code>), and 276
+        Haskell libraries.</li>
+    </ul>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">30 December 2026</td><td><a href="../notes.html#archive-2026-12-30">libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29c">libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29b">Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="../notes.html#archive-2026-12-28b">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="#archive-2026-12-28">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
+        <tr><td class="date">27 December 2026</td><td><a href="archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26.html">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25.html">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="archive-2026-12-24.html">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="archive-2026-12-23.html">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
