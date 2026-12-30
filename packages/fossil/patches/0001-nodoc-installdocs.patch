@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -44,6 +44,8 @@
+ 			     $(FOSSIL_CONF_SQLITE_OPTIONS) \
+ 			     --disable-fusefs
+ 
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ execute_after_dh_installdocs:
+ 	mv debian/fossil/usr/share/doc/fossil/changes.wiki \
+ 	   debian/fossil/usr/share/doc/fossil/changelog
++endif

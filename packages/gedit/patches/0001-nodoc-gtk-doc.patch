@@ -1,0 +1,17 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -10,7 +10,14 @@
+ 	dh $@
+ 
+ override_dh_auto_configure:
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	dh_auto_configure -- -Dgtk_doc=true
++else
++	dh_auto_configure -- -Dgtk_doc=false
++endif
++
++execute_before_dh_install:
++	mkdir -p debian/tmp/usr/share/gtk-doc
+ 
+ override_dh_girepository:
+ 	dh_girepository	-ldebian/tmp/usr/share/gedit/gir-1.0 \

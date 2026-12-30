@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -22,8 +22,10 @@
+ 	    --configure-args=--system-zstd \
+ 	    $(NULL)
+ 
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ execute_after_dh_auto_build:
+ 	cd docs; LC_ALL=C.UTF-8 LANGUAGE=C.UTF-8 sphinx-build -bhtml . _build/html
+ 
+ execute_after_dh_installdocs:
+ 	dh_sphinxdoc
++endif

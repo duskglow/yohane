@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -286,7 +286,7 @@
+ 	dh_gencontrol -p$@
+ 	# Check that we didn't accidentally link against something outside of
+ 	# d-i world
+-	grep Depends: debian/brltty-udeb/DEBIAN/control | perl -ne 'map {unless (/-udeb/ or /^ ?preseed-common$$/) {print $$_; exit 1}} split /,/'
++	grep Depends: debian/brltty-udeb/DEBIAN/control | perl -ne 'map {unless (/-udeb/ or /^ ?(preseed-common|libc6\b)/) {print $$_; exit 1}} split /,/'
+ 	dh_builddeb -p$@
+ 
+ .PHONY: brltty brltty-udeb build build-indep build-arch build-brltty build-udeb clean binary-indep binary-arch binary

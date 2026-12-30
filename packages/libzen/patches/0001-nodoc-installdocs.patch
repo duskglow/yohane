@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -30,7 +30,9 @@
+ 
+ override_dh_installdocs:
+ 	dh_installdocs
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	fromdos debian/*/usr/share/doc/*/*.txt
++endif
+ 
+ override_dh_makeshlibs:
+ 	dh_makeshlibs -- -c4
