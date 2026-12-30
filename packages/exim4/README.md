@@ -25,3 +25,9 @@ comments out `LOOKUP_MYSQL` and `LOOKUP_PGSQL`, empties `LOOKUP_INCLUDE` and rem
 The build dependencies dropped in the bootstrap (`default-libmysqlclient-dev`, `libpq-dev`) are in Yohane's archive now, so `drop-build-deps` and `patches/0001-no-sql-lookups.patch` are removed and the package builds as in Debian again. That brings back MySQL and PostgreSQL lookups in `exim4-daemon-heavy`.
 
 **Version.** It shipped as `4.98.2-1+deb13u7+1yohane1`, and a plain rebuild of the same Debian version (`+0yohane1`) would sort below that. Under decision 43 a version only means "a newer release", so `keep-plus1` keeps it in the `+1` series: `4.98.2-1+deb13u7+1yohane2` (`revision` 2), checked with `dpkg --compare-versions`. The next Debian revision starts again at `+0yohane1`.
+
+## Retired `keep-plus1` (`4.98.2-1+deb13u8`)
+
+Debian security release `4.98.2-1+deb13u8` advances past `4.98.2-1+deb13u7`,
+so `keep-plus1` and `revision` are retired and `exim4` returns to plain
+unpatched `+0yohane1`.

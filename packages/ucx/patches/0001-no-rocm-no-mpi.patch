@@ -1,0 +1,46 @@
+--- a/debian/control
++++ b/debian/control
+@@ -10,12 +10,6 @@
+  libibmad-dev,
+  libibumad-dev,
+  libfuse3-dev,
+- libamdhip64-dev [amd64 arm64 ppc64el],
+- libhsa-runtime-dev [arm64 amd64 ppc64el],
+- libhsakmt-dev [arm64 amd64 ppc64el],
+- hipcc [arm64 amd64  ppc64el],
+- mpi-default-dev,
+- mpi-default-bin,
+  pkgconf,
+  golang-go,
+  default-jdk,
+--- a/debian/rules
++++ b/debian/rules
+@@ -7,15 +7,11 @@
+ DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
+ LIBDIR:=/usr/lib/$(DEB_HOST_MULTIARCH)
+ 
+-include /usr/share/mpi-default-dev/debian_defaults
+-MPI:=$(LIBDIR)/$(ARCH_DEFAULT_MPI_IMPL)
+ 
+-export HIPCXX=clang++-19
+ 
+-export MPICC=mpicc
+ 
+ ARCH_HIP:= amd64 arm64 ppc64el
+-HIP:= $(if $(filter $(DEB_TARGET_ARCH), $(ARCH_HIP)),--with-rocm=/usr,)
++HIP:= --without-rocm
+ 
+ %:
+ 	dh $@ 
+@@ -34,9 +30,9 @@
+ 
+ 
+ override_dh_auto_configure:
+-	CPPFLAGS="-I/usr/include/hsa -I/usr/include/hip" dh_auto_configure --  \
++	dh_auto_configure --  \
+ 		--enable-mt \
+-		--with-mpi=/usr \
++		--without-mpi \
+ 		$(VERBS) \
+ 		$(NUMA) \
+ 		$(HIP) \
