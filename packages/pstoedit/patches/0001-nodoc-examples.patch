@@ -1,0 +1,14 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -20,9 +20,11 @@
+ 	@echo "Clear rpath in GUI executable; remove if build system starts doing this itself."
+ 	-chrpath --delete debian/tmp/usr/bin/PstoeditQtGui
+ 
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ execute_after_dh_installexamples:
+ 	@echo "Upstream tarball has +x set on non-executable files, need to clear if installed."
+ 	chmod --verbose a-x debian/pstoedit/usr/share/doc/pstoedit/examples/*.ps
++endif
+ 
+ override_dh_installchangelogs:
+ 	dh_installchangelogs doc/changelog.htm
