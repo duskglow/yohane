@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -162,8 +162,10 @@
+ 	dh_makeshlibs -a -V '$(libpkg)'
+ 	dh_shlibdeps -a -l debian/$(libpkg)/$(libtriplet) -L$(libpkg)
+ 	dh_installexamples -a
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	rm debian/pari-gp/usr/share/doc/pari-gp/examples/Makefile
+ 	install -p -m 644 obj-cfg/Makefile.examples debian/pari-gp/usr/share/doc/pari-gp/examples/Makefile
++endif
+ 
+ #Must not depend on anything. This is to be called by binary-arch/binary-indep
+ # in another 'make' thread.

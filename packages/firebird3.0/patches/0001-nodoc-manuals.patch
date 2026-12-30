@@ -1,0 +1,21 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -111,14 +111,10 @@
+ 	NOCONFIGURE=1 sh autogen.sh
+ 	dh_auto_configure -- $(confflags)
+ 
+-ifneq (,$(filter nodoc,$(subst $(COMMA), ,$(DEB_BUILD_OPTIONS))))
+-    MANUALS_BASE_USR :=
+-    MANUALS_BASE_SYS :=
+-else
+-    MANUALS_BASE_USR := isql-fb gbak gfix gpre gsec fbstat nbackup \
+-                        fbsvcmgr fbtracemgr fb_lock_print fb_config
+-    MANUALS_BASE_SYS := fbguard firebird
+-endif
++# debian/make_packages.sh unconditionally installs these manpages for alternatives
++MANUALS_BASE_USR := isql-fb gbak gfix gpre gsec fbstat nbackup \
++                    fbsvcmgr fbtracemgr fb_lock_print fb_config
++MANUALS_BASE_SYS := fbguard firebird
+ MANUALS := $(addprefix debian/man/,$(addsuffix .1,$(MANUALS_BASE_USR))) \
+            $(addprefix debian/man/,$(addsuffix .8,$(MANUALS_BASE_SYS)))
+ 

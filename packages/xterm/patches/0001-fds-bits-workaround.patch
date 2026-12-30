@@ -1,0 +1,12 @@
+--- a/xterm.h
++++ b/xterm.h
+@@ -355,6 +355,9 @@
+ #define IGNORE_RC(func) (void) func
+ #endif /* gcc workarounds */
+ #if (XtSpecificationRelease >= 6) && !defined(NO_XPOLL_H) && !defined(sun)
++#ifndef __FDS_BITS
++#define __FDS_BITS(set) ((set)->fds_bits) /* temporary workaround for duskglow/libniji#66 */
++#endif
+ #include <X11/Xpoll.h>
+ #define USE_XPOLL_H 1
+ #else

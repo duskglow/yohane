@@ -1,0 +1,18 @@
+--- a/libemf/libemf.cpp
++++ b/libemf/libemf.cpp
+@@ -21,6 +21,7 @@
+ #include <iostream>
+ #include <climits>
+ 
++#include <byteswap.h>
+ #include "libemf.h"
+ 
+ namespace EMF {
+@@ -72,7 +73,6 @@
+     if ( not bigEndian() ) {
+       return a;
+     }
+-#include <byteswap.h>
+     return bswap_32(a);
+   }
+ 

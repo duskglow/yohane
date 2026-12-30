@@ -11,3 +11,7 @@
 Drop the ROCm and MPI build dependencies and configure with
 `--without-rocm --without-mpi` so `libucx0`/`libucx-dev` build cleanly and
 unblock `openmpi`, `hdf5`, `gdal`, `vtk9`, `opencv`, and `mlt`.
+
+## Temporary `__CPU_SETSIZE` fallback (`0002-cpu-setsize-fallback.patch`)
+
+`src/ucs/memory/numa.c` uses `__CPU_SETSIZE`, which `<sched.h>` does not yet define on `libniji 2.39+niji20261229.2-1` (https://github.com/duskglow/libniji/issues/64). Define `__CPU_SETSIZE` to `CPU_SETSIZE` until `#64` lands.
