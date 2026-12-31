@@ -1,0 +1,1 @@
+Temporary #65 patch dropped after libniji snapshot-2026-12-31.1 added <bits/types/struct_iovec.h>; keep +1yohane2 monotonic until upstream advances past 2.1.0-1.1.

@@ -1,0 +1,1 @@
+Temporary ECL bootstrap & #63 patches dropped after sbcl self-hosted and libniji snapshot-2026-12-31.1 fixed struct _xstate; keep +1yohane2 monotonic until upstream advances past 2:2.5.2-1.

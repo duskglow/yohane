@@ -1,0 +1,1 @@
+Temporary #66 patch dropped after libniji snapshot-2026-12-31.1 defined __FDS_BITS; keep +1yohane2 monotonic until upstream advances past 398-1.

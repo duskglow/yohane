@@ -1,9 +1,6 @@
 # picocom
 
-## Temporary `__MAX_BAUD` fallback (`0001-max-baud-fallback.patch`)
-
-**Problem.** `termios2.c` checks `speed > __MAX_BAUD`, which is not yet defined
-by `libniji 2.39+niji20261229.1-1` `<termios.h>` (https://github.com/duskglow/libniji/issues/62).
-
-**Change.** Fallback `#define __MAX_BAUD B4000000` when undefined. Remove once
-https://github.com/duskglow/libniji/issues/62 lands in a libniji snapshot.
+Unpatched since `libniji snapshot-2026-12-30.1` / `2026-12-31.1` fixed
+https://github.com/duskglow/libniji/issues/62 (`<termios.h>` `__MAX_BAUD`).
+`keep-plus1` and `revision` (`2`) preserve monotonic upgrade ordering over
+`3.1-4+1yohane1` until upstream advances past `3.1-4`.

@@ -1,5 +1,6 @@
 # xterm
 
-## Temporary `__FDS_BITS` workaround (`0001-fds-bits-workaround.patch`)
-
-`<sys/select.h>` on `libniji 2.39+niji20261229.2-1` does not define `__FDS_BITS(set)` (https://github.com/duskglow/libniji/issues/66), causing `<X11/Xpoll.h>` to fall back to `->__fds_bits` while `fd_set` uses `fds_bits` under `_XOPEN_SOURCE=700`. Define `__FDS_BITS(set)` before `<X11/Xpoll.h>` until `#66` lands.
+Unpatched since `libniji snapshot-2026-12-31.1` fixed
+https://github.com/duskglow/libniji/issues/66 (`<sys/select.h>` `__FDS_BITS`).
+`keep-plus1` and `revision` (`2`) preserve monotonic upgrade ordering over
+`398-1+1yohane1` until upstream advances past `398-1`.
