@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,79 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2026-12-31">31 Dec &middot; 10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a>
       <a href="#archive-2026-12-30">30 Dec &middot; libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a>
       <a href="#archive-2026-12-29c">29 Dec &middot; libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a>
       <a href="#archive-2026-12-29b">29 Dec &middot; Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a>
       <a href="#archive-2026-12-29">29 Dec &middot; libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% milestone)</a>
-      <a href="#archive-2026-12-28b">28 Dec &middot; libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2026-12-31" class="release">
+    <h2>10,000+ Compiled <code>amd64</code> &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</h2>
+    <p class="when">31 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Crosses <strong>10,000 compiled <code>amd64</code> binaries</strong> (10,303, or <strong>29.2%</strong>
+      of Devuan Excalibur) and <strong>3,000 <code>libs</code> binaries</strong> (3,006, or <strong>44.8%</strong>),
+      bringing Yohane to <strong>10 full desktop environments</strong> with Enlightenment 0.27 and landing the entire
+      HPC/vision/pro-media stack &mdash; <code>openmpi</code>, <code>mpich</code>, <code>hdf5</code>,
+      <code>gdal</code>, <code>vtk9</code>, <code>opencv</code>, <code>mlt</code>, <strong>Krita</strong>,
+      <strong>Kdenlive</strong>, and <strong>Shotcut</strong> &mdash; alongside the <code>exim4</code>
+      <code>4.98.2-1+deb13u8</code> security update, Ceph, Qt Creator, Calligra, Mono/.NET, Gradle/Kotlin, R
+      tidyverse/Shiny, and computer algebra (PARI/GP, GAP, Singular). <code>snowhalation</code> reaches
+      <strong>31,997 binaries across 19,310 sources</strong> (+853 binaries / +171 sources, 0 missing sources,
+      <strong>51.3% of Excalibur sources</strong>, <strong>46.0% of total binaries</strong>, 96.8% of compiled sources
+      unpatched).</p>
+    <h3>Security update &amp; what&rsquo;s new</h3>
+    <ul>
+      <li><strong>Security update:</strong> rebuilt <code>exim4</code> (<code>4.98.2-1+deb13u8</code>,
+        <code>excalibur-security</code>), retiring <code>keep-plus1</code> and returning it to plain unpatched
+        <code>+0yohane1</code>.</li>
+      <li><strong>10th Desktop, WMs, Office &amp; IDE:</strong> <code>enlightenment</code> (<code>0.27.1</code>) +
+        <code>efl</code> (<code>1.28.1</code>) + <code>terminology</code>, <code>herbstluftwm</code>,
+        <code>xmonad</code> (<code>0.17.2</code>), <code>polybar</code>, <code>wdisplays</code>, <code>xterm</code>
+        (<code>398</code>), <code>qtcreator</code> (<code>16.0.1</code>), <code>calligra</code>
+        (<code>25.04.2</code>), and <code>fbreader</code>.</li>
+      <li><strong>Pro Video, Digital Painting &amp; HPC/Vision/GIS Foundation:</strong> <code>krita</code>
+        (<code>5.2.9</code>), <code>kdenlive</code> (<code>24.12.3</code>), <code>shotcut</code>
+        (<code>25.03.29</code>), <code>nomacs</code> (<code>3.21.0</code>), <code>mlt</code> (<code>7.30.0</code>),
+        <code>frei0r</code> (<code>2.3.3</code>), <code>opencv</code> (<code>4.10.0</code>), <code>vtk9</code>
+        (<code>9.3.0</code>), <code>gdcm</code> (<code>3.0.24</code>), <code>gdal</code> (<code>3.10.3</code>),
+        <code>hdf5</code> (<code>1.14.5</code>), <code>netcdf</code>, <code>openmpi</code> (<code>5.0.7</code>),
+        <code>mpich</code> (<code>4.3.0</code>), <code>pmix</code>, <code>ucx</code> (<code>1.18.1</code>, built
+        without optional AMD ROCm/multilib), and <code>slurm-wlm</code>.</li>
+      <li><strong>Storage, Security, Databases &amp; Languages:</strong> <code>ceph-common</code> (<code>18.2.7</code>),
+        <code>crowdsec</code> (<code>1.4.6</code>), <code>bettercap</code>, <code>firebird3.0-server</code>,
+        <code>zookeeper</code> (<code>3.9.3</code>), <code>gradle</code>, <code>kotlin</code>, and
+        <code>mono-complete</code> (<code>6.12.0</code>, including native <code>indep</code> CIL rebuild against
+        <code>libniji 2.39</code>).</li>
+      <li><strong>R Data Science &amp; Computer Algebra:</strong> <code>r-cran-ggplot2</code>,
+        <code>r-cran-dplyr</code>, <code>r-cran-data.table</code>, <code>r-cran-shiny</code> (plus 30+ CRAN
+        dependencies), <code>pari-gp</code> (<code>2.17.2</code>), <code>gap</code> (<code>4.14.0</code>),
+        <code>singular</code> (<code>4.4.1</code>), and <code>chemtool</code>.</li>
+    </ul>
+    <h3>Verification &amp; upstream findings</h3>
+    <ul>
+      <li><strong>KVM validation passed:</strong> live <code>exim4 4.98.2-1+deb13u8</code>, Enlightenment/WMs,
+        <code>ceph 18.2.7</code>, live C# compile &amp; run via <code>mcs</code> + <code>mono</code>, live R
+        <code>dplyr</code>/<code>data.table</code>/<code>ggplot2</code>/<code>shiny</code>, live PARI/GP, GAP, and
+        Singular evaluations, live 2-rank <code>mpirun</code>, <code>gdalinfo 3.10.3</code>, live Python
+        <code>OpenCV 4.10.0</code> + <code>VTK 9.3.0</code>, <code>melt 7.30.0</code>, and clean dynamic linking across
+        <code>krita</code>, <code>kdenlive</code>, <code>shotcut</code>, <code>nomacs</code>, <code>qtcreator</code>,
+        and <code>calligra</code>; <code>dpkg --audit</code> and <code>dmesg</code> clean.</li>
+      <li><strong>Upstream <code>libniji</code> issues filed (3 from 153 sources):</strong>
+        <a href="https://github.com/duskglow/libniji/issues/64"><code>#64</code></a> (<code>&lt;sched.h&gt;</code>
+        missing <code>__CPU_SETSIZE</code>, <code>ucx</code>),
+        <a href="https://github.com/duskglow/libniji/issues/65"><code>#65</code></a> (missing
+        <code>&lt;bits/types/struct_iovec.h&gt;</code>, <code>libfabric</code>), and
+        <a href="https://github.com/duskglow/libniji/issues/66"><code>#66</code></a> (<code>&lt;sys/select.h&gt;</code>
+        missing <code>__FDS_BITS(set)</code>, <code>xterm</code> / <code>&lt;X11/Xpoll.h&gt;</code>); temporary
+        workarounds carried in <code>packages/</code>.</li>
+    </ul>
+  </section>
+
   <section id="archive-2026-12-30" class="release">
     <h2>libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</h2>
     <p class="when">30 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -294,73 +356,6 @@
     </ul>
   </section>
 
-  <section id="archive-2026-12-28b" class="release">
-    <h2>libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</h2>
-    <p class="when">28 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-27.1</code>
-      (<code>2.39+niji20261227.1-1</code>) &mdash; a major performance-parity milestone where every
-      <code>_Float128</code> elementary math function now beats stock <code>glibc 2.39</code> by
-      <strong>4x&ndash;13.5x</strong> with <strong>zero instruction-budget regressions</strong> &mdash; completes
-      our <strong>seventh major Linux desktop environment</strong> with <strong>GNOME 48 Core</strong> (alongside
-      XFCE, Sway, MATE 1.26, LXQt 2.1, Cinnamon 6.4, and KDE Plasma 6.3), adds a comprehensive modern CLI,
-      terminal, Wayland/X11, and security/forensics package suite, and applies the latest <code>emacs</code>
-      security update. <code>snowhalation</code> crosses 5,000 source packages at <strong>11,655 binaries across
-      5,047 sources</strong> (+636 binaries / +437 sources).</p>
-    <h3><code>libniji snapshot-2026-12-27.1</code> highlights</h3>
-    <ul>
-      <li><strong><code>_Float128</code> (<code>libm</code>) beats <code>glibc 2.39</code> by 4x&ndash;13.5x:</strong>
-        extending <code>libniji</code>&rsquo;s safe <code>no_std</code> 192-bit fixed-point Ziv kernels across all
-        remaining <code>_Float128</code> elementary functions delivered 30x&ndash;85x speedups &mdash; including
-        <code>exp10f128</code> at <strong>13.5x faster than glibc</strong> (0.074x cycles), <code>powf128</code>
-        at <strong>10.1x faster</strong> (0.099x), <code>expm1f128</code> at <strong>8.2x</strong>,
-        <code>exp2f128</code> at <strong>7.6x</strong>, <code>atanhf128</code> at <strong>7.3x</strong>, and
-        <code>log1pf128</code>/<code>tanhf128</code> at <strong>7.0x</strong>.</li>
-      <li><strong>Zero instruction-budget regressions &amp; broad parity:</strong> all 10 previously outstanding
-        instruction-budget regressions across the 159-row gated suite are cleared (0 regressions). Across 408
-        non-<code>libm</code> benchmarks, 92.9% are at parity (&le;&nbsp;1.10x glibc) with a median of
-        <strong>0.836x glibc cycles</strong> (16.4% faster overall); the allocator has 0 rows &gt;1.20x
-        (<code>malloc_free_64</code> dead-even at 1.000x, <code>heap_mix_real</code> 0.656x), and x87
-        <code>long double</code> functions gained 27x&ndash;71x speedups.</li>
-      <li><strong>Upstream fixes verified (<code>#52</code>, <code>#53</code>, <code>#54</code>):</strong>
-        rebuilt <code>xaw3d</code> (<code>1.5+F-2+1yohane2</code>) 100% unpatched, dropped the
-        <code>setvbuf</code> workaround on <code>gcl27</code> (<code>2.7.1-4+1yohane2</code>), and restored full
-        NLS (including legacy <code>CP1251</code> catalogs) on <code>fluxbox</code>
-        (<code>1.3.7-1+1yohane2</code>).</li>
-    </ul>
-    <h3>What's new in the archive</h3>
-    <ul>
-      <li><strong>GNOME 48 Core Desktop &amp; Full Sysprof:</strong> <code>gnome-shell</code>
-        (<code>48.7-0+deb13u2</code>), <code>mutter</code> (<code>48.7-0+deb13u1</code>), <code>nautilus</code>
-        (<code>48.3-2</code>), <code>gnome-control-center</code> (<code>48.4</code>), <code>gnome-session</code>
-        (<code>48.0</code>), <code>gnome-settings-daemon</code> (<code>48.1</code>), <code>gdm3</code>
-        (<code>48.0-2</code>), <code>gnome-terminal</code> (<code>3.56.2</code>), <code>gnome-text-editor</code>
-        (<code>48.3</code>), <code>loupe</code> (<code>48.1</code>) + <code>glycin-loaders</code>
-        (<code>1.2.1</code>), <code>gnome-calculator</code> (<code>48.1</code>), <code>gnome-disk-utility</code>,
-        <code>baobab</code>, <code>gnome-tweaks</code>, <code>xdg-desktop-portal-gnome</code>, plus full
-        <code>sysprof</code> (<code>48.0-2+0yohane2</code>, restored from <code>pkg.sysprof.nogui</code>).</li>
-      <li><strong>Modern CLI, Terminals, Wayland/X11 &amp; Power Tools:</strong> <code>fish</code>
-        (<code>4.0.2</code>), <code>ripgrep</code> (<code>14.1.1</code>), <code>fd-find</code> (<code>10.2.0</code>),
-        <code>bat</code> (<code>0.25.0</code>), <code>fzf</code> (<code>0.60.3</code>), <code>eza</code>
-        (<code>0.21.0</code>), <code>zoxide</code> (<code>0.9.7</code>), <code>tig</code>, <code>mc</code>,
-        <code>ranger</code>, <code>nnn</code>, <code>lf</code>, <code>alacritty</code> (<code>0.15.1</code>),
-        <code>kitty</code> (<code>0.41.1</code>), <code>rxvt-unicode</code>, <code>rofi</code>, <code>dunst</code>,
-        <code>picom</code>, <code>feh</code>, <code>imv</code>, <code>zathura</code> +
-        <code>zathura-pdf-poppler</code>, <code>mupdf</code>, <code>icewm</code> (<code>3.7.4</code>),
-        <code>labwc</code> (<code>0.8.3</code>), <code>yt-dlp</code>, <code>rclone</code>, <code>caddy</code>
-        (<code>2.6.2</code>), <code>age</code>, <code>pass</code>, <code>tor</code> (<code>0.4.9.15</code>) +
-        <code>torsocks</code>, <code>clamav</code> (<code>1.4.6</code>), <code>bpftrace</code> (<code>0.23.2</code>),
-        <code>ltrace</code>, <code>opensc</code>, and <code>yubikey-manager</code>.</li>
-      <li><strong>Security &amp; Forensics:</strong> <code>aircrack-ng</code>, <code>hashcat</code>
-        (<code>6.2.6</code>), <code>john</code> (<code>1.9.0</code>), <code>hydra</code> (<code>9.5</code>),
-        <code>sqlmap</code>, <code>gobuster</code>, <code>masscan</code>, <code>lynis</code>,
-        <code>rkhunter</code>, <code>aide</code>, <code>yara</code> (<code>4.5.2</code>), <code>binwalk</code>,
-        <code>sleuthkit</code> (<code>4.12.1</code>), <code>foremost</code>, <code>ettercap-text-only</code>,
-        <code>macchanger</code>, and <code>proxychains4</code>.</li>
-      <li><strong>Security update:</strong> <code>emacs</code> updated to <code>1:30.1+1-6+deb13u3</code>
-        (<code>excalibur-security</code>).</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -368,6 +363,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28b.html">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28.html">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
         <tr><td class="date">27 December 2026</td><td><a href="notes/archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>
         <tr><td class="date">26 December 2026</td><td><a href="notes/archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>

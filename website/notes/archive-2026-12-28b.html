@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</title>
+<meta name="description" content="Archived Yohane Linux release notes: libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics.">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="../">Overview</a>
+      <a href="../install.html">Install</a>
+      <a class="active" href="../notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <h1>Release notes</h1>
+    <p class="tagline">Archived entry &mdash; see <a href="../notes.html">current release notes</a> or
+      <a href="#all-releases">all releases</a> below.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-28b" class="release">
+    <h2>libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</h2>
+    <p class="when">28 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-27.1</code>
+      (<code>2.39+niji20261227.1-1</code>) &mdash; a major performance-parity milestone where every
+      <code>_Float128</code> elementary math function now beats stock <code>glibc 2.39</code> by
+      <strong>4x&ndash;13.5x</strong> with <strong>zero instruction-budget regressions</strong> &mdash; completes
+      our <strong>seventh major Linux desktop environment</strong> with <strong>GNOME 48 Core</strong> (alongside
+      XFCE, Sway, MATE 1.26, LXQt 2.1, Cinnamon 6.4, and KDE Plasma 6.3), adds a comprehensive modern CLI,
+      terminal, Wayland/X11, and security/forensics package suite, and applies the latest <code>emacs</code>
+      security update. <code>snowhalation</code> crosses 5,000 source packages at <strong>11,655 binaries across
+      5,047 sources</strong> (+636 binaries / +437 sources).</p>
+    <h3><code>libniji snapshot-2026-12-27.1</code> highlights</h3>
+    <ul>
+      <li><strong><code>_Float128</code> (<code>libm</code>) beats <code>glibc 2.39</code> by 4x&ndash;13.5x:</strong>
+        extending <code>libniji</code>&rsquo;s safe <code>no_std</code> 192-bit fixed-point Ziv kernels across all
+        remaining <code>_Float128</code> elementary functions delivered 30x&ndash;85x speedups &mdash; including
+        <code>exp10f128</code> at <strong>13.5x faster than glibc</strong> (0.074x cycles), <code>powf128</code>
+        at <strong>10.1x faster</strong> (0.099x), <code>expm1f128</code> at <strong>8.2x</strong>,
+        <code>exp2f128</code> at <strong>7.6x</strong>, <code>atanhf128</code> at <strong>7.3x</strong>, and
+        <code>log1pf128</code>/<code>tanhf128</code> at <strong>7.0x</strong>.</li>
+      <li><strong>Zero instruction-budget regressions &amp; broad parity:</strong> all 10 previously outstanding
+        instruction-budget regressions across the 159-row gated suite are cleared (0 regressions). Across 408
+        non-<code>libm</code> benchmarks, 92.9% are at parity (&le;&nbsp;1.10x glibc) with a median of
+        <strong>0.836x glibc cycles</strong> (16.4% faster overall); the allocator has 0 rows &gt;1.20x
+        (<code>malloc_free_64</code> dead-even at 1.000x, <code>heap_mix_real</code> 0.656x), and x87
+        <code>long double</code> functions gained 27x&ndash;71x speedups.</li>
+      <li><strong>Upstream fixes verified (<code>#52</code>, <code>#53</code>, <code>#54</code>):</strong>
+        rebuilt <code>xaw3d</code> (<code>1.5+F-2+1yohane2</code>) 100% unpatched, dropped the
+        <code>setvbuf</code> workaround on <code>gcl27</code> (<code>2.7.1-4+1yohane2</code>), and restored full
+        NLS (including legacy <code>CP1251</code> catalogs) on <code>fluxbox</code>
+        (<code>1.3.7-1+1yohane2</code>).</li>
+    </ul>
+    <h3>What's new in the archive</h3>
+    <ul>
+      <li><strong>GNOME 48 Core Desktop &amp; Full Sysprof:</strong> <code>gnome-shell</code>
+        (<code>48.7-0+deb13u2</code>), <code>mutter</code> (<code>48.7-0+deb13u1</code>), <code>nautilus</code>
+        (<code>48.3-2</code>), <code>gnome-control-center</code> (<code>48.4</code>), <code>gnome-session</code>
+        (<code>48.0</code>), <code>gnome-settings-daemon</code> (<code>48.1</code>), <code>gdm3</code>
+        (<code>48.0-2</code>), <code>gnome-terminal</code> (<code>3.56.2</code>), <code>gnome-text-editor</code>
+        (<code>48.3</code>), <code>loupe</code> (<code>48.1</code>) + <code>glycin-loaders</code>
+        (<code>1.2.1</code>), <code>gnome-calculator</code> (<code>48.1</code>), <code>gnome-disk-utility</code>,
+        <code>baobab</code>, <code>gnome-tweaks</code>, <code>xdg-desktop-portal-gnome</code>, plus full
+        <code>sysprof</code> (<code>48.0-2+0yohane2</code>, restored from <code>pkg.sysprof.nogui</code>).</li>
+      <li><strong>Modern CLI, Terminals, Wayland/X11 &amp; Power Tools:</strong> <code>fish</code>
+        (<code>4.0.2</code>), <code>ripgrep</code> (<code>14.1.1</code>), <code>fd-find</code> (<code>10.2.0</code>),
+        <code>bat</code> (<code>0.25.0</code>), <code>fzf</code> (<code>0.60.3</code>), <code>eza</code>
+        (<code>0.21.0</code>), <code>zoxide</code> (<code>0.9.7</code>), <code>tig</code>, <code>mc</code>,
+        <code>ranger</code>, <code>nnn</code>, <code>lf</code>, <code>alacritty</code> (<code>0.15.1</code>),
+        <code>kitty</code> (<code>0.41.1</code>), <code>rxvt-unicode</code>, <code>rofi</code>, <code>dunst</code>,
+        <code>picom</code>, <code>feh</code>, <code>imv</code>, <code>zathura</code> +
+        <code>zathura-pdf-poppler</code>, <code>mupdf</code>, <code>icewm</code> (<code>3.7.4</code>),
+        <code>labwc</code> (<code>0.8.3</code>), <code>yt-dlp</code>, <code>rclone</code>, <code>caddy</code>
+        (<code>2.6.2</code>), <code>age</code>, <code>pass</code>, <code>tor</code> (<code>0.4.9.15</code>) +
+        <code>torsocks</code>, <code>clamav</code> (<code>1.4.6</code>), <code>bpftrace</code> (<code>0.23.2</code>),
+        <code>ltrace</code>, <code>opensc</code>, and <code>yubikey-manager</code>.</li>
+      <li><strong>Security &amp; Forensics:</strong> <code>aircrack-ng</code>, <code>hashcat</code>
+        (<code>6.2.6</code>), <code>john</code> (<code>1.9.0</code>), <code>hydra</code> (<code>9.5</code>),
+        <code>sqlmap</code>, <code>gobuster</code>, <code>masscan</code>, <code>lynis</code>,
+        <code>rkhunter</code>, <code>aide</code>, <code>yara</code> (<code>4.5.2</code>), <code>binwalk</code>,
+        <code>sleuthkit</code> (<code>4.12.1</code>), <code>foremost</code>, <code>ettercap-text-only</code>,
+        <code>macchanger</code>, and <code>proxychains4</code>.</li>
+      <li><strong>Security update:</strong> <code>emacs</code> updated to <code>1:30.1+1-6+deb13u3</code>
+        (<code>excalibur-security</code>).</li>
+    </ul>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">31 December 2026</td><td><a href="../notes.html#archive-2026-12-31">10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a></td></tr>
+        <tr><td class="date">30 December 2026</td><td><a href="../notes.html#archive-2026-12-30">libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29c">libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29b">Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="#archive-2026-12-28b">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="archive-2026-12-28.html">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
+        <tr><td class="date">27 December 2026</td><td><a href="archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26.html">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25.html">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="archive-2026-12-24.html">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="archive-2026-12-23.html">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
