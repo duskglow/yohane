@@ -1,15 +1,10 @@
 Source: dose3
 Applies-To: excalibur
-Kind: build-fix
-Status: planned (patch written when the package is first built)
+Kind: bootstrap
+Status: temporary
 
 # dose3
 
-**Problem.** `debian/control` build-depends on `pandoc` unconditionally, for documentation only. pandoc is a
-Haskell program, so it would pull ghc and about 260 Haskell libraries into the bootstrap on libniji (decision 14).
+**Problem.** `opam` (which provides `opam-installer`) depends on `dose3`, while `dose3`'s extra binaries depend on `camlbz2` → `ocaml-odoc` → `opam-installer`.
 
-**Change (planned).** Mark `pandoc` `<!nodoc>` and skip the pandoc-generated documentation under the `nodoc` build
-profile, which Yohane uses for this package (`build-profiles`). `drop-build-deps` declares that the patch removes
-`pandoc`, so tier planning (`tools/builddeps`) already leaves it out.
-
-**Reverted** when ghc is brought up on libniji (the later milestone in decision 14).
+**Change.** Temporarily build `dose3` with Debian's upstream `pkg.dose3.noextra` profile to bootstrap `opam`/`opam-installer`, then drop this profile and rebuild `dose3` full-featured once `camlbz2` is built.

@@ -1,0 +1,18 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -142,6 +142,7 @@
+ 
+ override_dh_installman:
+ 	dh_installman
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	mv debian/scotch/usr/share/man/man1/gmap.1 debian/scotch/usr/share/man/man1/scotch_gmap.1
+ 	mv debian/scotch/usr/share/man/man1/gbase.1 debian/scotch/usr/share/man/man1/scotch_gbase.1
+ 	(cd debian/scotch/usr/share/man/man1 && ln -sf scotch_gmap.1.gz scotch_gpart.1.gz)
+@@ -157,6 +158,7 @@
+ 	    (cd debian/ptscotch/usr/share/man/man1 && ln -sf $$file.1.gz $$file-long.1.gz); \
+ 	  fi; \
+ 	done
++endif
+ 
+ 
+ override_dh_clean:
