@@ -1,14 +1,11 @@
 --- a/debian/Makefile
 +++ b/debian/Makefile
-@@ -31,7 +31,11 @@
+@@ -47,7 +47,7 @@
  
- .PHONY: clean javadoc build
+ javadoc: $(JAVA_WITH_INTERNAL_SRC)
+ 	mkdir --parents $(BUILD_DIR)/javadoc
+-	javadoc -d $(BUILD_DIR)/javadoc -link file:///usr/share/doc/default-jdk/api $^
++	javadoc -d $(BUILD_DIR)/javadoc $^
  
-+ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
- build: $(BUILD_DIR)/libnative-platform.so $(BUILD_DIR)/libnative-platform-curses.so $(BUILD_DIR)/native-platform.jar javadoc
-+else
-+build: $(BUILD_DIR)/libnative-platform.so $(BUILD_DIR)/libnative-platform-curses.so $(BUILD_DIR)/native-platform.jar
-+endif
- 
- $(BUILD_DIR)/libnative-platform.so: $(MAIN_CXX_SRC) $(BUILD_DIR)/classes/%.class
- 	$(CXX) -shared $(CXXFLAGS) $(CPPFLAGS) $(LDFLAGS) -o $@ $(MAIN_CXX_SRC)
+ $(BUILD_DIR)/native-platform.jar: $(BUILD_DIR)/classes/%.class
+ 	jar cf $@ -C $(BUILD_DIR)/classes .
