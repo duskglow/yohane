@@ -1,0 +1,14 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -61,9 +61,11 @@
+ 
+ override_dh_installdocs:
+ 	dh_installdocs
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	cp opendkim/README $(CURDIR)/debian/opendkim/usr/share/doc/opendkim/README.opendkim
+ 	mv $(CURDIR)/debian/opendkim-tools/usr/share/doc/opendkim-tools/README \
+ 		$(CURDIR)/debian/opendkim-tools/usr/share/doc/opendkim-tools/README.stats
++endif
+ 
+ override_dh_auto_clean:
+ 	dh_auto_clean
