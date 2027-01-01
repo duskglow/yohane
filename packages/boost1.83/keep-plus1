@@ -1,0 +1,1 @@
+Bootstrap MPI trim (0001-no-mpi.patch + drop-build-deps) dropped after openmpi shipped in Wave 31; keep +1yohane2 monotonic until upstream advances past 1.83.0-4.2.
