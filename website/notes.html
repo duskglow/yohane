@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","archive-2026-12-29","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,77 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2027-01-01">1 Jan &middot; 30% Compiled amd64 Milestone: libniji 2026-12-31.1, Kernel 6.12.123, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</a>
       <a href="#archive-2026-12-31">31 Dec &middot; 10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a>
       <a href="#archive-2026-12-30">30 Dec &middot; libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a>
       <a href="#archive-2026-12-29c">29 Dec &middot; libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a>
       <a href="#archive-2026-12-29b">29 Dec &middot; Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a>
-      <a href="#archive-2026-12-29">29 Dec &middot; libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% milestone)</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2027-01-01" class="release">
+    <h2>30% Compiled <code>amd64</code> Milestone: <code>libniji 2026-12-31.1</code>, Kernel <code>6.12.123</code>, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</h2>
+    <p class="when">1 January 2027 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Crosses <strong>30% of Devuan Excalibur&rsquo;s compiled <code>amd64</code> packages</strong>
+      (10,807, or <strong>30.5%</strong>) while ingesting <code>libniji 2.39+niji20261231.1-1</code>, updating the
+      Linux kernel to <code>6.12.123-1</code> (plus <code>yohane-linux-tools</code> and the <code>imagemagick</code>
+      security update), dropping five temporary libc patches, and adding 170 sources across GIS, physics/CFD,
+      engineering, creative apps, DevOps, languages, and the OCaml <code>opam</code> ecosystem.
+      <code>snowhalation</code> reaches <strong>32,390 binaries across 19,491 sources</strong> (+393 binaries /
+      +181 sources, 0 missing sources, <strong>51.8% of Excalibur sources</strong>, <strong>46.8% of total
+      binaries</strong>, <strong>45.7% of <code>libs</code></strong>, and <strong>97.0% of compiled sources
+      unpatched</strong> &mdash; down to 124 patched).</p>
+    <h3>C library, kernel &amp; security updates</h3>
+    <ul>
+      <li><strong><code>libniji 2.39+niji20261231.1-1</code> (rolling up <code>2026-12-30.1</code>):</strong> built
+        cleanly with 0 regressions; dropped all five temporary patches for <code>#62</code> (<code>picocom</code>),
+        <code>#63</code> (<code>sbcl</code>, now unpatched and self-hosted on our own <code>sbcl</code>),
+        <code>#64</code> (<code>ucx</code> <code>__CPU_SETSIZE</code>), <code>#65</code> (<code>libfabric</code>),
+        and <code>#66</code> (<code>xterm</code>). Verified <code>libniji</code>&rsquo;s new built-in
+        <code>SHIFT_JIS</code>/<code>SJIS</code> <code>iconv</code> codec: <code>dolphin-emu</code> now passes
+        <strong>100%</strong> of its unit tests.</li>
+      <li><strong>Kernel <code>6.12.123-1</code> &amp; <code>imagemagick</code>:</strong> imported
+        <code>linux-image-6.12.123+deb13-amd64</code>, headers, and kbuild, rebuilt <code>yohane-linux-tools</code>
+        (<code>perf</code>, <code>bpftool</code>, <code>cpupower</code>, <code>rtla</code>, <code>usbip</code>), and
+        rebuilt <code>imagemagick</code> <code>8:7.1.1.43+dfsg1-1+deb13u16</code> (<code>excalibur-security</code>).</li>
+    </ul>
+    <h3>New packages</h3>
+    <ul>
+      <li><strong>GIS, Physics, CFD, Astronomy &amp; Engineering:</strong> <code>qgis</code> (<code>3.40.6</code>),
+        <code>grass</code> (<code>8.4.1</code>), <code>gmt</code> (<code>6.5.0</code>), <code>openfoam</code>
+        (<code>1912</code>), <code>gromacs</code> (<code>2025.2</code>), <code>lammps</code> (<code>20250204</code>),
+        <code>gmsh</code> (<code>4.13.1</code>), <code>pymol</code> (<code>3.1.0</code>), <code>grace</code>,
+        <code>scilab</code> (<code>2024.1.0</code>), <code>kstars</code> (<code>3.6.2</code>), plus
+        <code>scalapack</code>, <code>scotch</code>, <code>mumps</code>, <code>getfem</code>, <code>netgen</code>,
+        <code>pnetcdf</code>, and <code>wcslib</code>.</li>
+      <li><strong>Creative, DevOps &amp; Languages:</strong> <code>musescore3</code> (<code>3.2.3</code>),
+        <code>pitivi</code>, <code>lollypop</code>, <code>vagrant</code> (<code>2.3.7</code>),
+        <code>puppet-agent</code> (<code>8.10.0</code>), <code>buildbot</code> (<code>4.2.1</code>),
+        <code>agda</code> (<code>2.6.4.3</code> + <code>agda-stdlib</code>), and <code>gambc</code> (Gambit Scheme).</li>
+      <li><strong>OCaml <code>opam</code> &amp; <code>dose3</code>:</strong> <code>opam</code> (<code>2.3.0</code>),
+        <code>opam-installer</code>, full-featured <code>dose3</code> / <code>dose-distcheck</code>
+        (<code>7.0.0</code>), <code>js-of-ocaml</code>, <code>lwt</code>, <code>ocaml-odoc</code>, and ~80 OCaml
+        ecosystem libraries (bootstrapped cleanly via upstream Debian build profiles with zero permanent cycle
+        patches).</li>
+    </ul>
+    <h3>Verification</h3>
+    <ul>
+      <li><strong>KVM validation passed:</strong> live <code>apt-get dist-upgrade</code> and reboot into
+        <code>6.12.123+deb13-amd64</code> + <code>libc6 2.39+niji20261231.1-1+0yohane1</code>, live
+        <code>SHIFT-JIS</code>/<code>SJIS</code> <code>iconv</code> round-trip, live <code>perf</code>/<code>bpftool</code>/<code>cpupower</code>,
+        <code>imagemagick deb13u16</code>, unpatched <code>picocom</code>/<code>sbcl</code>/<code>ucx</code>/<code>libfabric</code>/<code>xterm</code>,
+        and live smoke tests of <code>qgis</code>, <code>grass</code>, <code>gmt</code>, <code>gromacs</code>,
+        <code>lammps</code>, <code>openfoam</code> (<code>simpleFoam</code>), <code>gmsh</code>, <code>pymol</code>,
+        <code>scilab-cli</code>, <code>kstars</code>, <code>musescore3</code>, <code>vagrant</code>, <code>puppet</code>,
+        <code>buildbot</code>, <code>agda</code>, <code>gambc</code>, <code>opam</code>, and
+        <code>dose-distcheck</code>. Clean <code>dpkg --audit</code> and <code>dmesg</code>; zero new
+        <code>libniji</code> bugs found.</li>
+    </ul>
+  </section>
+
   <section id="archive-2026-12-31" class="release">
     <h2>10,000+ Compiled <code>amd64</code> &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</h2>
     <p class="when">31 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -285,77 +345,6 @@
     </ul>
   </section>
 
-  <section id="archive-2026-12-29" class="release">
-    <h2>libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</h2>
-    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-28.1</code>
-      (<code>2.39+niji20261228.1-1</code>) &mdash; completing density-based transparent hugepage promotion
-      (<code>#42</code> P4), closing the last <code>_Float128</code> special functions so zero
-      <code>_Float128</code> functions remain slower than 2&times; <code>glibc 2.39</code> anywhere in
-      <code>libniji</code>, adding full <code>XSAVE</code>/<code>XRSTOR</code> vector preservation on the dynamic
-      TLSDESC path, and reaching 98.5% header <code>__USE_*</code> parity &mdash; and lands four major application
-      waves across pro audio &amp; publishing, embedded/FPGA toolchains &amp; Python ML, server/self-hosting &amp;
-      Btrfs/backup, and games/emulators/HTPC. <code>snowhalation</code> crosses <strong>12,000 binary packages</strong>
-      and <strong>one-quarter (25.0%) of all compiled Devuan Excalibur <code>amd64</code> binaries</strong> at
-      <strong>12,177 binaries across 5,323 sources</strong> (+522 binaries / +276 sources, 37.9% of
-      <code>libs</code>, 96.9% of compiled sources unpatched).</p>
-    <h3><code>libniji snapshot-2026-12-28.1</code> highlights &amp; KVM verification</h3>
-    <ul>
-      <li><strong>Heap density-based THP promotion &amp; pre-discard demotion (<code>#42</code> P4):</strong>
-        segments stay <code>MADV_NOHUGEPAGE</code> while sparse, promote aligned 2&nbsp;MiB 8-slab groups only once
-        &ge;75% dense, and demote before <code>MADV_DONTNEED</code> discards. Live KVM Xfce 4.20 desktop validation
-        measured <strong>185.6&nbsp;MiB PSS</strong> (101.2&nbsp;MiB <code>Private_Dirty</code>) across the full
-        session stack with only <strong>14.0&nbsp;MiB</strong> <code>AnonHugePages</code> (0.0&nbsp;MiB in
-        <code>xfce4-session</code>, <code>xfwm4</code>, <code>xfce4-panel</code>, <code>Thunar</code>, and
-        <code>xfsettingsd</code>), returning cleanly to 14.3&nbsp;MiB <code>AnonPages</code> / 2.0&nbsp;MiB
-        <code>AnonHugePages</code> on teardown.</li>
-      <li><strong>All remaining <code>_Float128</code> special functions beat <code>glibc 2.39</code> by
-        2.1&times;&ndash;6.8&times;:</strong> safe <code>no_std</code> 192-bit Ziv kernels closed the last 10
-        <code>_Float128</code> rows (<code>erff128</code> 0.148&times;, <code>erfcf128</code> 0.155&times;,
-        <code>lgammaf128</code> 0.255&times;, <code>jnf128</code>/<code>j1f128</code>/<code>j0f128</code>
-        0.278&times;&ndash;0.307&times;, <code>tgammaf128</code> 0.439&times;,
-        <code>ynf128</code>/<code>y1f128</code>/<code>y0f128</code> 0.475&times;&ndash;0.479&times;).</li>
-      <li><strong>Dynamic TLSDESC <code>XSAVE</code>/<code>XRSTOR</code> &amp; 98.5% header parity:</strong>
-        preserves x87/SSE/AVX/AVX-512 state across on-demand <code>-mtls-dialect=gnu2</code> TLS resolution and
-        burns down header <code>__USE_*</code> diffs from 4,033 to 61 known rows (0 include errors).</li>
-      <li><strong><code>apache2</code> + <code>mod_php</code> (<code>#46</code>) retest passed:</strong>
-        <code>Apache/2.4.72</code> (<code>mpm_prefork</code>) + <code>libapache2-mod-php8.4</code>
-        (<code>8.4.29</code>) served live PHP cleanly in KVM with zero error-log faults.</li>
-    </ul>
-    <h3>What's new in the archive</h3>
-    <ul>
-      <li><strong>Pro Audio, Publishing &amp; KDE Utilities:</strong> <code>ardour</code> (<code>8.12.0</code>),
-        <code>lmms</code> (<code>1.2.2</code>), <code>mixxx</code> (<code>2.5.0</code>), <code>hydrogen</code>
-        (<code>1.2.2</code>), <code>mpd</code> (<code>0.24.4</code>, with sysvinit <code>pid_file</code> enabled out
-        of the box), <code>ncmpcpp</code>, <code>cmus</code> (<code>2.12.0</code>), <code>audacious</code>
-        (<code>4.4.2</code>), <code>strawberry</code> (<code>1.2.10</code>), <code>xournalpp</code>
-        (<code>1.2.6</code>), <code>fontforge</code> (<code>20230101</code>), <code>lyx</code> (<code>2.4.3</code>),
-        <code>kcalc</code> (<code>25.04.0</code>), and <code>elisa</code> (<code>25.04.2</code>).</li>
-      <li><strong>Embedded / FPGA, Cross-Toolchains &amp; Python ML:</strong> <code>iverilog</code>
-        (<code>12.0</code>), <code>verilator</code> (<code>5.032</code>), <code>yosys</code> (<code>0.52</code>),
-        <code>gtkwave</code> (<code>3.3.121</code>), <code>openocd</code> (<code>0.12.0</code>),
-        <code>stm32flash</code>, <code>gcc-avr</code> (<code>14.2.0</code>) + <code>binutils-avr</code>,
-        <code>gcc-arm-none-eabi</code> (<code>14.2.rel1</code>) + <code>binutils-arm-none-eabi</code>,
-        <code>python3-sklearn</code> (<code>1.4.2</code>), <code>python3-seaborn</code> (<code>0.13.2</code>),
-        <code>python3-matplotlib</code> (<code>3.10.1</code>), and <code>python3-networkx</code> (<code>3.2.1</code>).</li>
-      <li><strong>Server, Self-Hosting, Mail, DNS &amp; Btrfs/Backup:</strong> <code>incus</code>
-        (<code>6.0.4</code>, with <code>cowsql</code>, <code>raft</code>, <code>lxcfs</code>, and
-        <code>virtiofsd</code>), <code>knot</code> (<code>3.4.6</code>), <code>zabbix-server-pgsql</code>
-        (<code>7.0.22</code>), <code>icinga2</code> (<code>2.14.6</code>), <code>rspamd</code> (<code>3.12.1</code>,
-        with Hyperscan, jemalloc &amp; LuaJIT), <code>roundcube</code> (<code>1.6.22</code>), <code>prosody</code>
-        (<code>13.0.1</code>), <code>coturn</code> (<code>4.6.1</code>), <code>snapper</code> (<code>0.10.6</code>),
-        <code>btrbk</code> (<code>0.32.6</code>), <code>timeshift</code> (<code>24.06.6</code>),
-        <code>duplicity</code> (<code>3.0.4</code>), <code>drbd-utils</code> (<code>9.22.0</code>), and
-        <code>privoxy</code> (<code>4.0.0</code>).</li>
-      <li><strong>Games, Emulators &amp; HTPC:</strong> <code>kodi</code> (<code>21.2</code>),
-        <code>retroarch</code> (<code>1.20.0</code>), <code>dosbox</code> (<code>0.74-3</code>),
-        <code>scummvm</code> (<code>2.9.0</code>), <code>openttd</code> (<code>14.1</code>),
-        <code>wesnoth</code> (<code>1.18.5</code>), <code>luanti</code> / <code>minetest</code>
-        (<code>5.10.0</code>), <code>supertuxkart</code> (<code>1.4</code>), <code>gamemode</code>
-        (<code>1.8.2</code>), and <code>mangohud</code> (<code>0.7.2</code>).</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -363,6 +352,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29.html">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28b.html">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28.html">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
         <tr><td class="date">27 December 2026</td><td><a href="notes/archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>

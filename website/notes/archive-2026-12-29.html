@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohane Linux release notes: libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</title>
+<meta name="description" content="Archived Yohane Linux release notes: libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone).">
+<link rel="icon" href="../mascot.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mascot.webp" width="30" height="30" alt=""> Yohane Linux</a>
+    <div class="navlinks">
+      <a href="../">Overview</a>
+      <a href="../install.html">Install</a>
+      <a class="active" href="../notes.html">Release Notes</a>
+      <a href="https://github.com/duskglow/yohane">GitHub</a>
+      <a href="https://github.com/duskglow/libniji">libniji</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <h1>Release notes</h1>
+    <p class="tagline">Archived entry &mdash; see <a href="../notes.html">current release notes</a> or
+      <a href="#all-releases">all releases</a> below.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="archive-2026-12-29" class="release">
+    <h2>libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</h2>
+    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-28.1</code>
+      (<code>2.39+niji20261228.1-1</code>) &mdash; completing density-based transparent hugepage promotion
+      (<code>#42</code> P4), closing the last <code>_Float128</code> special functions so zero
+      <code>_Float128</code> functions remain slower than 2&times; <code>glibc 2.39</code> anywhere in
+      <code>libniji</code>, adding full <code>XSAVE</code>/<code>XRSTOR</code> vector preservation on the dynamic
+      TLSDESC path, and reaching 98.5% header <code>__USE_*</code> parity &mdash; and lands four major application
+      waves across pro audio &amp; publishing, embedded/FPGA toolchains &amp; Python ML, server/self-hosting &amp;
+      Btrfs/backup, and games/emulators/HTPC. <code>snowhalation</code> crosses <strong>12,000 binary packages</strong>
+      and <strong>one-quarter (25.0%) of all compiled Devuan Excalibur <code>amd64</code> binaries</strong> at
+      <strong>12,177 binaries across 5,323 sources</strong> (+522 binaries / +276 sources, 37.9% of
+      <code>libs</code>, 96.9% of compiled sources unpatched).</p>
+    <h3><code>libniji snapshot-2026-12-28.1</code> highlights &amp; KVM verification</h3>
+    <ul>
+      <li><strong>Heap density-based THP promotion &amp; pre-discard demotion (<code>#42</code> P4):</strong>
+        segments stay <code>MADV_NOHUGEPAGE</code> while sparse, promote aligned 2&nbsp;MiB 8-slab groups only once
+        &ge;75% dense, and demote before <code>MADV_DONTNEED</code> discards. Live KVM Xfce 4.20 desktop validation
+        measured <strong>185.6&nbsp;MiB PSS</strong> (101.2&nbsp;MiB <code>Private_Dirty</code>) across the full
+        session stack with only <strong>14.0&nbsp;MiB</strong> <code>AnonHugePages</code> (0.0&nbsp;MiB in
+        <code>xfce4-session</code>, <code>xfwm4</code>, <code>xfce4-panel</code>, <code>Thunar</code>, and
+        <code>xfsettingsd</code>), returning cleanly to 14.3&nbsp;MiB <code>AnonPages</code> / 2.0&nbsp;MiB
+        <code>AnonHugePages</code> on teardown.</li>
+      <li><strong>All remaining <code>_Float128</code> special functions beat <code>glibc 2.39</code> by
+        2.1&times;&ndash;6.8&times;:</strong> safe <code>no_std</code> 192-bit Ziv kernels closed the last 10
+        <code>_Float128</code> rows (<code>erff128</code> 0.148&times;, <code>erfcf128</code> 0.155&times;,
+        <code>lgammaf128</code> 0.255&times;, <code>jnf128</code>/<code>j1f128</code>/<code>j0f128</code>
+        0.278&times;&ndash;0.307&times;, <code>tgammaf128</code> 0.439&times;,
+        <code>ynf128</code>/<code>y1f128</code>/<code>y0f128</code> 0.475&times;&ndash;0.479&times;).</li>
+      <li><strong>Dynamic TLSDESC <code>XSAVE</code>/<code>XRSTOR</code> &amp; 98.5% header parity:</strong>
+        preserves x87/SSE/AVX/AVX-512 state across on-demand <code>-mtls-dialect=gnu2</code> TLS resolution and
+        burns down header <code>__USE_*</code> diffs from 4,033 to 61 known rows (0 include errors).</li>
+      <li><strong><code>apache2</code> + <code>mod_php</code> (<code>#46</code>) retest passed:</strong>
+        <code>Apache/2.4.72</code> (<code>mpm_prefork</code>) + <code>libapache2-mod-php8.4</code>
+        (<code>8.4.29</code>) served live PHP cleanly in KVM with zero error-log faults.</li>
+    </ul>
+    <h3>What's new in the archive</h3>
+    <ul>
+      <li><strong>Pro Audio, Publishing &amp; KDE Utilities:</strong> <code>ardour</code> (<code>8.12.0</code>),
+        <code>lmms</code> (<code>1.2.2</code>), <code>mixxx</code> (<code>2.5.0</code>), <code>hydrogen</code>
+        (<code>1.2.2</code>), <code>mpd</code> (<code>0.24.4</code>, with sysvinit <code>pid_file</code> enabled out
+        of the box), <code>ncmpcpp</code>, <code>cmus</code> (<code>2.12.0</code>), <code>audacious</code>
+        (<code>4.4.2</code>), <code>strawberry</code> (<code>1.2.10</code>), <code>xournalpp</code>
+        (<code>1.2.6</code>), <code>fontforge</code> (<code>20230101</code>), <code>lyx</code> (<code>2.4.3</code>),
+        <code>kcalc</code> (<code>25.04.0</code>), and <code>elisa</code> (<code>25.04.2</code>).</li>
+      <li><strong>Embedded / FPGA, Cross-Toolchains &amp; Python ML:</strong> <code>iverilog</code>
+        (<code>12.0</code>), <code>verilator</code> (<code>5.032</code>), <code>yosys</code> (<code>0.52</code>),
+        <code>gtkwave</code> (<code>3.3.121</code>), <code>openocd</code> (<code>0.12.0</code>),
+        <code>stm32flash</code>, <code>gcc-avr</code> (<code>14.2.0</code>) + <code>binutils-avr</code>,
+        <code>gcc-arm-none-eabi</code> (<code>14.2.rel1</code>) + <code>binutils-arm-none-eabi</code>,
+        <code>python3-sklearn</code> (<code>1.4.2</code>), <code>python3-seaborn</code> (<code>0.13.2</code>),
+        <code>python3-matplotlib</code> (<code>3.10.1</code>), and <code>python3-networkx</code> (<code>3.2.1</code>).</li>
+      <li><strong>Server, Self-Hosting, Mail, DNS &amp; Btrfs/Backup:</strong> <code>incus</code>
+        (<code>6.0.4</code>, with <code>cowsql</code>, <code>raft</code>, <code>lxcfs</code>, and
+        <code>virtiofsd</code>), <code>knot</code> (<code>3.4.6</code>), <code>zabbix-server-pgsql</code>
+        (<code>7.0.22</code>), <code>icinga2</code> (<code>2.14.6</code>), <code>rspamd</code> (<code>3.12.1</code>,
+        with Hyperscan, jemalloc &amp; LuaJIT), <code>roundcube</code> (<code>1.6.22</code>), <code>prosody</code>
+        (<code>13.0.1</code>), <code>coturn</code> (<code>4.6.1</code>), <code>snapper</code> (<code>0.10.6</code>),
+        <code>btrbk</code> (<code>0.32.6</code>), <code>timeshift</code> (<code>24.06.6</code>),
+        <code>duplicity</code> (<code>3.0.4</code>), <code>drbd-utils</code> (<code>9.22.0</code>), and
+        <code>privoxy</code> (<code>4.0.0</code>).</li>
+      <li><strong>Games, Emulators &amp; HTPC:</strong> <code>kodi</code> (<code>21.2</code>),
+        <code>retroarch</code> (<code>1.20.0</code>), <code>dosbox</code> (<code>0.74-3</code>),
+        <code>scummvm</code> (<code>2.9.0</code>), <code>openttd</code> (<code>14.1</code>),
+        <code>wesnoth</code> (<code>1.18.5</code>), <code>luanti</code> / <code>minetest</code>
+        (<code>5.10.0</code>), <code>supertuxkart</code> (<code>1.4</code>), <code>gamemode</code>
+        (<code>1.8.2</code>), and <code>mangohud</code> (<code>0.7.2</code>).</li>
+    </ul>
+  </section>
+
+<!-- releases: generated by tools/notes-archive.py -->
+  <section id="all-releases" class="releases">
+    <h2>All releases</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th></tr></thead>
+      <tbody>
+        <tr><td class="date">1 January 2027</td><td><a href="../notes.html#archive-2027-01-01">30% Compiled amd64 Milestone: libniji 2026-12-31.1, Kernel 6.12.123, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</a></td></tr>
+        <tr><td class="date">31 December 2026</td><td><a href="../notes.html#archive-2026-12-31">10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a></td></tr>
+        <tr><td class="date">30 December 2026</td><td><a href="../notes.html#archive-2026-12-30">libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29c">libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="../notes.html#archive-2026-12-29b">Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a></td></tr>
+        <tr><td class="date">29 December 2026</td><td><a href="#archive-2026-12-29">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="archive-2026-12-28b.html">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
+        <tr><td class="date">28 December 2026</td><td><a href="archive-2026-12-28.html">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
+        <tr><td class="date">27 December 2026</td><td><a href="archive-2026-12-27.html">Cinnamon 6.4, Emacs/Neovim/Apps, Tiling WMs &amp; KiCad/Maxima/Pandas</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26b.html">libniji 2026-12-26.1, Flatpak/Portals, Podman/Suricata &amp; MATE/LXQt</a></td></tr>
+        <tr><td class="date">26 December 2026</td><td><a href="archive-2026-12-26.html">Archive update: Complete Sway/Wayland Suite, KF6 Tier 3 (Konsole &amp; Kate), VLC/OBS/HandBrake/Darktable, and 4 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25b.html">Archive update: Creative &amp; Media Apps, R Recommended Suite, KF6 Tier 2, and 9 Restored Packages</a></td></tr>
+        <tr><td class="date">25 December 2026</td><td><a href="archive-2026-12-25.html">Archive update: libniji 2026-12-24.2, Virt/Networking/HA, Erlang/Elixir/R, and Wayland Core</a></td></tr>
+        <tr><td class="date">24 December 2026</td><td><a href="archive-2026-12-24.html">Archive update: libniji 2026-12-24.1, TeX Live, KDE Frameworks 6 Core, and Server &amp; Virtualization Infra</a></td></tr>
+        <tr><td class="date">23 December 2026</td><td><a href="archive-2026-12-23.html">Archive update: libniji 2026-12-23.1, Samba 4.22, WebKit2GTK and OpenJDK 21</a></td></tr>
+        <tr><td class="date">22 December 2026</td><td><a href="archive-2026-12-22.html">Archive update: PHP 8.4, Qt 5 &amp; Qt 6, and restored packages</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="security-2026-12-21.html">Security update: libniji 2026-12-21.1</a></td></tr>
+        <tr><td class="date">21 December 2026</td><td><a href="archive-2026-12-21.html">Archive update: WirePlumber, hardware video decode and desktop extras</a></td></tr>
+        <tr><td class="date">20 December 2026</td><td><a href="alpha4.1.html">Alpha 4.1: bare-metal hardware firmware, kernel 6.12.122 and security updates</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="archive-2026-12-17.html">Archive update: sound and video, and libniji 2026-12-17.1</a></td></tr>
+        <tr><td class="date">17 December 2026</td><td><a href="alpha4.html">Alpha 4: a web browser, and Debian&#x27;s desktop</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.11.html">Alpha 3.11: the boot menu theme on every machine</a></td></tr>
+        <tr><td class="date">15 December 2026</td><td><a href="alpha3.1.html">Alpha 3.1: desktop essentials and the Yohane look</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="alpha3.html">Alpha 3: the desktop installer</a></td></tr>
+        <tr><td class="date">14 December 2026</td><td><a href="archive-2026-12-14.html">Archive update: the Xfce desktop</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13d.html">Archive update: test suites back</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13c.html">Archive update: graphics drivers, X server and GTK 4; libniji 2026-12-13.1</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13b.html">Archive update: features back from the bootstrap</a></td></tr>
+        <tr><td class="date">13 December 2026</td><td><a href="archive-2026-12-13.html">Archive update: exim4 security update, AVIF images, libniji 2026-12-12.3</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12b.html">Archive update: printing</a></td></tr>
+        <tr><td class="date">12 December 2026</td><td><a href="archive-2026-12-12.html">Archive update: C and C++ for WebAssembly, libniji 2026-12-11.1</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11c.html">Archive update: Rust for WebAssembly</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11b.html">Archive update: services start again, Docker keeps cgroup v2</a></td></tr>
+        <tr><td class="date">11 December 2026</td><td><a href="archive-2026-12-11.html">Archive update: Docker</a></td></tr>
+        <tr><td class="date">10 December 2026</td><td><a href="archive-2026-12-10.html">Archive update: libniji 2026-12-09.2</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09b.html">Archive update: cgroups, NFS and Go</a></td></tr>
+        <tr><td class="date">9 December 2026</td><td><a href="archive-2026-12-09.html">Archive update</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.1.html">Alpha 2.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="security-2026-12-08.html">Security update: OpenSSL 3.5.10</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="alpha2.html">Alpha 2</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08b.html">Archive update: libniji 2026-12-08.1</a></td></tr>
+        <tr><td class="date">8 December 2026</td><td><a href="archive-2026-12-08.html">Archive update</a></td></tr>
+        <tr><td class="date">6 December 2026</td><td><a href="archive-2026-12-06.html">Archive update</a></td></tr>
+        <tr><td class="date">3 December 2026</td><td><a href="alpha1.1.html">Alpha 1.1</a></td></tr>
+        <tr><td class="date">1 December 2026</td><td><a href="alpha1.html">Alpha 1</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- /releases -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Yohane Linux is an independent project and is not affiliated with or endorsed by Debian, Devuan, or any other
+      organization. Linux is a registered trademark of Linus Torvalds.</p>
+    <p>Issues &amp; feedback: <a href="https://github.com/duskglow/yohane/issues">github.com/duskglow/yohane/issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
