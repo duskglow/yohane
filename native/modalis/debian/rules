@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/.cargo-home
+export MODALIS_PACKAGED_BY = Yohane Linux
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	@true
+
+override_dh_auto_build:
+	cargo build --release --offline --frozen -p modalis-cli
+	cargo build --release --offline --frozen -p modalis-app --no-default-features --features custom-protocol
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --offline --frozen -p modalis-regex -p modalis-ansi -p modalis-explain -p modalis-plugins -p modalis-lib -p modalis-cli
+endif
+
+override_dh_auto_install:
+	install -D -m 0755 target/release/modalis debian/modalis-cli/usr/bin/modalis
+	install -D -m 0755 target/release/modalis-app debian/modalis/usr/bin/modalis-app
+	install -D -m 0644 debian/modalis.desktop debian/modalis/usr/share/applications/modalis.desktop
+	install -D -m 0644 apps/modalis/src-tauri/icons/icon.png debian/modalis/usr/share/icons/hicolor/64x64/apps/modalis.png
+
+override_dh_auto_clean:
+	rm -rf target .cargo-home
+
+override_dh_dwz:
+	@true

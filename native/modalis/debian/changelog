@@ -1,0 +1,7 @@
+modalis (0.1.0-1yohane1) snowhalation; urgency=medium
+
+  * Initial Yohane Linux package of Modalis 0.1.0 (modalis-cli and modalis desktop).
+  * Built without self-update feature (--no-default-features --features custom-protocol)
+    with MODALIS_PACKAGED_BY="Yohane Linux".
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Thu, 01 Jan 2027 21:15:00 +0000

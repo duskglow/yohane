@@ -1,0 +1,7 @@
+hikariterm (0.2.0-1yohane1) snowhalation; urgency=medium
+
+  * Initial Yohane Linux package of HikariTerm 0.2.0 (hikariterm and hikariterm-mcp).
+  * Built without self-update feature (--no-default-features) with
+    HIKARITERM_PACKAGED_BY="Yohane Linux".
+
+ -- Yohane Linux Maintainers <aqours@koiren.ai>  Thu, 01 Jan 2027 21:15:00 +0000

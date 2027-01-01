@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/.cargo-home
+export HIKARITERM_PACKAGED_BY = Yohane Linux
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	@true
+
+override_dh_auto_build:
+	cargo build --release --offline --frozen -p hikariterm --no-default-features
+	cargo build --release --offline --frozen -p hikariterm-mcp
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --offline --frozen -p hikari-core -p hikari-config
+endif
+
+override_dh_auto_install:
+	install -D -m 0755 target/release/hikariterm debian/hikariterm/usr/bin/hikariterm
+	install -D -m 0755 target/release/hikariterm-mcp debian/hikariterm/usr/bin/hikariterm-mcp
+	install -D -m 0644 debian/hikariterm.desktop debian/hikariterm/usr/share/applications/hikariterm.desktop
+	install -D -m 0644 src-tauri/icons/32x32.png debian/hikariterm/usr/share/icons/hicolor/32x32/apps/hikariterm.png
+	install -D -m 0644 src-tauri/icons/64x64.png debian/hikariterm/usr/share/icons/hicolor/64x64/apps/hikariterm.png
+	install -D -m 0644 src-tauri/icons/128x128.png debian/hikariterm/usr/share/icons/hicolor/128x128/apps/hikariterm.png
+	install -D -m 0644 src-tauri/icons/128x128@2x.png debian/hikariterm/usr/share/icons/hicolor/256x256/apps/hikariterm.png
+	install -D -m 0644 src-tauri/icons/icon.png debian/hikariterm/usr/share/icons/hicolor/512x512/apps/hikariterm.png
+	install -D -m 0644 src-tauri/icons/app-icon.svg debian/hikariterm/usr/share/icons/hicolor/scalable/apps/hikariterm.svg
+
+override_dh_auto_clean:
+	rm -rf target .cargo-home
+
+override_dh_dwz:
+	@true

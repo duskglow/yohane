@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=HikariTerm
+Comment=Terminal emulator with SSH, SFTP and AI assistance
+Exec=/usr/bin/hikariterm
+Icon=hikariterm
+Terminal=false
+Type=Application
+Categories=System;TerminalEmulator;Development;
+StartupNotify=true

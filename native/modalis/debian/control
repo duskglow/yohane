@@ -1,0 +1,47 @@
+Source: modalis
+Section: editors
+Priority: optional
+Maintainer: Yohane Linux Maintainers <aqours@koiren.ai>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc,
+ pkg-config,
+ libwebkit2gtk-4.1-dev,
+ libjavascriptcoregtk-4.1-dev,
+ libgtk-3-dev,
+ libayatana-appindicator3-dev,
+ librsvg2-dev,
+ libsoup-3.0-dev,
+ libssl-dev,
+ libxdo-dev,
+ libx11-dev,
+ libxcb1-dev,
+ libxcb-render0-dev,
+ libxcb-shape0-dev,
+ libxcb-xfixes0-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/duskglow/modalis
+
+Package: modalis-cli
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Interactive Vim-spec terminal editor and scriptable text pipeline
+ Modalis CLI provides an interactive terminal text editor (with familiar Vim
+ modal editing plus Easy mode, live command explanations, and non-destructive
+ diff previews) and a scriptable Ex/Lua text-processing pipeline.
+ .
+ This package contains only the terminal/CLI binary (/usr/bin/modalis) with no
+ GUI dependencies, suitable for both servers and desktops.
+
+Package: modalis
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: modalis-cli
+Description: Modern cross-platform modal and modeless desktop text editor
+ Modalis is a desktop text editor backed by modalis-lib, a clean-room Rust
+ implementation of Vim's text-processing specification, featuring modeless and
+ modal editing, live command explanations, non-destructive diff previews, ANSI
+ SGR rendering, and sandboxed Lua 5.4 plugins.
+ .
+ Built for Yohane Linux with updates managed via APT.
