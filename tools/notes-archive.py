@@ -96,7 +96,7 @@ def table(ids, fn, heading, hid, intro):
             + rows + "      </tbody>\n    </table>\n  </section>\n" + END)
 
 # --- archived pages (new ones built from the section; existing ones get a fresh table and link fixes) --------------
-foot = tail[tail.index("<footer>"):]
+foot = tail[tail.index("<footer>"):].rstrip() + "\n"
 os.makedirs(adir, exist_ok=True)
 for sid, sec in sections:
     if sid not in move:
@@ -173,7 +173,7 @@ for sid in sorted(archived):
     t = re.sub(r'href="\.\./notes\.html#([^"]+)"', lambda m: f'href="{m.group(1)}.html"' if m.group(1) in archived
                else m.group(0), t)
     t = t.replace("\n</main>", "\n" + table(order, lambda s: link_arch(s, sid), "All releases", "all-releases", "") + "</main>", 1)
-    t = re.sub(r"<footer>.*?</html>", foot, t, count=1, flags=re.S)
+    t = re.sub(r"<footer>.*?</html>\s*$", foot, t, count=1, flags=re.S)
     write(p, t)
 write(order_file, "\n".join(s for s in order if s in archived) + "\n")
 
