@@ -1,0 +1,32 @@
+--- a/src/plugins/pwdchan/src/lib.rs
++++ b/src/plugins/pwdchan/src/lib.rs
+@@ -1,4 +1,4 @@
+-#![deny(warnings)]
++// #![deny(warnings)] (disabled for Rust 1.95)
+ #[macro_use]
+ extern crate slapi_r_plugin;
+ use base64;
+--- a/src/slapi_r_plugin/src/lib.rs
++++ b/src/slapi_r_plugin/src/lib.rs
+@@ -1,4 +1,4 @@
+-#![deny(warnings)]
++// #![deny(warnings)] (disabled for Rust 1.95)
+ // #[macro_use]
+ // extern crate lazy_static;
+ 
+--- a/src/librnsslapd/src/lib.rs
++++ b/src/librnsslapd/src/lib.rs
+@@ -1,4 +1,4 @@
+-#![deny(warnings)]
++// #![deny(warnings)] (disabled for Rust 1.95)
+ // It's important that symbol names here are *unique* and do no conflict with symbol
+ // names in ../../librslapd/src/lib.rs
+ //
+--- a/src/librslapd/src/lib.rs
++++ b/src/librslapd/src/lib.rs
+@@ -1,4 +1,4 @@
+-#![deny(warnings)]
++// #![deny(warnings)] (disabled for Rust 1.95)
+ // It's important that symbol names here are *unique* and do no conflict with symbol
+ // names in ../../librnsslapd/src/lib.rs
+ //
