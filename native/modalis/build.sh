@@ -28,6 +28,7 @@ fi
 (
   cd "work/modalis-$UP"
   mkdir -p .cargo
+  cargo update cargo-platform --precise 0.3.3
   cargo vendor --locked vendor > .cargo/config.toml
 )
 
