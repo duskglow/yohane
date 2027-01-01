@@ -1,0 +1,17 @@
+--- a/debian/rules	2027-01-01 22:55:23.059855590 +0000
++++ b/debian/rules	2027-01-01 22:55:23.059855590 +0000
+@@ -25,9 +25,11 @@
+ 
+ override_dh_fixperms:
+ 	dh_fixperms
+-	chmod 0644 \
+-	  debian/tk-table/usr/share/doc/tk-table/examples/loadtable.tcl \
+-	  debian/tk-table/usr/share/doc/tk-table/examples/tcllogo.gif
++	if [ -d debian/tk-table/usr/share/doc/tk-table/examples ]; then \
++	  chmod 0644 \
++	    debian/tk-table/usr/share/doc/tk-table/examples/loadtable.tcl \
++	    debian/tk-table/usr/share/doc/tk-table/examples/tcllogo.gif ; \
++	fi
+ 
+ override_dh_compress:
+ 	dh_compress -Xtktable.py

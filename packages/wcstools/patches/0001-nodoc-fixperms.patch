@@ -1,0 +1,10 @@
+--- a/debian/rules	2027-01-01 22:55:23.079855597 +0000
++++ b/debian/rules	2027-01-01 22:55:23.079855597 +0000
+@@ -42,4 +42,6 @@
+ 
+ override_dh_fixperms-arch:
+ 	dh_fixperms
+-	chmod 0644 debian/wcstools/usr/share/doc/wcstools/examples/*
++	if [ -d debian/wcstools/usr/share/doc/wcstools/examples ]; then \
++	  chmod 0644 debian/wcstools/usr/share/doc/wcstools/examples/* ; \
++	fi

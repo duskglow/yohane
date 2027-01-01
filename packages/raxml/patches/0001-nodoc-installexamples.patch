@@ -1,0 +1,17 @@
+--- a/debian/rules	2027-01-01 22:55:23.032855580 +0000
++++ b/debian/rules	2027-01-01 22:55:23.032855580 +0000
+@@ -61,9 +61,11 @@
+ override_dh_installexamples:
+ 	dh_installexamples
+ 	# fix perl path in example scripts
+-	for pscript in `ls usefulScripts/*.pl` ; do \
+-	    sed 's?/usr/local/bin/perl?/usr/bin/perl?' $${pscript} > $(CURDIR)/debian/$(DEB_SOURCE)/usr/share/doc/$(DEB_SOURCE)/examples/`basename $${pscript}` ; \
+-	done
++	if [ -d $(CURDIR)/debian/$(DEB_SOURCE)/usr/share/doc/$(DEB_SOURCE)/examples ]; then \
++	  for pscript in `ls usefulScripts/*.pl` ; do \
++	      sed 's?/usr/local/bin/perl?/usr/bin/perl?' $${pscript} > $(CURDIR)/debian/$(DEB_SOURCE)/usr/share/doc/$(DEB_SOURCE)/examples/`basename $${pscript}` ; \
++	  done ; \
++	fi
+ 
+ override_dh_gencontrol:
+ 	dh_gencontrol -- -Vsimde:Built-Using="$(shell dpkg-query -f '$${source:Package} (= $${source:Version}), ' -W "libsimde-dev")"
