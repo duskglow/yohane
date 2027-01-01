@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","archive-2026-12-29","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","archive-2026-12-29","archive-2026-12-29b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,40 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2027-01-01b">1 Jan &middot; Architecture-independent archive expansion: 38,063 binaries, 60.8% of Excalibur sources &amp; 80.7% arch:all</a>
       <a href="#archive-2027-01-01">1 Jan &middot; 30% Compiled amd64 Milestone: libniji 2026-12-31.1, Kernel 6.12.123, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</a>
       <a href="#archive-2026-12-31">31 Dec &middot; 10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a>
       <a href="#archive-2026-12-30">30 Dec &middot; libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a>
       <a href="#archive-2026-12-29c">29 Dec &middot; libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a>
-      <a href="#archive-2026-12-29b">29 Dec &middot; Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2027-01-01b" class="release">
+    <h2>Architecture-independent archive expansion: 38,063 binaries, 60.8% of Excalibur sources &amp; 80.7% <code>arch:all</code></h2>
+    <p class="when">1 January 2027 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Imported <strong>5,673 newly satisfiable <code>arch:all</code> packages</strong> across
+      <strong>3,378 brand-new sources</strong> unblocked by Waves 30&ndash;32, pushing <code>snowhalation</code> past
+      <strong>60% of Devuan Excalibur sources</strong> (<strong>60.8%</strong>), <strong>55% of total binaries</strong>
+      (<strong>55.0%</strong>), and <strong>80% of <code>arch:all</code> packages</strong> (<strong>80.7%</strong>).
+      The archive now holds <strong>38,063 binaries across 22,869 sources</strong> (0 missing sources, 0 GNU libc
+      packages, 0 <code>libc6 &gt;= 2.4x</code> dependencies).</p>
+    <h3>What&rsquo;s included &amp; verification</h3>
+    <ul>
+      <li><strong>Broad ecosystem fill-in:</strong> documentation (1,921), developer/language libraries across Python,
+        Java, Ruby, Go, Perl, R, and Lisp (2,300+), admin/networking tools, scientific datasets, and game assets whose
+        compiled runtime dependencies are already built natively on <code>libniji</code>.</li>
+      <li><strong>Strict archive safety filtering:</strong> excluded all packages from Yohane-patched sources,
+        source-version mismatches, <code>systemd</code>/core conflicts, GNU libc packages, and any package referencing
+        <code>libc6 &gt;= 2.4x</code>.</li>
+      <li><strong>Archive integrity verified:</strong> <code>reprepro check snowhalation</code> and
+        <code>checkpool fast</code> clean, <code>22,869/22,869</code> sources reconciled (<code>missing: 0</code>), and
+        whole-archive unsatisfied runtime dependencies decreased from 54 to 52.</li>
+    </ul>
+  </section>
+
   <section id="archive-2027-01-01" class="release">
     <h2>30% Compiled <code>amd64</code> Milestone: <code>libniji 2026-12-31.1</code>, Kernel <code>6.12.123</code>, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</h2>
     <p class="when">1 January 2027 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -320,31 +343,6 @@
     </ul>
   </section>
 
-  <section id="archive-2026-12-29b" class="release">
-    <h2>Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</h2>
-    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Bulk-imported all dependency-satisfiable <code>Architecture: all</code> packages from
-      <code>arch:all</code>-only Excalibur/Trixie sources (plus matching <code>arch:all</code> siblings of already-built
-      unpatched packages, skipping orphan data/doc packages for unbuilt compiled software). <code>snowhalation</code>
-      jumps to <strong>30,080 binaries across 18,836 sources</strong> (+17,903 binaries / +13,513 sources, 0 missing
-      sources) &mdash; crossing <strong>50.2% of all Devuan Excalibur source packages</strong> (43.2% of total
-      Excalibur binaries and 62.2% of <code>arch:all</code> binaries; compiled <code>amd64</code> coverage stands at
-      25.0% with 37.9% of <code>libs</code> and 96.9% unpatched).</p>
-    <h3>What&rsquo;s newly available</h3>
-    <ul>
-      <li><strong>Pure language ecosystems:</strong> 2,700+ <code>python3-*</code> modules, 2,300+ <code>*-perl</code>
-        modules, 3,200+ Go (<code>golang-*-dev</code>), Node.js (<code>node-*</code>), and browser JavaScript
-        (<code>libjs-*</code>) libraries, 700+ <code>ruby-*</code> gems, 400+ <code>php-*</code> packages, plus Java
-        and Lisp libraries.</li>
-      <li><strong>Fonts, TeX, documentation &amp; CLI tools:</strong> 550+ font families (<code>fonts-*</code>),
-        TeX/LaTeX macro &amp; doc collections, localization bundles, admin scripts, and API/package documentation for
-        already-shipped stacks.</li>
-      <li><strong>Verification:</strong> <code>reprepro check snowhalation</code> and <code>checkpool fast</code>
-        clean; 18,836/18,836 matching source packages shipped (<code>missing: 0</code>); whole-release unsatisfied
-        runtime dependencies dropped from 38 to 32.</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -352,6 +350,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29b.html">Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a></td></tr>
         <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29.html">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28b.html">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28.html">libniji 2026-12-26.3, KDE Plasma 6.3, LibreOffice 26.8 &amp; Self-Hosted GHC 9.6</a></td></tr>
