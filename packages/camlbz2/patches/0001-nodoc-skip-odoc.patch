@@ -1,0 +1,14 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,9 +9,11 @@
+ 
+ override_dh_auto_build:
+ 	dune build @install
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 	dune build @doc
+ 	cd _build/default/_doc/_html/bz2/Bz2 && \
+ 	sed -e 's|href=\"../../odoc.support/odoc.css\"|href=\"/usr/share/odoc/odoc-theme/default/odoc.css\"|' < index.html > bz2.html
++endif
+ 
+ override_dh_auto_install-arch:
+ 	dune install --destdir=$(DESTDIR) \

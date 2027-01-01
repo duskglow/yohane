@@ -1,10 +1,8 @@
 Source: dose3
 Applies-To: excalibur
-Kind: bootstrap
-Status: temporary
+Kind: rebuild
+Status: active
 
 # dose3
 
-**Problem.** `opam` (which provides `opam-installer`) depends on `dose3`, while `dose3`'s extra binaries depend on `camlbz2` → `ocaml-odoc` → `opam-installer`.
-
-**Change.** Temporarily build `dose3` with Debian's upstream `pkg.dose3.noextra` profile to bootstrap `opam`/`opam-installer`, then drop this profile and rebuild `dose3` full-featured once `camlbz2` is built.
+Rebuild 2 (`+0yohane2`): rebuilt full-featured (without `pkg.dose3.noextra`) once `camlbz2` was available, enabling `dose3-extra`, `dose-distcheck`, `dose-builddebcheck`, `dose-extra`, `apt-cudf`, and `libdose3-ocaml-dev`'s full dependency set for `opam`.
