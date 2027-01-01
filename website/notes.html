@@ -7,7 +7,7 @@
 <meta name="description" content="What changed in each Yohane Linux release and archive update (snowhalation).">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","archive-2026-12-29","archive-2026-12-29b","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
+<script>(function(){var a=["alpha1","alpha1.1","alpha2","alpha2.1","alpha3","alpha3.1","alpha3.11","alpha4","alpha4.1","archive-2026-12-06","archive-2026-12-08","archive-2026-12-08b","archive-2026-12-09","archive-2026-12-09b","archive-2026-12-10","archive-2026-12-11","archive-2026-12-11b","archive-2026-12-11c","archive-2026-12-12","archive-2026-12-12b","archive-2026-12-13","archive-2026-12-13b","archive-2026-12-13c","archive-2026-12-13d","archive-2026-12-14","archive-2026-12-17","archive-2026-12-21","archive-2026-12-22","archive-2026-12-23","archive-2026-12-24","archive-2026-12-25","archive-2026-12-25b","archive-2026-12-26","archive-2026-12-26b","archive-2026-12-27","archive-2026-12-28","archive-2026-12-28b","archive-2026-12-29","archive-2026-12-29b","archive-2026-12-29c","security-2026-12-08","security-2026-12-21"];var h=location.hash.slice(1);if(a.indexOf(h)>=0)location.replace("notes/"+h+".html");})();</script>
 </head>
 <body>
 
@@ -30,17 +30,61 @@
     <p class="tagline">Latest updates to Yohane Linux 0 &ldquo;snowhalation&rdquo;, newest first.</p>
     <div class="upgrade-bar">Upgrade any installed system: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></div>
     <nav class="toc">
+      <a href="#archive-2027-01-01c">1 Jan &middot; libniji 2027-01-01.1 (LD_AUDIT &amp; 0 Missing Compat Symbols), Open vSwitch, Cyrus IMAP, 389-DS, ejabberd, Coq, Chez Scheme &amp; Accounting (31% compiled amd64)</a>
       <a href="#archive-2027-01-01b">1 Jan &middot; Architecture-independent archive expansion: 38,063 binaries, 60.8% of Excalibur sources &amp; 80.7% arch:all</a>
       <a href="#archive-2027-01-01">1 Jan &middot; 30% Compiled amd64 Milestone: libniji 2026-12-31.1, Kernel 6.12.123, QGIS/GRASS, OpenFOAM/GROMACS/LAMMPS, Scilab, MuseScore, Agda &amp; OPAM</a>
       <a href="#archive-2026-12-31">31 Dec &middot; 10,000+ Compiled amd64 &amp; 10 Desktops: Krita, Kdenlive, Shotcut, OpenCV/VTK9/GDAL/MPI, Enlightenment, Ceph &amp; R Tidyverse</a>
       <a href="#archive-2026-12-30">30 Dec &middot; libniji 2026-12-29.2, Budgie/LXDE/Wayfire, OpenSCAD/LilyPond, Mesh VPNs &amp; Self-Hosted SBCL (9 Desktops)</a>
-      <a href="#archive-2026-12-29c">29 Dec &middot; libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a>
       <a href="#older">Older releases</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="archive-2027-01-01c" class="release">
+    <h2><code>libniji 2027-01-01.1</code> (<code>LD_AUDIT</code> &amp; Complete Public Symbol Closure), Open vSwitch, Cyrus IMAP, 389-DS, ejabberd, Coq &amp; Plain-Text Accounting (31% Compiled <code>amd64</code>)</h2>
+    <p class="when">1 January 2027 &middot; suite <code>snowhalation</code> &middot; no new image</p>
+    <p class="lead">Ingests <code>libniji 2.39+niji20270101.1-1</code> (rolling up <code>2026-12-31.2</code>:
+      dynamic linker <code>LD_AUDIT</code>, dynamic <code>libthread_db.so.1</code>, 0 missing default dynamic &amp;
+      public <code>@GLIBC_2.x</code> compat symbols, threads/sync &amp; loader hardening, and the last
+      <code>libm</code> holdouts) and crosses <strong>31% compiled <code>amd64</code></strong> (10,991 binaries,
+      <strong>31.0%</strong>; 3,111 <code>libs</code>, <strong>46.3%</strong>) with enterprise infrastructure,
+      compilers, proof assistants, and plain-text accounting. <code>snowhalation</code> reaches
+      <strong>38,262 binaries across 22,932 sources</strong> (+199 binaries / +63 sources, 0 missing sources,
+      <strong>60.9% of Excalibur sources</strong>, <strong>55.3% of total binaries</strong>, <strong>97.0% of
+      compiled sources unpatched</strong>).</p>
+    <h3>C library &amp; archive updates</h3>
+    <ul>
+      <li><strong><code>libniji 2.39+niji20270101.1-1</code>:</strong> built cleanly with 0 regressions; live
+        KVM-verified <code>LD_AUDIT</code> (<code>la_version=2</code> / <code>la_objopen</code>) and
+        <code>libthread_db.so.1</code>.</li>
+      <li><strong>Enterprise Infrastructure:</strong> <code>openvswitch-switch</code> (<code>3.5.0</code>),
+        <code>cyrus-imapd</code> (<code>3.10.2</code>, plus <code>opendkim</code>), <code>389-ds-base</code>
+        (<code>3.1.2</code>, with a small Rust 1.95 lint patch and native <code>indep</code> rebuild),
+        <code>ejabberd</code> (<code>24.12</code> + 30 Erlang libraries), plus <code>bird3-doc</code> updated to
+        <code>3.1.8-0+deb13u1</code>.</li>
+      <li><strong>Proof Assistants, Compilers &amp; Accounting:</strong> <code>coq</code> (<code>8.20.1</code>),
+        <code>chezscheme</code> (<code>10.0.0</code>), <code>sdcc</code> (<code>4.5.0</code>), <code>cc65</code>
+        (<code>2.19</code>), <code>tcc</code> (<code>0.9.27</code>), <code>ledger</code> (<code>3.3.2</code>),
+        <code>hledger</code> (<code>1.32.3</code>), and <code>beancount</code> (<code>3.1.0</code>).</li>
+    </ul>
+    <h3>Verification &amp; upstream findings</h3>
+    <ul>
+      <li><strong>KVM validation passed:</strong> live <code>apt-get dist-upgrade</code> and reboot into
+        <code>libc6 2.39+niji20270101.1-1+0yohane1</code> (<code>kernel 6.12.123</code>), live
+        <code>LD_AUDIT</code> module load, live Coq proof compilation (<code>1 + 1 = 2</code>), live Chez Scheme
+        evaluation, live <code>ledger</code> &amp; <code>hledger</code> balance checks, live <code>ejabberd</code>
+        daemon start, and smoke checks across <code>ovs-vsctl</code>, <code>ns-slapd</code>, <code>imapd</code>,
+        <code>sdcc</code>, <code>cc65</code>, <code>tcc -run</code>, and <code>bean-check</code>. Clean
+        <code>dpkg --audit</code> and <code>dmesg</code>.</li>
+      <li><strong>Upstream finding filed:</strong> <a href="https://github.com/duskglow/libniji/issues/67"><code>duskglow/libniji#67</code></a>
+        &mdash; <code>tcc -run</code> works, while <code>tcc</code>-linked <code>ET_EXEC</code> binaries fail at
+        startup with <code>ld.so: undefined symbol: main</code> on an <code>R_X86_64_GLOB_DAT</code> relocation
+        targeting <code>main</code> in the executable&rsquo;s own <code>.dynsym</code>. (<code>gcl</code> was
+        deferred due to a segfault in its <code>unexec</code> self-dumped <code>saved_pre_gcl</code> image.)</li>
+    </ul>
+  </section>
+
   <section id="archive-2027-01-01b" class="release">
     <h2>Architecture-independent archive expansion: 38,063 binaries, 60.8% of Excalibur sources &amp; 80.7% <code>arch:all</code></h2>
     <p class="when">1 January 2027 &middot; suite <code>snowhalation</code> &middot; no new image</p>
@@ -264,85 +308,6 @@
     </ul>
   </section>
 
-  <section id="archive-2026-12-29c" class="release">
-    <h2>libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</h2>
-    <p class="when">29 December 2026 &middot; suite <code>snowhalation</code> &middot; no new image</p>
-    <p class="lead">Updates the C runtime to <code>libniji snapshot-2026-12-29.1</code>
-      (<code>2.39+niji20261229.1-1</code>) &mdash; closing upstream issues <code>#55</code>, <code>#56</code>, and
-      <code>#57</code> and delivering 2.0&times;&ndash;4.9&times; faster <code>strptime</code> than
-      <code>glibc 2.39</code> &mdash; pulls the <code>mariadb</code> <code>1:11.8.10+ds-0+deb13u1</code> security
-      update back to 100% unpatched, and adds four major application waves spanning GNOME apps, KDE Plasma utilities,
-      communications &amp; enterprise networking, and SDR/ham radio/GNU Radio/PyQt6. <code>snowhalation</code>
-      reaches <strong>30,691 binaries across 18,993 sources</strong> (+611 binaries / +157 sources, 0 missing
-      sources) &mdash; <strong>50.6% of all Excalibur sources</strong>, <strong>44.0% of total binaries</strong>,
-      <strong>26.6% of compiled <code>amd64</code></strong>, and crossing <strong>40.6% of <code>libs</code></strong>
-      (96.9% of compiled sources unpatched).</p>
-    <h3><code>libniji snapshot-2026-12-29.1</code> &amp; security updates</h3>
-    <ul>
-      <li><strong>Upstream fixes verified &amp; patches dropped:</strong> <code>#55</code> (<code>gencat</code>
-        blank-line handling) rebuilt <code>fluxbox</code> (<code>1.3.7-1+1yohane3</code>) with all 71 NLS catalogs;
-        <code>#56</code> (standalone <code>&lt;fnmatch.h&gt;</code> / <code>FNM_CASEFOLD</code>) returned
-        <code>labwc</code> (<code>0.8.3-1+1yohane2</code>) to 100% unpatched; <code>#57</code>
-        (<code>&lt;link.h&gt;</code> <code>_DYNAMIC</code>) returned <code>gnome-shell</code>
-        (<code>48.7-0+deb13u2+1yohane2</code>) to 100% unpatched.</li>
-      <li><strong>Performance highlights:</strong> <code>strptime_iso</code> improved 2.51&times; &rarr; 0.508&times;
-        (2.0&times; faster than <code>glibc 2.39</code>) and <code>strptime_tail200</code> 3.25&times; &rarr;
-        0.635&times; (4.9&times; faster), alongside wins in <code>strspn</code> (0.891&times;),
-        <code>wordexp</code> (0.912&times;), and <code>memrchr</code> (0.990&times;).</li>
-      <li><strong><code>mariadb</code> security update:</strong> rebuilt <code>1:11.8.10+ds-0+deb13u1</code> from
-        <code>excalibur-security</code> completely unpatched (<code>+0yohane1</code>) with upstream
-        <code>arch:all</code> packages.</li>
-    </ul>
-    <h3>What&rsquo;s new in the archive</h3>
-    <ul>
-      <li><strong>GNOME Apps Suite:</strong> <code>epiphany-browser</code> (<code>48.5</code>),
-        <code>evolution</code> (<code>3.56.2</code>), <code>rhythmbox</code> (<code>3.4.8</code>),
-        <code>totem</code> (<code>43.2</code>), <code>shotwell</code> (<code>0.32.10</code>),
-        <code>simple-scan</code> (<code>46.0</code>), <code>gnome-calendar</code> (<code>48.1</code>),
-        <code>gnome-clocks</code> (<code>48.0</code>), <code>gnome-maps</code> (<code>48.7</code>),
-        <code>gnome-boxes</code> (<code>48.0</code>), <code>gnome-system-monitor</code> (<code>48.1</code>),
-        <code>eog</code> (<code>47.0</code>), <code>file-roller</code> (<code>44.5</code>), and
-        <code>gparted</code> (<code>1.6.0</code>).</li>
-      <li><strong>KDE Plasma Apps &amp; Utilities:</strong> <code>yakuake</code> (<code>25.04.0</code>),
-        <code>krdc</code> (<code>25.04.3</code>), <code>krfb</code> (<code>25.04.2</code>),
-        <code>filelight</code> (<code>25.04.2</code>), <code>partitionmanager</code> (<code>24.12.3</code>),
-        <code>kdiff3</code> (<code>1.12.2</code>), <code>kompare</code> (<code>25.04.0</code>),
-        <code>kcachegrind</code> (<code>25.04.0</code>), <code>kfind</code> (<code>25.04.0</code>),
-        <code>ksystemlog</code> (<code>25.04.0</code>), <code>skanlite</code> (<code>25.04.2</code>),
-        <code>kcharselect</code>, <code>kcolorchooser</code>, <code>kruler</code>, and <code>kmag</code>.</li>
-      <li><strong>Comms, VoIP, Mail &amp; Enterprise Auth/Net:</strong> <code>pidgin</code> (<code>2.14.14</code>),
-        <code>hexchat</code> (<code>2.16.2</code>), <code>dino-im</code> (<code>0.5.0</code>),
-        <code>gajim</code> (<code>2.1.1</code>), <code>mumble</code> &amp; <code>mumble-server</code>
-        (<code>1.5.735</code>), <code>kamailio</code> (<code>6.0.1</code>), <code>claws-mail</code>
-        (<code>4.3.1</code>), <code>alpine</code> (<code>2.26</code>), <code>mutt</code> (<code>2.2.13</code>),
-        <code>ocserv</code> (<code>1.3.0</code>), <code>freeradius</code> (<code>3.2.7</code>),
-        <code>sssd</code> (<code>2.10.1</code>), <code>glusterfs-server</code> (<code>11.1</code>), plus
-        <code>zeroc-ice</code> (<code>3.7.10</code>) and <code>thrift</code> (<code>0.19</code>).</li>
-      <li><strong>SDR, Ham Radio, Logic Analyzers &amp; PyQt6:</strong> <code>gnuradio</code>
-        (<code>3.10.12.0</code>), <code>gqrx-sdr</code> (<code>2.17.6</code>), <code>uhd</code>
-        (<code>4.8</code>), <code>rtl-sdr</code> (<code>2.0.2</code>), <code>hackrf</code>
-        (<code>2024.02.1</code>), <code>soapysdr-tools</code> (<code>0.8.1</code>), <code>fldigi</code>
-        (<code>4.2.06</code>), <code>wsjtx</code> (<code>2.7.0</code>), <code>direwolf</code> (<code>1.7</code>),
-        <code>sigrok-cli</code> (<code>0.7.2</code>), <code>pulseview</code> (<code>0.4.2</code>),
-        <code>python3-pyqt6</code> (<code>6.9.0</code>, optional <code>qtpdf</code> omitted),
-        <code>minicom</code> (<code>2.10</code>), <code>picocom</code> (<code>3.1</code>), and
-        <code>tio</code> (<code>3.9</code>).</li>
-    </ul>
-    <h3>Verification &amp; upstream findings</h3>
-    <ul>
-      <li><strong>KVM validation passed:</strong> upgraded and rebooted into
-        <code>2.39+niji20261229.1-1+0yohane1</code>; verified <code>fluxbox</code> (71 NLS catalogs),
-        <code>labwc 0.8.3</code>, <code>gnome-shell 48.7</code>, live <code>mariadb 11.8.10</code> SQL query,
-        GNOME &amp; KDE apps, comms/enterprise daemons, and a live <code>PyQt6</code> (Qt 6.8.2) +
-        <code>GNU Radio 3.10.12.0</code> DSP flowgraph with clean <code>dpkg --audit</code> and
-        <code>dmesg</code>.</li>
-      <li><strong>Upstream issue filed:</strong>
-        <a href="https://github.com/duskglow/libniji/issues/62"><code>duskglow/libniji#62</code></a>
-        (<code>&lt;termios.h&gt;</code> missing <code>__MAX_BAUD</code>, surfaced by <code>picocom 3.1-4</code>;
-        temporary fallback carried in <code>packages/picocom/</code>).</li>
-    </ul>
-  </section>
-
 <!-- releases: generated by tools/notes-archive.py -->
   <section id="older" class="releases">
     <h2>Older releases</h2>
@@ -350,6 +315,7 @@
     <table>
       <thead><tr><th>Date</th><th>Release</th></tr></thead>
       <tbody>
+        <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29c.html">libniji 2026-12-29.1, GNOME &amp; KDE Apps, Comms/Enterprise Net &amp; SDR/GNU Radio (40% of libs)</a></td></tr>
         <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29b.html">Architecture-independent archive expansion: 30,080 binaries &amp; 50.2% of Excalibur sources</a></td></tr>
         <tr><td class="date">29 December 2026</td><td><a href="notes/archive-2026-12-29.html">libniji 2026-12-28.1, Pro Audio, Embedded/FPGA, Self-Hosting &amp; Games (25% Milestone)</a></td></tr>
         <tr><td class="date">28 December 2026</td><td><a href="notes/archive-2026-12-28b.html">libniji 2026-12-27.1, GNOME 48 Core, Modern CLI &amp; Security/Forensics</a></td></tr>
