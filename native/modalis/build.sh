@@ -41,7 +41,7 @@ echo "dsc: $dsc"
 
 export SLOT_PIN_BIN=/bin/true
 set +e
-SLOT_MAX_MIN=180 SLOT_SIZE=L "$HOME/bin/slots" 4 "yohane:native:modalis" \
+SLOT_MAX_MIN=180 SLOT_SIZE=M "$HOME/bin/slots" 4 "yohane:native:modalis" \
   timeout --kill-after=5m 3h \
   sbuild --chroot="$YOHANE_CHROOT_STAGE4" --dist=excalibur --arch-any --no-arch-all \
     --profiles=nobiarch,nodoc \
