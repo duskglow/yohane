@@ -31,10 +31,10 @@ fi
   cargo vendor --locked vendor > .cargo/config.toml
 )
 
-tar -cJf "modalis_${UP}.orig.tar.xz" -C work "modalis-$UP"
+tar -cJf "work/modalis_${UP}.orig.tar.xz" -C work "modalis-$UP"
 cp -a "$R/native/modalis/debian" "work/modalis-$UP/debian"
 (cd "work/modalis-$UP" && dpkg-source -b .) > dpkg-source.log 2>&1 || { tail -30 dpkg-source.log; exit 1; }
-mv work/modalis_*.dsc work/modalis_*.debian.tar.* .
+mv work/modalis_*.orig.tar.xz work/modalis_*.dsc work/modalis_*.debian.tar.* .
 rm -rf work
 dsc=$(ls "$out"/modalis_*.dsc)
 echo "dsc: $dsc"

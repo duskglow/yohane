@@ -31,10 +31,10 @@ fi
   cargo vendor --locked vendor > .cargo/config.toml
 )
 
-tar -cJf "hikariterm_${UP}.orig.tar.xz" -C work "hikariterm-$UP"
+tar -cJf "work/hikariterm_${UP}.orig.tar.xz" -C work "hikariterm-$UP"
 cp -a "$R/native/hikariterm/debian" "work/hikariterm-$UP/debian"
 (cd "work/hikariterm-$UP" && dpkg-source -b .) > dpkg-source.log 2>&1 || { tail -30 dpkg-source.log; exit 1; }
-mv work/hikariterm_*.dsc work/hikariterm_*.debian.tar.* .
+mv work/hikariterm_*.orig.tar.xz work/hikariterm_*.dsc work/hikariterm_*.debian.tar.* .
 rm -rf work
 dsc=$(ls "$out"/hikariterm_*.dsc)
 echo "dsc: $dsc"
