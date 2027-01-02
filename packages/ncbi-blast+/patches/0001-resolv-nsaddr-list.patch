@@ -1,0 +1,29 @@
+--- a/c++/src/connect/ncbi_lbdns.c	2027-01-02 00:29:13.875432085 +0000
++++ b/c++/src/connect/ncbi_lbdns.c	2027-01-02 00:29:15.941431357 +0000
+@@ -1292,7 +1292,7 @@
+         ns_retry   = r->retry;
+         ns_options = r->options;
+         ns_count   = r->nscount;
+-        ns_save    = r->nsaddr;
++        ns_save    = r->nsaddr_list[0];
+ #ifdef RES_IGNTC
+         r->options |= RES_IGNTC;
+ #endif /*RES_IGNTC*/
+@@ -1310,7 +1310,7 @@
+         if (data->debug)
+             r->options |= RES_DEBUG;  /* will most likely be a NOOP, though */
+ #endif /*RES_DEBUG*/
+-        r->nsaddr  = ns_addr;
++        r->nsaddr_list[0]  = ns_addr;
+         r->nscount = 1;
+         r->retry   = 1/*# of tries*/;
+     } else
+@@ -1320,7 +1320,7 @@
+ 
+     if (r) {
+         r->options = ns_options;
+-        r->nsaddr  = ns_save;
++        r->nsaddr_list[0]  = ns_save;
+         r->nscount = ns_count;
+         r->retry   = ns_retry;
+         CORE_UNLOCK;
