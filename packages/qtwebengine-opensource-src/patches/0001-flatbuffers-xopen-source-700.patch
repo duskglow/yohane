@@ -1,0 +1,11 @@
+--- a/src/3rdparty/chromium/third_party/flatbuffers/src/src/util.cpp	2027-01-02 13:41:04.320441739 +0000
++++ b/src/3rdparty/chromium/third_party/flatbuffers/src/src/util.cpp	2027-01-02 13:41:19.641452167 +0000
+@@ -32,7 +32,7 @@
+ #  include <winbase.h>
+ #  undef interface  // This is also important because of reasons
+ #else
+-#  define _XOPEN_SOURCE 600 // For PATH_MAX from limits.h (SUSv2 extension) 
++#  define _XOPEN_SOURCE 700 // For PATH_MAX from limits.h and POSIX.1-2008 locale_t 
+ #  include <limits.h>
+ #endif
+ // clang-format on

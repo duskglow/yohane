@@ -35,7 +35,7 @@ esac
 # (configure, tests, packaging), so ordinary sources reserve a small share and
 # the queue packs more of them per host; only the giants reserve a lot.
 case "$SRC" in
-  rust-*|rustc|llvm-toolchain-*|gcc-1[0-9]|glibc|linux|libreoffice|firefox-esr|chromium) SIZE=L;;
+  rust-*|rustc|llvm-toolchain-*|gcc-1[0-9]|glibc|linux|libreoffice|firefox-esr|chromium|qtwebengine-*|webkit2gtk) SIZE=L;;
   binutils|systemd|perl|python3.1[0-9]|openssl|util-linux|gnutls28|krb5|bind9|vim|grub2|elfutils|gnupg2|apparmor|exim4|openssh) SIZE=M;;
   *) SIZE=S;;
 esac
